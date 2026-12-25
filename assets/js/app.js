@@ -1,0 +1,130 @@
+/** نقطة التشغيل: موجّه المسارات، هيكل الشاشة، الوضع الليلي، تسجيل service worker. */
+import { store } from './store.js';
+import { esc, icon } from './ui.js';
+import { homeScreen } from './screens/home.js';
+import { consentScreen } from './screens/consent.js';
+import { unitsScreen, unitScreen, lessonScreen } from './screens/learn.js';
+import { activitiesScreen, activityScreen } from './screens/activities.js';
+import { quizListScreen, quizScreen } from './screens/quiz.js';
+import { progressScreen } from './screens/progress.js';
+import { toolkitScreen } from './screens/toolkit.js';
+
+const TABS = [
+  { key: 'home', label: 'الرئيسية', icon: 'home', href: '#/' },
+  { key: 'units', label: 'الوحدات', icon: 'book', href: '#/units' },
+  { key: 'activities', label: 'الأنشطة', icon: 'activities', href: '#/activities' },
+  { key: 'quiz', label: 'الاختبار', icon: 'quiz', href: '#/quiz' },
+  { key: 'progress', label: 'تقدمي', icon: 'progress', href: '#/progress' }
+];
+
+let cleanup = null;
+
+function resolve(path) {
+  if (path === '' || path === '/') return homeScreen();
+  if (path === '/consent') return consentScreen();
+  if (path === '/units') return unitsScreen();
+  if (path === '/activities') return activitiesScreen();
+  if (path === '/quiz') return quizListScreen();
+  if (path === '/progress') return progressScreen();
+  if (path === '/toolkit') return toolkitScreen();
+
+  let m;
+  if ((m = path.match(/^\/unit\/(\d+)$/))) return unitScreen(m[1]);
+  if ((m = path.match(/^\/lesson\/(\d+)\/(\d+)$/))) return lessonScreen(m[1], m[2]);
+  if ((m = path.match(/^\/activity\/(\d+)$/))) return activityScreen(m[1]);
+  if ((m = path.match(/^\/quiz\/(\d+)$/))) return quizScreen(m[1]);
+  return homeScreen();
+}
+
+function applyTheme() {
+  const saved = store.theme();
+  const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0E1714' : '#FBF8F2');
+}
+
+function renderAppbar(screen) {
+  const bar = document.getElementById('appbar');
+  const nav = document.getElementById('tabbar');
+  if (screen.hideChrome) {
+    bar.style.display = 'none';
+    nav.style.display = 'none';
+    return;
+  }
+  bar.style.display = '';
+  nav.style.display = '';
+
+  const a = screen.appbar || { title: screen.title || '' };
+  const back = a.back ? `<a class="icon-btn" href="${a.back}" aria-label="رجوع">${icon('chevronRight', 20)}</a>` : '';
+  const logo = a.logo ? `<div class="appbar__logo">${esc(a.logo)}</div>` : '';
+  const actions = (a.actions || []).map(x => {
+    if (x.text) return `<span class="${x.cls || 'chip chip--sm'}" ${x.id ? `id="${x.id}"` : ''}>${esc(x.text)}</span>`;
+    return `<button class="icon-btn ${x.on ? 'is-on' : ''}" data-action="${x.action}" aria-label="${esc(x.label || '')}">${icon(x.icon, 20)}</button>`;
+  }).join('');
+
+  bar.innerHTML = `${back}${logo}<div class="appbar__titles">
+      <div class="appbar__title">${esc(a.title || '')}</div>
+      ${a.sub ? `<div class="appbar__sub">${esc(a.sub)}</div>` : ''}
+    </div><div class="appbar__actions">${actions}</div>`;
+
+  bar.querySelectorAll('[data-action="toggle-theme"]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const now = document.documentElement.getAttribute('data-theme') === 'dark';
+      await store.setTheme(now ? 'light' : 'dark');
+      applyTheme();
+      render();
+    });
+  });
+}
+
+function renderTabs(screen) {
+  const nav = document.getElementById('tabbar');
+  if (screen.hideChrome) return;
+  nav.innerHTML = TABS.map(t => `<a class="tab ${screen.tab === t.key ? 'is-active' : ''}" href="${t.href}">
+      <span class="tab__ico">${icon(t.icon, 21)}</span>
+      <span>${t.label}</span>
+    </a>`).join('');
+}
+
+function render() {
+  if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
+
+  const path = location.hash.replace(/^#/, '') || '/';
+
+  // بوابة الموافقة: لا دخول قبل الإشعار
+  if (!store.hasConsent() && path !== '/consent') {
+    location.hash = '#/consent';
+    return;
+  }
+
+  const screen = resolve(path);
+  const view = document.getElementById('view');
+  document.title = screen.title ? `${screen.title} · معمل تربية القوام` : 'معمل تربية القوام';
+
+  renderAppbar(screen);
+  renderTabs(screen);
+  view.innerHTML = screen.body || '';
+  view.scrollTop = 0;
+  window.scrollTo(0, 0);
+
+  if (typeof screen.mount === 'function') {
+    try { screen.mount(view); } catch (e) { console.error('[mount]', e); }
+  }
+  cleanup = screen.cleanup || null;
+}
+
+async function boot() {
+  await store.init();
+  applyTheme();
+  window.addEventListener('hashchange', render);
+  render();
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('[sw]', err));
+    });
+  }
+}
+
+boot();

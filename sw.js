@@ -1,0 +1,85 @@
+/**
+ * service worker — تشغيل أوفلاين بعد أول فتح.
+ * استراتيجية: precache لكل أصول التطبيق عند التثبيت، ثم cache-first
+ * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
+ * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
+ */
+const CACHE_VERSION = 'posture-lab-v3';
+
+const PRECACHE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './assets/css/app.css',
+  './assets/js/app.js',
+  './assets/js/config.js',
+  './assets/js/store.js',
+  './assets/js/ui.js',
+  './assets/js/screens/home.js',
+  './assets/js/screens/consent.js',
+  './assets/js/screens/learn.js',
+  './assets/js/screens/activities.js',
+  './assets/js/screens/quiz.js',
+  './assets/js/screens/progress.js',
+  './assets/js/screens/toolkit.js',
+  './assets/js/data/curriculum.js',
+  './assets/js/data/activities.js',
+  './assets/js/data/questions.js',
+  './assets/js/data/local-repo.js',
+  './assets/js/data/supabase-repo.js',
+  './assets/fonts/plex-400-arabic.woff2',
+  './assets/fonts/plex-500-arabic.woff2',
+  './assets/fonts/plex-600-arabic.woff2',
+  './assets/fonts/plex-700-arabic.woff2',
+  './assets/fonts/kufi-700-arabic.woff2',
+  './assets/fonts/plex-400-latin.woff2',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/icon-maskable-512.png',
+  './assets/icons/apple-touch-icon-180.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION)
+      .then(cache => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // التنقل بين المسارات: قدّم الصفحة من الكاش حتى بلا شبكة
+  if (req.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./index.html').then(hit => hit || fetch(req).catch(() => caches.match('./')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(req).then(hit => {
+      if (hit) return hit;
+      return fetch(req).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_VERSION).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => hit);
+    })
+  );
+});

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <title>معمل تربية القوام</title>
+  <meta name="description" content="تطبيق مقرر تربية القوام لطفل الروضة — كلية التربية">
+
+  <meta name="theme-color" content="#FBF8F2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="معمل القوام">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
+
+  <link rel="preload" href="./assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/kufi-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="appbar" id="appbar"></header>
+    <main class="screen" id="view" role="main"></main>
+    <nav class="tabbar" id="tabbar" aria-label="التنقل الرئيسي"></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div style="padding:24px;text-align:center">التطبيق يحتاج تشغيل JavaScript.</div>
+  </noscript>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+/** بنك الأسئلة: اختيار الوحدة، ثم أسئلة بسؤال واحد في الشاشة وتصحيح فوري. */
+import { ar, pct, esc, icon } from '../ui.js';
+import { store } from '../store.js';
+import { UNITS, getUnit } from '../data/curriculum.js';
+import { questionsForUnit, QUESTIONS } from '../data/questions.js';
+
+const LETTERS = ['أ', 'ب', 'ج', 'د'];
+
+/* ------------------------------ اختيار الوحدة ------------------------------ */
+export function quizListScreen() {
+  const rows = UNITS.map(u => {
+    const qs = questionsForUnit(u.id);
+    const attempts = store.attempts(u.id);
+    const best = attempts.reduce((m, a) => Math.max(m, Math.round((a.score / a.total) * 100)), -1);
+    return `<a class="row" href="#/quiz/${u.id}">
+      <span class="row__num">${ar(u.id)}</span>
+      <span class="row__body">
+        <span class="row__title">${esc(u.title)}</span>
+        <span class="row__meta">${ar(qs.length)} أسئلة متاحة${best >= 0 ? ` · أفضل نتيجة ${pct(best)}` : ' · لم تُحل بعد'}</span>
+      </span>
+      <span class="row__chev">${icon('chevronLeft', 18)}</span>
+    </a>`;
+  }).join('');
+
+  return {
+    tab: 'quiz',
+    title: 'بنك الأسئلة',
+    appbar: { title: 'بنك الأسئلة', sub: 'تدريب وتصحيح فوري · لا تُحتسب في درجة المادة', back: '#/' },
+    body: `
+      <div class="card" style="margin-top:6px">
+        <div class="card__title">أسئلة تدريب</div>
+        <p style="font-size:13px;line-height:1.8;color:var(--muted)">
+          ${ar(QUESTIONS.length)} سؤالًا موزعة على الوحدات، بسؤال واحد في الشاشة، وتلميح يشير إلى موضع المعلومة في الكتاب،
+          وشرح للإجابة بعد التحقق.
+        </p>
+      </div>
+      <div class="section-head"><h2>اختاري الوحدة</h2></div>
+      <div class="rows">${rows}</div>
+      <div class="callout">
+        <div class="callout__label">ملاحظة بحثية</div>
+        <p>أسئلة التدريب هنا منفصلة تمامًا عن أداة القياس (الاختبار القبلي/البعدي). لو كانت أسئلة القياس هي نفسها أسئلة التدريب، تدربت الطالبات على الأداة قبل القياس ويهدد ذلك صدق النتيجة.</p>
+      </div>
+    `
+  };
+}
+
+/* ------------------------------ الأسئلة ------------------------------ */
+export function quizScreen(unitId) {
+  const u = getUnit(unitId);
+  if (!u) return null;
+  const qs = questionsForUnit(u.id);
+  if (!qs.length) return null;
+
+  const attemptNo = store.attempts(u.id).length + 1;
+  const state = { i: 0, selected: null, checked: false, correct: 0, finished: false, startedAt: Date.now() };
+  let timerId = null;
+  let foot = null;
+
+  function elapsed() {
+    const s = Math.floor((Date.now() - state.startedAt) / 1000);
+    return `${ar(Math.floor(s / 60))}:${ar(String(s % 60).padStart(2, '0'))}`;
+  }
+
+  function segments() {
+    return `<div class="segments">${qs.map((_, i) => `<i class="${i < state.i ? 'is-done' : (i === state.i ? 'is-now' : '')}"></i>`).join('')}</div>`;
+  }
+
+  function footerLabel() {
+    if (!state.checked) return 'تحقق من الإجابة';
+    return state.i === qs.length - 1 ? 'عرض النتيجة' : 'السؤال التالي';
+  }
+
+  function questionView() {
+    const q = qs[state.i];
+    const opts = q.options.map((o, i) => {
+      let cls = '';
+      if (state.checked) {
+        if (i === q.answer) cls = 'is-correct';
+        else if (i === state.selected) cls = 'is-wrong';
+      } else if (i === state.selected) cls = 'is-selected';
+      return `<button class="opt ${cls}" data-opt="${i}" ${state.checked ? 'disabled' : ''}>
+        <span class="opt__text">${esc(o)}</span>
+        <span class="opt__letter">${LETTERS[i]}</span>
+      </button>`;
+    }).join('');
+
+    const explain = state.checked
+      ? `<div class="block explain" style="border-color:${state.selected === q.answer ? 'var(--green)' : 'var(--danger)'}">
+          <div class="block__k">${state.selected === q.answer ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + LETTERS[q.answer]}</div>
+          <p class="block__v">${esc(q.explain)}</p>
+          <div class="callout__page" style="text-align:right">${esc(q.page)}</div>
+        </div>`
+      : `<div class="block block--locked" style="display:flex;align-items:center;gap:8px;justify-content:space-between">
+          <span class="block__v" style="font-size:12.5px">شرح الإجابة يظهر بعد التحقق</span>
+          ${icon('lock', 16)}
+        </div>`;
+
+    return `
+      ${segments()}
+      <div class="q-card">
+        <div class="q-card__n">السؤال ${ar(state.i + 1)}</div>
+        <div class="q-card__text">${esc(q.q)}</div>
+      </div>
+      <div class="options">${opts}</div>
+
+      <div class="card card--tight" style="margin-top:14px">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px">
+          <span class="muted">أسئلة الوحدة</span><span>${ar(qs.length)} أسئلة · ${ar(qs.length)} دقائق</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:6px">
+          <span class="muted">المحاولة</span><span>${attemptNo === 1 ? 'الأولى' : `رقم ${ar(attemptNo)}`}</span>
+        </div>
+      </div>
+
+      <div class="hint">
+        <span class="hint__icon">${icon('bulb', 18)}</span>
+        <div><div class="hint__label">تلميح</div><p>${esc(q.hint)}</p></div>
+      </div>
+
+      ${explain}
+
+      <p class="note note--center">أسئلة تدريب داخل المقرر · لا تُحتسب في درجة المادة</p>
+      <div class="quiz-spacer"></div>
+    `;
+  }
+
+  function resultView() {
+    const total = qs.length;
+    const p = Math.round((state.correct / total) * 100);
+    return `
+      <div class="card center" style="margin-top:10px;padding:26px 18px">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:34px">${pct(p)}</div>
+        <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة</p>
+        <p class="note" style="margin-top:10px">${p >= 80 ? 'مستوى مطمئن — راجعي الأسئلة التي أخطأت فيها فقط.' : 'راجعي صفحات الكتاب المشار إليها في التلميحات، ثم أعيدي المحاولة.'}</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn" data-action="again">أعيدي المحاولة</button>
+        <a class="btn btn--ghost" href="#/quiz">الوحدات</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="#/progress">${icon('progress', 16)} تقدمي</a>
+      </div>
+      <p class="note note--center">النتيجة محفوظة على جهازك فقط، ولا تُحتسب في درجة المادة.</p>
+    `;
+  }
+
+  return {
+    tab: 'quiz',
+    title: `اختبار الوحدة ${ar(u.id)}`,
+    appbar: {
+      title: `اختبار الوحدة ${ar(u.id)}`,
+      sub: `${ar(qs.length)} أسئلة · اختيار من متعدد`,
+      back: '#/quiz',
+      actions: [{ action: 'timer', text: '٠:٠٠', cls: 'timer', id: 'quizTimer' }]
+    },
+    body: `<div id="quizBody">${questionView()}</div>`,
+    mount(el) {
+      const body = el.querySelector('#quizBody');
+      const timerEl = document.getElementById('quizTimer');
+      timerId = setInterval(() => { if (timerEl) timerEl.textContent = elapsed(); }, 1000);
+      if (timerEl) timerEl.textContent = elapsed();
+
+      // شريط الإجراء ثابت أسفل الشاشة فوق الشريط السفلي
+      foot = document.createElement('div');
+      foot.className = 'quiz-foot';
+      foot.innerHTML = `<button class="btn btn--block" data-fx="next">${footerLabel()}</button>`;
+      document.body.appendChild(foot);
+
+      const syncFoot = () => {
+        if (!foot) return;
+        foot.style.display = state.finished ? 'none' : '';
+        const b = foot.querySelector('[data-fx="next"]');
+        b.textContent = footerLabel();
+        b.disabled = state.selected === null && !state.checked;
+      };
+
+      const rerender = () => {
+        body.innerHTML = state.finished ? resultView() : questionView();
+        syncFoot();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const advance = async () => {
+        if (!state.checked) {
+          state.checked = true;
+          if (state.selected === qs[state.i].answer) state.correct++;
+          rerender();
+        } else if (state.i === qs.length - 1) {
+          state.finished = true;
+          await store.recordQuiz(u.id, state.correct, qs.length);
+          rerender();
+        } else {
+          state.i++;
+          state.selected = null;
+          state.checked = false;
+          rerender();
+        }
+      };
+
+      syncFoot();
+
+      body.addEventListener('click', e => {
+        const opt = e.target.closest('[data-opt]');
+        if (opt && !state.checked) {
+          state.selected = Number(opt.dataset.opt);
+          body.innerHTML = questionView();
+          syncFoot();
+          return;
+        }
+        const act = e.target.closest('[data-action]');
+        if (act && act.dataset.action === 'again') {
+          state.i = 0; state.selected = null; state.checked = false; state.correct = 0;
+          state.finished = false; state.startedAt = Date.now();
+          rerender();
+        }
+      });
+
+      foot.addEventListener('click', e => {
+        if (e.target.closest('[data-fx="next"]')) advance();
+      });
+    },
+    cleanup() {
+      if (timerId) clearInterval(timerId);
+      if (foot) { foot.remove(); foot = null; }
+    }
+  };
+}
