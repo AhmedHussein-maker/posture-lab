@@ -1,5 +1,5 @@
 /** الشاشة الرئيسية — «أكمل من حيث توقفت» + أدوات المقرر. */
-import { ar, pct, esc, icon, bar } from '../ui.js';
+import { ar, pct, esc, icon, bar, pr } from '../ui.js';
 import { store, overallPercent, completedCount, totalLessons } from '../store.js';
 import { META, UNITS, getUnit, BOOK_QUOTES, readingMinutes } from '../data/curriculum.js';
 import { ACTIVITIES } from '../data/activities.js';
@@ -29,7 +29,7 @@ export function homeScreen() {
       <a class="hero" href="#/lesson/${unit.id}/${lesson.n}" data-nav>
         <div class="hero__eyebrow">أكمل من حيث توقفت</div>
         <div class="hero__title">الوحدة ${ar(unit.id)} · ${esc(lesson.title)}</div>
-        <div class="hero__meta">ص ${esc(lesson.pages)} · ${ar(readingMinutes(lesson.pages))} دقائق قراءة</div>
+        <div class="hero__meta">ص ${esc(pr(lesson.pages))} · ${ar(readingMinutes(lesson.pages))} دقائق قراءة</div>
         ${bar(unitPct, 'bar--onhero')}
         <div class="hero__foot">
           <span class="hero__count">${ar(done)} من ${ar(unit.lessons.length)} دروس</span>

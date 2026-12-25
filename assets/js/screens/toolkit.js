@@ -1,5 +1,5 @@
 /** حقيبة الأدوات: ملاحق الكتاب كأدوات عمل، وقائمة ما هو خارج التطبيق. */
-import { ar, esc, icon } from '../ui.js';
+import { ar, esc, icon, pr } from '../ui.js';
 import { TOOLKIT, OUTSIDE_UNITS, META } from '../data/curriculum.js';
 
 export function toolkitScreen() {
@@ -16,7 +16,7 @@ export function toolkitScreen() {
       <span class="row__num">${icon('doc', 15)}</span>
       <span class="row__body">
         <span class="row__title">${esc(o.title)}</span>
-        <span class="row__meta">${esc(o.pages)} · ${esc(o.note)}</span>
+        <span class="row__meta">${esc(pr(o.pages))} · ${esc(o.note)}</span>
       </span>
     </div>`).join('');
 

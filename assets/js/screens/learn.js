@@ -1,5 +1,5 @@
 /** شاشات التعلّم: قائمة الوحدات، الوحدة، الدرس. */
-import { ar, pct, esc, icon, bar } from '../ui.js';
+import { ar, pct, esc, icon, bar, pr } from '../ui.js';
 import { store, unitDone, unitPercent, completedCount } from '../store.js';
 import { META, UNITS, OUTSIDE_UNITS, getUnit, getLesson, neighbours, readingMinutes } from '../data/curriculum.js';
 import { ACTIVITIES, getActivity, familyLabel, STATUS_LABEL } from '../data/activities.js';
@@ -23,7 +23,7 @@ export function unitsScreen() {
       <span class="row__num">${icon('doc', 15)}</span>
       <span class="row__body">
         <span class="row__title">${esc(o.title)}</span>
-        <span class="row__meta">${esc(o.kind)} · ${esc(o.pages)}</span>
+        <span class="row__meta">${esc(o.kind)} · ${esc(pr(o.pages))}</span>
       </span>
     </div>`).join('');
 
@@ -59,7 +59,7 @@ export function unitScreen(unitId) {
         <span class="row__title">${esc(l.title)}</span>
         <span class="row__meta">${ar(readingMinutes(l.pages))} دقائق${l.activities && l.activities.length ? ` · ${ar(l.activities.length)} بطاقة` : ''}</span>
       </span>
-      <span class="row__page">ص ${esc(l.pages)}</span>
+      <span class="row__page">ص ${esc(pr(l.pages))}</span>
       <span class="row__chev">${icon('chevronLeft', 18)}</span>
     </a>`;
   }).join('');
@@ -69,7 +69,7 @@ export function unitScreen(unitId) {
     title: `الوحدة ${ar(u.id)}`,
     appbar: {
       title: `الوحدة ${ar(u.id)}`,
-      sub: `ص ${esc(u.pages)} · ${ar(u.lessons.length)} دروس · ${ar(ACTIVITIES.length)} بطاقة نشاط`,
+      sub: `ص ${esc(pr(u.pages))} · ${ar(u.lessons.length)} دروس · ${ar(ACTIVITIES.length)} بطاقة نشاط`,
       back: '#/units',
       actions: [{ action: 'unit-menu', icon: 'dots', label: 'خيارات الوحدة' }]
     },
@@ -93,7 +93,7 @@ export function unitScreen(unitId) {
         </ul>
       </div>
 
-      <div class="section-head"><h2>الدروس</h2><span class="sub">ص ${esc(u.pages)}</span></div>
+      <div class="section-head"><h2>الدروس</h2><span class="sub">ص ${esc(pr(u.pages))}</span></div>
       <div class="rows">${rows}</div>
 
       <div class="callout">
@@ -138,7 +138,7 @@ export function lessonScreen(unitId, lessonN) {
         <tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' style="font-weight:600"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
       </div>`;
     if (b.type === 'callout') return `<div class="callout">
-        <div class="callout__label">${esc(b.label)}</div>
+        <div class="callout__label">${esc(pr(b.label))}</div>
         <p>${esc(b.text)}</p>
         <div class="callout__page">${esc(b.page)}</div>
       </div>`;
@@ -148,7 +148,7 @@ export function lessonScreen(unitId, lessonN) {
   const importState = `
     <div class="block block--locked">
       <div class="block__k">نص الدرس</div>
-      <p class="block__v">نص هذا الدرس في الكتاب ص ${esc(l.pages)}. يُستورد إلى التطبيق في مرحلة المحتوى كما هو، دون تغيير.</p>
+      <p class="block__v">نص هذا الدرس في الكتاب ص ${esc(pr(l.pages))}. يُستورد إلى التطبيق في مرحلة المحتوى كما هو، دون تغيير.</p>
     </div>`;
 
   const actsBlock = acts.length ? `
@@ -161,9 +161,9 @@ export function lessonScreen(unitId, lessonN) {
         <div class="act__meta">
           <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
           <span class="chip chip--sm">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</span>
-          <span class="chip chip--sm">${esc(a.time)}</span>
+          <span class="chip chip--sm">${esc(pr(a.time))}</span>
         </div>
-        <div class="act__desc">${esc(a.tools)} · ص ${esc(a.pages)}</div>
+        <div class="act__desc">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
       </a>`).join('')}` : '';
 
   return {
@@ -171,7 +171,7 @@ export function lessonScreen(unitId, lessonN) {
     title: `الدرس ${ar(l.n)} · ${l.title}`,
     appbar: {
       title: `الدرس ${ar(l.n)} · ${l.title}`,
-      sub: `الوحدة ${ar(u.id)} · ص ${esc(l.pages)} · ${ar(readingMinutes(l.pages))} دقائق`,
+      sub: `الوحدة ${ar(u.id)} · ص ${esc(pr(l.pages))} · ${ar(readingMinutes(l.pages))} دقائق`,
       back: `#/unit/${u.id}`,
       actions: [{ action: 'toggle-done', icon: isDone ? 'quiz' : 'quiz', label: 'حالة الدرس', on: isDone }]
     },
@@ -179,7 +179,7 @@ export function lessonScreen(unitId, lessonN) {
       ${bodyBlocks || importState}
       <div class="block">
         <div class="block__k">من الكتاب</div>
-        <p class="block__v">ص ${esc(l.pages)} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
+        <p class="block__v">ص ${esc(pr(l.pages))} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
       </div>
       ${actsBlock}
       <div class="btn-row" style="margin-top:18px">

@@ -1,5 +1,5 @@
 /** بنك الأنشطة: القائمة بالفلاتر + بطاقة النشاط كاملة. */
-import { ar, esc, icon } from '../ui.js';
+import { ar, esc, icon, pr } from '../ui.js';
 import { store } from '../store.js';
 import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus } from '../data/activities.js';
 
@@ -27,7 +27,7 @@ function cardHTML(a) {
         <span class="act__meta" style="display:flex">
           <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
           <span class="chip chip--sm">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</span>
-          <span class="chip chip--sm">${esc(a.time)}${a.estimated ? '*' : ''}</span>
+          <span class="chip chip--sm">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
         </span>
         <span class="act__desc" style="display:block">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
       </a>
@@ -43,7 +43,7 @@ export function activitiesScreen() {
   const familyChips = [{ key: 'all', label: 'الكل' }, ...FAMILIES]
     .map(f => `<button class="chip chip--btn ${bankState.family === f.key ? 'is-active' : ''}" data-family="${f.key}">${esc(f.label)}</button>`).join('');
   const ageChips = [{ key: 'all', label: 'كل الأعمار' }, ...AGE_BANDS]
-    .map(b => `<button class="chip chip--btn ${bankState.age === b.key ? 'is-active' : ''}" data-age="${b.key}">${esc(b.label)}</button>`).join('');
+    .map(b => `<button class="chip chip--btn ${bankState.age === b.key ? 'is-active' : ''}" data-age="${b.key}">${esc(pr(b.label))}</button>`).join('');
 
   return {
     tab: 'activities',
@@ -133,7 +133,7 @@ export function activityScreen(id) {
       </div>`
     : `<div class="block block--locked">
         <div class="block__k">الخطوات</div>
-        <p class="block__v">قيد الاستكمال. الكتاب يعطي لهذه البطاقة الهدف والعمر والأدوات وملاحظة الأمان (ص ${esc(a.pages)})، والخطوات تُستكمل وتُعرض على الدكتور قبل إدخالها التطبيق.</p>
+        <p class="block__v">قيد الاستكمال. الكتاب يعطي لهذه البطاقة الهدف والعمر والأدوات وملاحظة الأمان (ص ${esc(pr(a.pages))})، والخطوات تُستكمل وتُعرض على الدكتور قبل إدخالها التطبيق.</p>
       </div>`;
 
   const evaluate = a.evaluate
@@ -149,7 +149,7 @@ export function activityScreen(id) {
     title: a.title,
     appbar: {
       title: a.title,
-      sub: `ص ${a.pages} · ${a.source}`,
+      sub: `ص ${pr(a.pages)} · ${a.source}`,
       back: '#/activities',
       actions: [{ action: 'toggle-save', icon: saved ? 'bookmarkFill' : 'bookmark', label: 'حفظ', on: saved }]
     },
@@ -162,7 +162,7 @@ export function activityScreen(id) {
         <div class="card__title" style="margin:0;font-size:18px">${esc(a.goal)}</div>
         <div class="act-detail__grid">
           <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</div></div>
-          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v">${esc(a.time)}</div></div>
+          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v">${esc(pr(a.time))}</div></div>
           <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v">${esc(a.tools)}</div></div>
         </div>
       </div>
@@ -181,7 +181,7 @@ export function activityScreen(id) {
         ${saved ? 'محفوظة في بطاقاتك — إزالة' : 'احفظ البطاقة'}
       </button>
 
-      <p class="note">المصدر: ${esc(a.source)} · ص ${esc(a.pages)}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
+      <p class="note">المصدر: ${esc(a.source)} · ص ${esc(pr(a.pages))}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
     `,
     mount(root) {
       const btn = root.querySelector('[data-action="save"]');
