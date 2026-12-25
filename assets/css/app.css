@@ -504,3 +504,81 @@ tbody td:first-child{font-weight:600}
 @media (min-width:520px){
   #app{border-inline:1px solid var(--border)}
 }
+
+/* ================= الوسائط (صورة/فيديو) ملاصقة للنص ================= */
+.media { margin: 14px 0 4px; }
+.media__frame {
+  position: relative; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(30,107,87,.10), rgba(30,107,87,.04));
+  border: 1px solid var(--line); aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center;
+}
+.media__cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media__video { width: 100%; height: 100%; display: block; background: #000; }
+.media__empty { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); }
+.media__empty-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--surface); border: 1px dashed var(--line); color: var(--green); }
+.media__empty-t { font-size: 12.5px; }
+.media__play {
+  position: absolute; inset-inline-start: 14px; inset-block-end: 14px;
+  width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--green);
+  box-shadow: 0 8px 20px rgba(18,49,43,.28);
+}
+.media__play--off { background: rgba(18,49,43,.45); }
+.media__badge {
+  position: absolute; inset-inline-end: 12px; inset-block-start: 12px;
+  font-size: 11px; padding: 5px 10px; border-radius: 999px;
+  background: rgba(251,248,242,.92); color: var(--green); font-weight: 600;
+}
+.media__cap { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+.media__page { flex-shrink: 0; color: var(--gold); }
+
+/* ================= القراءة الصوتية ================= */
+.speak {
+  margin-top: 14px; padding: 14px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.speak__top { display: flex; gap: 10px; align-items: flex-start; }
+.speak__ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgba(30,107,87,.12); color: var(--green); flex-shrink: 0; }
+.speak__t { font-weight: 600; font-size: 14px; }
+.speak__s { font-size: 12px; color: var(--muted); line-height: 1.7; margin-top: 3px; }
+.speak__actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn--sm { padding: 9px 14px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.btn[disabled] { opacity: .45; }
+
+/* ================= بوابة نهاية الوحدة ================= */
+.gate {
+  margin-top: 12px; padding: 16px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.gate--ready { border-color: rgba(30,107,87,.45); background: linear-gradient(160deg, rgba(30,107,87,.10), rgba(30,107,87,.03)); }
+.gate--passed { border-color: rgba(30,107,87,.35); }
+.gate__top { display: flex; align-items: center; gap: 8px; }
+.gate__ico { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(30,107,87,.14); color: var(--green); }
+.gate--passed .gate__ico { background: var(--green); color: #fff; }
+.gate__t { font-weight: 700; font-size: 15px; }
+.gate__p { font-size: 12.5px; line-height: 1.85; color: var(--muted); margin-top: 8px; }
+.gate__last { font-size: 12px; color: var(--danger); margin-top: 10px; line-height: 1.7; }
+
+.lock-ico { width: 62px; height: 62px; border-radius: 20px; margin: 0 auto; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--green); }
+.row--locked { opacity: .72; }
+.row__num--locked { color: var(--muted); }
+
+/* ================= نتيجة اختبار الوحدة ================= */
+.result__badge { width: 54px; height: 54px; border-radius: 18px; margin: 0 auto; display: grid; place-items: center; background: var(--surface); color: var(--green); }
+.result--pass .result__badge { background: var(--green); color: #fff; }
+.result--fail .result__badge { background: rgba(180,60,50,.12); color: var(--danger); }
+
+/* ================= الإعدادات ================= */
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.stepper__btn {
+  width: 46px; height: 46px; border-radius: 15px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--green); font-size: 22px; font-weight: 600; cursor: pointer;
+}
+.stepper__val { display: flex; flex-direction: column; align-items: center; font-family: var(--font-display); font-weight: 700; font-size: 26px; }
+.stepper__k { font-family: var(--font-body); font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.seg { display: flex; gap: 6px; margin-top: 12px; }
+.seg__b {
+  flex: 1; padding: 10px 8px; border-radius: 13px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer; font-family: inherit;
+}
+.seg__b.is-on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }

@@ -14,6 +14,8 @@ const DEFAULT_STATE = {
   bookmarks: [],          // [activityId]
   last: { u: 5, l: 2 },   // آخر درس مفتوح
   quizzes: {},            // { '5': [ {score,total,at} ] }
+  unitTests: {},          // { '1': { best:{score,total,pct,at}, passed, attempts } }
+  settings: { passThreshold: 70 }, // نسبة النجاح في اختبار نهاية الوحدة
   theme: null,            // 'light' | 'dark' | null
   createdAt: null
 };
@@ -35,6 +37,9 @@ export const store = {
       if (!Array.isArray(state.bookmarks)) state.bookmarks = [];
       if (!state.lessons || typeof state.lessons !== 'object') state.lessons = {};
       if (!state.quizzes || typeof state.quizzes !== 'object') state.quizzes = {};
+      if (!state.unitTests || typeof state.unitTests !== 'object') state.unitTests = {};
+      if (!state.settings || typeof state.settings !== 'object') state.settings = { passThreshold: 70 };
+      if (!Number.isFinite(state.settings.passThreshold)) state.settings.passThreshold = 70;
     }
     emit();
     return state;
@@ -124,6 +129,49 @@ export const store = {
       }
     }
     return last;
+  },
+
+  /* ---------- بوابة نهاية الوحدة ---------- */
+  passThreshold() { return state.settings.passThreshold; },
+  async setPassThreshold(n) {
+    const v = Math.max(50, Math.min(100, Math.round(Number(n) / 5) * 5));
+    return this._commit(s => { s.settings.passThreshold = v; });
+  },
+  unitTest(unitId) { return state.unitTests[String(unitId)] || null; },
+  unitPassed(unitId) { const t = this.unitTest(unitId); return Boolean(t && t.passed); },
+  async recordUnitTest(unitId, score, total) {
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    const threshold = state.settings.passThreshold;
+    return this._commit(s => {
+      const k = String(unitId);
+      const prev = s.unitTests[k] || { best: null, passed: false, attempts: 0, passedAt: null };
+      const best = !prev.best || pct > prev.best.pct
+        ? { score, total, pct, at: new Date().toISOString() }
+        : prev.best;
+      s.unitTests[k] = {
+        best,
+        attempts: (prev.attempts || 0) + 1,
+        passed: prev.passed || pct >= threshold,
+        passedAt: prev.passed ? prev.passedAt : (pct >= threshold ? new Date().toISOString() : null),
+        lastPct: pct,
+        lastAt: new Date().toISOString()
+      };
+    });
+  },
+  /* الوحدة الأولى مفتوحة دائمًا. أي وحدة تفتح بعد اجتياز اختبار الوحدة السابقة،
+     والوحدة تفضل مفتوحة لو الطالبة نجحت فيها بالفعل حتى لو رفعت النسبة بعد كده. */
+  isUnitUnlocked(unitId) {
+    const id = Number(unitId);
+    if (id <= 1) return true;
+    return this.unitPassed(id) || this.unitPassed(id - 1);
+  },
+  unitGate(unitId) {
+    const u = getUnit(unitId);
+    if (!u) return 'missing';
+    if (this.unitPassed(u.id)) return 'passed';
+    if (!this.isUnitUnlocked(u.id)) return 'locked';
+    const done = u.lessons.filter(l => this.isLessonDone(u.id, l.n)).length;
+    return done === u.lessons.length ? 'ready' : 'open';
   },
 
   /* ---------- المظهر ---------- */

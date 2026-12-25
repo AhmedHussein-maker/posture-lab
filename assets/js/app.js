@@ -6,6 +6,7 @@ import { consentScreen } from './screens/consent.js';
 import { unitsScreen, unitScreen, lessonScreen } from './screens/learn.js';
 import { activitiesScreen, activityScreen } from './screens/activities.js';
 import { quizListScreen, quizScreen } from './screens/quiz.js';
+import { settingsScreen } from './screens/settings.js';
 import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
 
@@ -27,12 +28,14 @@ function resolve(path) {
   if (path === '/quiz') return quizListScreen();
   if (path === '/progress') return progressScreen();
   if (path === '/toolkit') return toolkitScreen();
+  if (path === '/settings') return settingsScreen();
 
   let m;
   if ((m = path.match(/^\/unit\/(\d+)$/))) return unitScreen(m[1]);
   if ((m = path.match(/^\/lesson\/(\d+)\/(\d+)$/))) return lessonScreen(m[1], m[2]);
   if ((m = path.match(/^\/activity\/(\d+)$/))) return activityScreen(m[1]);
   if ((m = path.match(/^\/quiz\/(\d+)$/))) return quizScreen(m[1]);
+  if ((m = path.match(/^\/test\/(\d+)$/))) return quizScreen(m[1], { gate: true });
   return homeScreen();
 }
 

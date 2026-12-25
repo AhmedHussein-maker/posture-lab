@@ -80,7 +80,11 @@ export function progressScreen() {
         <button class="btn btn--ghost" data-action="delete">${icon('trash', 17)} حذف بياناتي</button>
       </div>
       <p class="note note--center">الموافقة مسجّلة بتاريخ ${esc(timeAgo(store.consentDate()))} · نسخة الإشعار ${ar('1.0')}</p>
-    `,
+    
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn btn--ghost btn--block" href="#/settings">${icon('gear', 16)} الإعدادات</a>
+      </div>
+`,
     mount(root) {
       root.querySelector('[data-action="export"]').addEventListener('click', async () => {
         const data = JSON.stringify(store.get(), null, 2);

@@ -1,0 +1,80 @@
+/** الإعدادات: نسبة النجاح في اختبار نهاية الوحدة، والمظهر. */
+import { ar, pct, esc, icon } from '../ui.js';
+import { store } from '../store.js';
+
+export function settingsScreen() {
+  const threshold = store.passThreshold();
+  const theme = store.theme();
+
+  return {
+    tab: 'progress',
+    title: 'الإعدادات',
+    appbar: { title: 'الإعدادات', sub: 'تخصيص التطبيق', back: '#/progress' },
+    body: `
+      <div class="card" style="margin-top:6px">
+        <div class="card__title">نسبة النجاح في اختبار الوحدة</div>
+        <p style="font-size:13px;line-height:1.85;color:var(--muted)">
+          أقل نسبة تُعدّ نجاحًا في اختبار نهاية الوحدة. النجاح شرط لفتح الوحدة التالية.
+        </p>
+        <div class="stepper">
+          <button class="stepper__btn" data-step="-5" aria-label="تقليل النسبة">−</button>
+          <div class="stepper__val"><span id="thVal">${pct(threshold)}</span><span class="stepper__k">الحد الحالي</span></div>
+          <button class="stepper__btn" data-step="5" aria-label="زيادة النسبة">+</button>
+        </div>
+        <p class="note" style="margin-top:10px">
+          من ${pct(50)} إلى ${pct(100)} بخطوات ${pct(5)}. التغيير لا يقفل وحدة نجحتِ فيها بالفعل، ولا يفتح وحدة لم تُجتز.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card__title">المظهر</div>
+        <div class="seg">
+          <button class="seg__b ${theme === null ? 'is-on' : ''}" data-theme-opt="auto">إعداد الجهاز</button>
+          <button class="seg__b ${theme === 'light' ? 'is-on' : ''}" data-theme-opt="light">نهاري</button>
+          <button class="seg__b ${theme === 'dark' ? 'is-on' : ''}" data-theme-opt="dark">ليلي</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card__title">بياناتك</div>
+        <p style="font-size:13px;line-height:1.85;color:var(--muted)">
+          كل شيء محفوظ على جهازك وحده. للحذف النهائي: شاشة «تقدمي» ← «حذف بياناتي».
+        </p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn btn--ghost btn--block" href="#/progress">${icon('progress', 16)} تقدمي والبيانات</a>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout__label">ليه الاختبار إلزامي؟</div>
+        <p>كل وحدة في الكتاب مبنية على اللي قبلها. اختبار نهاية الوحدة بيتأكد إن الأساس ثابت قبل الانتقال، والرجوع للوحدة بعد الرسوب مقصود: مراجعة اللي أخطأتِ فيه أهم من إنك تكملي.</p>
+      </div>
+
+      <p class="note note--center">الإعدادات محفوظة على جهازك مع باقي بياناتك.</p>
+    `,
+    mount(root) {
+      const valEl = root.querySelector('#thVal');
+      root.querySelectorAll('[data-step]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const next = store.passThreshold() + Number(btn.dataset.step);
+          if (next < 50 || next > 100) return;
+          await store.setPassThreshold(next);
+          if (valEl) valEl.textContent = pct(store.passThreshold());
+        });
+      });
+
+      root.querySelectorAll('[data-theme-opt]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const opt = btn.dataset.themeOpt;
+          await store.setTheme(opt === 'auto' ? null : opt);
+          root.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('is-on', b === btn));
+          const saved = store.theme();
+          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#0E1714' : '#FBF8F2');
+        });
+      });
+    }
+  };
+}

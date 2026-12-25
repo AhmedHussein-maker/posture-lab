@@ -6,6 +6,16 @@ import { questionsForUnit, QUESTIONS } from '../data/questions.js';
 
 const LETTERS = ['أ', 'ب', 'ج', 'د'];
 
+/** عيّنة عشوائية بلا تكرار. */
+function sample(list, n) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a.slice(0, n);
+}
+
 /* ------------------------------ اختيار الوحدة ------------------------------ */
 export function quizListScreen() {
   const rows = UNITS.map(u => {
@@ -45,12 +55,18 @@ export function quizListScreen() {
 }
 
 /* ------------------------------ الأسئلة ------------------------------ */
-export function quizScreen(unitId) {
+export function quizScreen(unitId, opts = {}) {
   const u = getUnit(unitId);
   if (!u) return null;
-  const qs = questionsForUnit(u.id);
-  if (!qs.length) return null;
+  const all = questionsForUnit(u.id);
+  if (!all.length) return null;
 
+  const gate = Boolean(opts.gate);
+  // اختبار نهاية الوحدة: عيّنة عشوائية من البنك (١٠ أسئلة) بدل البنك كله،
+  // فالمحاولة تبقى معقولة الطول والبنك يفضل للتدريب في شاشة بنك الأسئلة.
+  const GATE_SIZE = 10;
+  const qs = gate && all.length > GATE_SIZE ? sample(all, GATE_SIZE) : all;
+  const threshold = store.passThreshold();
   const attemptNo = store.attempts(u.id).length + 1;
   const state = { i: 0, selected: null, checked: false, correct: 0, finished: false, startedAt: Date.now() };
   let timerId = null;
@@ -105,7 +121,7 @@ export function quizScreen(unitId) {
 
       <div class="card card--tight" style="margin-top:14px">
         <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px">
-          <span class="muted">أسئلة الوحدة</span><span>${ar(qs.length)} أسئلة · ${ar(qs.length)} دقائق</span>
+          <span class="muted">${gate ? 'نهاية الوحدة' : 'أسئلة الوحدة'}</span><span>${ar(qs.length)} أسئلة · ${ar(qs.length)} دقائق</span>
         </div>
         <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:6px">
           <span class="muted">المحاولة</span><span>${attemptNo === 1 ? 'الأولى' : `رقم ${ar(attemptNo)}`}</span>
@@ -119,7 +135,7 @@ export function quizScreen(unitId) {
 
       ${explain}
 
-      <p class="note note--center">أسئلة تدريب داخل المقرر · لا تُحتسب في درجة المادة</p>
+      <p class="note note--center">${gate ? `اختبار إلزامي لفتح الوحدة التالية · النجاح ${pct(threshold)}` : 'أسئلة تدريب داخل المقرر · لا تُحتسب في درجة المادة'}</p>
       <div class="quiz-spacer"></div>
     `;
   }
@@ -127,6 +143,34 @@ export function quizScreen(unitId) {
   function resultView() {
     const total = qs.length;
     const p = Math.round((state.correct / total) * 100);
+    if (gate) {
+      const passed = p >= threshold;
+      const nextUnit = u.id + 1;
+      return `
+        <div class="card center ${passed ? 'result--pass' : 'result--fail'}" style="margin-top:10px;padding:26px 18px">
+          <div class="result__badge">${icon(passed ? 'check' : 'lock', 22)}</div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:34px;margin-top:8px">${pct(p)}</div>
+          <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة · المطلوب ${pct(threshold)}</p>
+          <p class="note" style="margin-top:12px;line-height:1.9">
+            ${passed
+              ? (nextUnit <= 6 ? `نجحتِ في اختبار الوحدة ${ar(u.id)}، والوحدة ${ar(nextUnit)} اتفتحت.` : 'نجحتِ في اختبار آخر وحدة في المقرر.')
+              : `النتيجة أقل من ${pct(threshold)}. الوحدة ${ar(u.id)} ${nextUnit <= 6 ? `والوحدة ${ar(nextUnit)} لسه مقفلة` : ''}، ورجعناك للوحدة تراجعي الدروس اللي أخطأتِ فيها.`}
+          </p>
+        </div>
+        <div class="btn-row">
+          ${passed
+            ? (nextUnit <= 6
+                ? `<a class="btn btn--block" href="#/unit/${nextUnit}">الوحدة ${ar(nextUnit)} ${icon('chevronLeft', 16)}</a>`
+                : `<a class="btn btn--block" href="#/progress">تقدمي</a>`)
+            : `<a class="btn btn--block" href="#/unit/${u.id}">ارجع للوحدة ${ar(u.id)}</a>`}
+        </div>
+        <div class="btn-row">
+          <button class="btn btn--ghost" data-action="again">أعيدي المحاولة</button>
+          <a class="btn btn--ghost" href="#/quiz">بنك الأسئلة</a>
+        </div>
+        <p class="note note--center">النتيجة محفوظة على جهازك فقط، ولا تُحتسب في درجة المادة.</p>
+      `;
+    }
     return `
       <div class="card center" style="margin-top:10px;padding:26px 18px">
         <div style="font-family:var(--font-display);font-weight:700;font-size:34px">${pct(p)}</div>
@@ -146,11 +190,11 @@ export function quizScreen(unitId) {
 
   return {
     tab: 'quiz',
-    title: `اختبار الوحدة ${ar(u.id)}`,
+    title: gate ? `اختبار نهاية الوحدة ${ar(u.id)}` : `اختبار الوحدة ${ar(u.id)}`,
     appbar: {
-      title: `اختبار الوحدة ${ar(u.id)}`,
-      sub: `${ar(qs.length)} أسئلة · اختيار من متعدد`,
-      back: '#/quiz',
+      title: gate ? `اختبار نهاية الوحدة ${ar(u.id)}` : `اختبار الوحدة ${ar(u.id)}`,
+      sub: gate ? `${ar(qs.length)} أسئلة من ${ar(all.length)} · النجاح ${pct(threshold)}` : `${ar(qs.length)} أسئلة · تصحيح فوري`,
+      back: gate ? `#/unit/${u.id}` : '#/quiz',
       actions: [{ action: 'timer', text: '٠:٠٠', cls: 'timer', id: 'quizTimer' }]
     },
     body: `<div id="quizBody">${questionView()}</div>`,
@@ -188,6 +232,7 @@ export function quizScreen(unitId) {
         } else if (state.i === qs.length - 1) {
           state.finished = true;
           await store.recordQuiz(u.id, state.correct, qs.length);
+          if (gate) await store.recordUnitTest(u.id, state.correct, qs.length);
           rerender();
         } else {
           state.i++;

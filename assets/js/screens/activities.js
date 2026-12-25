@@ -1,5 +1,18 @@
 /** بنك الأنشطة: القائمة بالفلاتر + بطاقة النشاط كاملة. */
 import { ar, esc, icon, pr } from '../ui.js';
+import { mediaSlot, mountMedia } from '../media.js';
+/** يحوّل بيانات صورة البطاقة إلى وصف الوسائط المعروض. */
+function mediaFor(a) {
+  const img = a.image || {};
+  const file = img.file || null;
+  const ready = img.status === 'ready';
+  const badge = ready ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل');
+  const note = ready
+    ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
+    : (img.suggestion ? `الصورة المقترحة: ${img.suggestion}` : 'مكان محجوز لصورة الحركة');
+  return { cover: null, video: null, title: a.title, page: img.figure || '', badge, note };
+}
+
 import { store } from '../store.js';
 import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus } from '../data/activities.js';
 
@@ -167,6 +180,7 @@ export function activityScreen(id) {
         </div>
       </div>
 
+      ${mediaSlot({ media: mediaFor(a), label: 'حركة النشاط' })}
       ${steps}
       ${safety}
       ${evaluate}
@@ -184,6 +198,7 @@ export function activityScreen(id) {
       <p class="note">المصدر: ${esc(a.source)} · ص ${esc(pr(a.pages))}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
     `,
     mount(root) {
+      mountMedia(root);
       const btn = root.querySelector('[data-action="save"]');
       btn.addEventListener('click', async () => {
         await store.toggleBookmark(a.id);

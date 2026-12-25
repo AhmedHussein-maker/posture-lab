@@ -1,21 +1,30 @@
 /** شاشات التعلّم: قائمة الوحدات، الوحدة، الدرس. */
-import { ar, pct, esc, icon, bar, pr } from '../ui.js';
+import { ar, pct, esc, icon, bar, pr, toast } from '../ui.js';
 import { store, unitDone, unitPercent, completedCount } from '../store.js';
 import { META, UNITS, OUTSIDE_UNITS, getUnit, getLesson, neighbours, readingMinutes } from '../data/curriculum.js';
 import { ACTIVITIES, getActivity, familyLabel, STATUS_LABEL } from '../data/activities.js';
+import { mediaSlot, mountMedia } from '../media.js';
+import { ttsSupported, whenVoicesReady, speak, stop, voiceName } from '../speak.js';
 
 /* ------------------------------ الوحدات ------------------------------ */
 export function unitsScreen() {
   const rows = UNITS.map(u => {
     const done = unitDone(u.id);
-    return `<a class="row" href="#/unit/${u.id}">
-      <span class="row__num ${done === u.lessons.length ? 'row__num--done' : ''}">${done === u.lessons.length ? icon('check', 15) : ar(u.id)}</span>
+    const locked = !store.isUnitUnlocked(u.id);
+    const passed = store.unitPassed(u.id);
+    const meta = locked
+      ? `مقفلة · تُفتح بعد اجتياز اختبار الوحدة ${ar(u.id - 1)}`
+      : `${ar(u.lessons.length)} دروس · ${ar(done)} مكتمل · ${pct(unitPercent(u.id))}${passed ? ' · اختبار الوحدة ✓' : ''}`;
+    return `<a class="row ${locked ? 'row--locked' : ''}" href="#/unit/${u.id}">
+      <span class="row__num ${done === u.lessons.length && !locked ? 'row__num--done' : ''} ${locked ? 'row__num--locked' : ''}">
+        ${locked ? icon('lock', 15) : (done === u.lessons.length ? icon('check', 15) : ar(u.id))}
+      </span>
       <span class="row__body">
         <span class="row__title">${esc(u.title)}</span>
-        <span class="row__meta">${ar(u.lessons.length)} دروس · ${ar(done)} مكتمل · ${pct(unitPercent(u.id))}</span>
-        ${bar(unitPercent(u.id))}
+        <span class="row__meta">${meta}</span>
+        ${locked ? '' : bar(unitPercent(u.id))}
       </span>
-      <span class="row__chev">${icon('chevronLeft', 18)}</span>
+      <span class="row__chev">${locked ? icon('lock', 16) : icon('chevronLeft', 18)}</span>
     </a>`;
   }).join('');
 
@@ -35,18 +44,51 @@ export function unitsScreen() {
       <div class="rows" style="margin-top:6px">${rows}</div>
       <div class="section-head"><h2>خارج الوحدات</h2></div>
       <div class="rows">${outside}</div>
-      <p class="note">التقسيم مأخوذ من الكتاب نفسه: كل فصل يبدأ بأهداف وينتهي بأسئلة تقويم وخلاصة، فكل فصل وحدة دراسية مكتملة. الملاحق ليست وحدات لأنها أدوات عمل لا محتوى يُدرَّس.</p>
+      <p class="note">كل وحدة تنتهي باختبار إلزامي، والنجاح فيه (${pct(store.passThreshold())} أو أكثر) شرط لفتح الوحدة التالية. التقسيم مأخوذ من الكتاب نفسه: كل فصل يبدأ بأهداف وينتهي بأسئلة تقويم وخلاصة.</p>
     `
   };
+}
+
+/* ------------------------------ شاشة قفل الوحدة ------------------------------ */
+function lockedUnitBody(u) {
+  const prevId = u.id - 1;
+  return `
+    <div class="card center" style="margin-top:10px;padding:26px 18px">
+      <div class="lock-ico">${icon('lock', 30)}</div>
+      <div class="card__title" style="margin-top:12px">الوحدة ${esc(u.ordinal)} مقفلة</div>
+      <p class="sub" style="margin-top:8px;line-height:1.85">
+        لازم تجتازي اختبار الوحدة ${ar(prevId)} بنسبة ${pct(store.passThreshold())} على الأقل، وبعدها تفتح الوحدة دي أوتوماتيك.
+      </p>
+      <div class="btn-row" style="margin-top:16px">
+        <a class="btn btn--block" href="#/test/${prevId}">اختبار الوحدة ${ar(prevId)}</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--ghost btn--block" href="#/unit/${prevId}">رجوع للوحدة ${ar(prevId)}</a>
+      </div>
+    </div>
+    <p class="note note--center">الترتيب مقصود: كل وحدة مبنية على اللي قبلها، والاختبار يتأكد إن الأساس ثابت قبل ما نكمل.</p>`;
 }
 
 /* ------------------------------ الوحدة ------------------------------ */
 export function unitScreen(unitId) {
   const u = getUnit(unitId);
   if (!u) return null;
+  const gate = store.unitGate(u.id);
+  const threshold = store.passThreshold();
+
+  if (gate === 'locked') {
+    return {
+      tab: 'units',
+      title: `الوحدة ${ar(u.id)}`,
+      appbar: { title: `الوحدة ${ar(u.id)}`, sub: 'مقفلة', back: '#/units' },
+      body: lockedUnitBody(u)
+    };
+  }
+
   const last = store.lastLesson();
   const currentN = last.unitId === u.id ? last.lesson.n : (u.lessons.find(l => !store.isLessonDone(u.id, l.n)) || u.lessons[0]).n;
   const done = unitDone(u.id);
+  const test = store.unitTest(u.id);
 
   const rows = u.lessons.map(l => {
     const isDone = store.isLessonDone(u.id, l.n);
@@ -63,6 +105,26 @@ export function unitScreen(unitId) {
       <span class="row__chev">${icon('chevronLeft', 18)}</span>
     </a>`;
   }).join('');
+
+  const gateCard = gate === 'passed'
+    ? `<div class="gate gate--passed">
+        <div class="gate__top"><span class="gate__ico">${icon('check', 18)}</span><span class="gate__t">تم اجتياز اختبار الوحدة</span></div>
+        <p class="gate__p">أفضل نتيجة ${pct(test.best.pct)} · ${ar(test.best.score)} من ${ar(test.best.total)}${u.id < UNITS.length ? ' · الوحدة التالية مفتوحة' : ' · دي آخر وحدة في المقرر'}</p>
+        <div class="btn-row" style="margin-top:12px">
+          ${u.id < UNITS.length ? `<a class="btn btn--block" href="#/unit/${u.id + 1}">الوحدة ${ar(u.id + 1)} ${icon('chevronLeft', 16)}</a>` : `<a class="btn btn--block" href="#/progress">تقدمي</a>`}
+        </div>
+        <div class="btn-row"><a class="btn btn--ghost btn--block" href="#/test/${u.id}">إعادة الاختبار</a></div>
+      </div>`
+    : `<div class="gate ${gate === 'ready' ? 'gate--ready' : ''}">
+        <div class="gate__top"><span class="gate__ico">${icon(gate === 'ready' ? 'quiz' : 'lock', 18)}</span><span class="gate__t">اختبار نهاية الوحدة</span></div>
+        <p class="gate__p">${gate === 'ready'
+          ? `خلصتِ دروس الوحدة. الاختبار إلزامي، والنجاح ${pct(threshold)} أو أكثر يفتح الوحدة ${u.id < UNITS.length ? 'اللي بعدها' : 'وينهي المقرر'}.`
+          : `يتفتح الاختبار بعد إكمال دروس الوحدة كلها (${ar(done)} من ${ar(u.lessons.length)}). النجاح ${pct(threshold)} أو أكثر.`}</p>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn btn--block ${gate === 'ready' ? '' : 'btn--ghost'}" href="#/test/${u.id}">${gate === 'ready' ? 'ابدأ اختبار الوحدة' : 'معاينة الاختبار'}</a>
+        </div>
+        ${test && test.best ? `<p class="gate__last">آخر محاولة: ${pct(test.lastPct)} — أقل من ${pct(threshold)}. راجعي الدروس وحاولي تاني.</p>` : ''}
+      </div>`;
 
   return {
     tab: 'units',
@@ -82,6 +144,8 @@ export function unitScreen(unitId) {
         <div class="card__title" style="margin-top:10px;font-size:17px">${esc(u.title)}</div>
         ${bar((done / u.lessons.length) * 100)}
       </div>
+
+      ${gateCard}
 
       <div class="card">
         <div class="card__title">أهداف الوحدة</div>
@@ -106,10 +170,10 @@ export function unitScreen(unitId) {
     mount(root) {
       const btn = root.querySelector('[data-action="unit-menu"]');
       if (btn) btn.addEventListener('click', async () => {
-        const { confirmDialog, toast } = await import('../ui.js');
+        const { confirmDialog } = await import('../ui.js');
         confirmDialog({
           title: 'تعليم الوحدة كاملة',
-          text: `تُعلَّم دروس الوحدة الستة كلها كمكتملة، وتتغير نسبة تقدمك. يمكنك إلغاء أي درس من شاشته.`,
+          text: `تُعلَّم دروس الوحدة كلها كمكتملة، وتتغير نسبة تقدمك. اختبار نهاية الوحدة يفضل إلزاميًا. يمكنك إلغاء أي درس من شاشته.`,
           confirmLabel: 'علّم كل الدروس',
           onConfirm: async () => {
             for (const l of u.lessons) await store.setLessonDone(u.id, l.n, true);
@@ -127,11 +191,22 @@ export function lessonScreen(unitId, lessonN) {
   const u = getUnit(unitId);
   const l = getLesson(unitId, lessonN);
   if (!u || !l) return null;
+
+  if (!store.isUnitUnlocked(u.id)) {
+    return {
+      tab: 'units',
+      title: `الوحدة ${ar(u.id)}`,
+      appbar: { title: `الوحدة ${ar(u.id)}`, sub: 'مقفلة', back: '#/units' },
+      body: lockedUnitBody(u)
+    };
+  }
+
   const isDone = store.isLessonDone(u.id, l.n);
   const { prev, next } = neighbours(u.id, l.n);
   const acts = (l.activities || []).map(getActivity).filter(Boolean);
+  const isLastInUnit = !next || next.unitId !== u.id;
 
-  const bodyBlocks = (l.body || []).map(b => {
+  const blocks = (l.body || []).map(b => {
     if (b.type === 'p') return `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
     if (b.type === 'table') return `<div class="table-wrap">
         <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -143,12 +218,40 @@ export function lessonScreen(unitId, lessonN) {
         <div class="callout__page">${esc(b.page)}</div>
       </div>`;
     return '';
-  }).join('');
+  });
 
-  const importState = `
+  // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
+  const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');
+  const insertAt = firstTextIdx >= 0 ? firstTextIdx + 1 : 0;
+  const bodyHtml = blocks.length
+    ? [...blocks.slice(0, insertAt), mediaSlot({ media: l.media, label: 'حركة الدرس' }), ...blocks.slice(insertAt)].join('')
+    : mediaSlot({ media: l.media, label: 'حركة الدرس' });
+
+  const importState = blocks.length ? '' : `
     <div class="block block--locked">
       <div class="block__k">نص الدرس</div>
       <p class="block__v">نص هذا الدرس في الكتاب ص ${esc(pr(l.pages))}. يُستورد إلى التطبيق في مرحلة المحتوى كما هو، دون تغيير.</p>
+    </div>`;
+
+  const speechText = [
+    `${l.title}.`,
+    ...(l.body || []).map(b => b.type === 'p' ? b.text : (b.type === 'callout' ? `${b.label}. ${b.text}` : '')),
+    `الوحدة ${u.id}: ${u.title}. صفحة ${l.pages}.`
+  ].filter(Boolean).join(' ');
+
+  const speakCard = `
+    <div class="speak" id="speakCard">
+      <div class="speak__top">
+        <span class="speak__ico">${icon('volume', 18)}</span>
+        <div class="speak__txt">
+          <div class="speak__t">اسمع الدرس</div>
+          <div class="speak__s" id="speakStatus">يُقرأ بصوت عربي من جهازك، بلا إنترنت وبلا إرسال النص لأي مكان</div>
+        </div>
+      </div>
+      <div class="speak__actions">
+        <button class="btn btn--sm" data-action="speak">${icon('play', 16)} تشغيل</button>
+        <button class="btn btn--sm btn--ghost" data-action="speak-stop" disabled>${icon('stop', 16)} إيقاف</button>
+      </div>
     </div>`;
 
   const actsBlock = acts.length ? `
@@ -173,10 +276,12 @@ export function lessonScreen(unitId, lessonN) {
       title: `الدرس ${ar(l.n)} · ${l.title}`,
       sub: `الوحدة ${ar(u.id)} · ص ${esc(pr(l.pages))} · ${ar(readingMinutes(l.pages))} دقائق`,
       back: `#/unit/${u.id}`,
-      actions: [{ action: 'toggle-done', icon: isDone ? 'quiz' : 'quiz', label: 'حالة الدرس', on: isDone }]
+      actions: [{ action: 'toggle-done', icon: 'quiz', label: 'حالة الدرس', on: isDone }]
     },
     body: `
-      ${bodyBlocks || importState}
+      ${bodyHtml}
+      ${importState}
+      ${speakCard}
       <div class="block">
         <div class="block__k">من الكتاب</div>
         <p class="block__v">ص ${esc(pr(l.pages))} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
@@ -189,11 +294,69 @@ export function lessonScreen(unitId, lessonN) {
       </div>
       <div class="btn-row">
         ${prev ? `<a class="btn btn--ghost" href="#/lesson/${prev.unitId}/${prev.n}">${icon('chevronRight', 16)} السابق</a>` : ''}
-        ${next ? `<a class="btn btn--ghost" href="#/lesson/${next.unitId}/${next.n}">التالي ${icon('chevronLeft', 16)}</a>` : ''}
+        ${next && next.unitId === u.id
+          ? `<a class="btn btn--ghost" href="#/lesson/${next.unitId}/${next.n}">التالي ${icon('chevronLeft', 16)}</a>`
+          : (next
+              ? `<a class="btn btn--ghost" href="#/unit/${next.unitId}">الوحدة ${ar(next.unitId)} ${icon('chevronLeft', 16)}</a>`
+              : (isLastInUnit ? `<a class="btn" href="#/test/${u.id}">اختبار نهاية الوحدة ${icon('chevronLeft', 16)}</a>` : ''))}
       </div>
+      ${isLastInUnit && store.unitGate(u.id) !== 'passed' ? `<div class="btn-row"><a class="btn btn--ghost btn--block" href="#/test/${u.id}">${icon('quiz', 16)} اختبار الوحدة ${ar(u.id)} (إلزامي)</a></div>` : ''}
       <p class="note note--center">صفحة ${ar(completedCount())} من ${ar(36)} درسًا مكتملًا في المقرر.</p>
     `,
     mount(root) {
+      mountMedia(root);
+
+      /* ---------- القراءة الصوتية ---------- */
+      const statusEl = root.querySelector('#speakStatus');
+      const playBtn = root.querySelector('[data-action="speak"]');
+      const stopBtn = root.querySelector('[data-action="speak-stop"]');
+      let speaking = false;
+
+      const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
+      const setSpeaking = (on) => {
+        speaking = on;
+        if (playBtn) playBtn.disabled = on;
+        if (stopBtn) stopBtn.disabled = !on;
+      };
+
+      const unsupportedMsg = 'القراءة الصوتية غير مدعومة في هذا المتصفح. جرّبي متصفح أحدث (Chrome أو Safari).';
+      const noVoiceMsg = 'مفيش صوت عربي مثبَّت على جهازك. من إعدادات الجهاز: اللغة والإدخال ← تحويل النص لكلام ← ثبّتي صوت عربي.';
+
+      if (!ttsSupported()) {
+        setStatus(unsupportedMsg);
+        if (playBtn) playBtn.disabled = true;
+      } else {
+        whenVoicesReady(voices => {
+          if (!voices.length) {
+            setStatus(noVoiceMsg);
+            if (playBtn) playBtn.disabled = true;
+          } else {
+            setStatus(`الصوت: ${voiceName()}`);
+          }
+        });
+      }
+
+      if (playBtn) playBtn.addEventListener('click', () => {
+        const res = speak(speechText, {
+          onEnd: () => { setSpeaking(false); setStatus('خلص الدرس. تقدر تسمعه تاني في أي وقت.'); },
+          onError: () => { setSpeaking(false); setStatus('حصل خطأ في التشغيل — جرّبي تاني.'); }
+        });
+        if (!res.ok) {
+          setStatus(res.reason === 'no-voice' ? noVoiceMsg : (res.reason === 'error' ? 'متصفحك رفض تشغيل الصوت — جرّبي تاني أو افتحي التطبيق في كروم.' : unsupportedMsg));
+          toast(res.reason === 'no-voice' ? 'مفيش صوت عربي على الجهاز' : 'القراءة الصوتية غير مدعومة');
+          return;
+        }
+        setSpeaking(true);
+        setStatus('بيقرأ دلوقتي…');
+      });
+
+      if (stopBtn) stopBtn.addEventListener('click', () => {
+        stop();
+        setSpeaking(false);
+        setStatus('اتوقف. تقدر تكمل في أي وقت.');
+      });
+
+      /* ---------- إكمال الدرس ---------- */
       const doToggle = async () => {
         await store.setLessonDone(u.id, l.n, !store.isLessonDone(u.id, l.n));
         const nowDone = store.isLessonDone(u.id, l.n);
@@ -202,11 +365,11 @@ export function lessonScreen(unitId, lessonN) {
           btn.textContent = nowDone ? 'تم إكمال الدرس — إلغاء' : 'علّم الدرس كمكتمل';
           btn.classList.toggle('btn--ghost', nowDone);
         }
-        const { toast } = await import('../ui.js');
         toast(nowDone ? 'تم تسجيل الدرس كمكتمل' : 'أُلغي إكمال الدرس');
       };
       root.querySelector('[data-action="mark-done"]').addEventListener('click', doToggle);
       store.setLast(u.id, l.n);
-    }
+    },
+    cleanup() { stop(); }
   };
 }
