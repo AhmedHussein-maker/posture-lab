@@ -5,16 +5,19 @@ import { mediaSlot, mountMedia } from '../media.js';
 function mediaFor(a) {
   const img = a.image || {};
   const file = img.file || null;
-  const ready = img.status === 'ready';
-  const badge = ready ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل');
-  const note = ready
-    ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
-    : (img.suggestion ? `الصورة المقترحة: ${img.suggestion}` : 'مكان محجوز لصورة الحركة');
-  return { cover: null, video: null, title: a.title, page: img.figure || '', badge, note };
+  const base = file ? file.split('/').pop() : '';
+  const hasFile = Boolean(base) && CARD_IMAGE_FILES.has(base);
+  const badge = hasFile ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل');
+  const note = hasFile
+    ? ''
+    : (img.status === 'ready'
+        ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
+        : (img.suggestion ? `الصورة المقترحة: ${String(img.suggestion).split(' — ')[0]}` : 'مكان محجوز لصورة الحركة'));
+  return { cover: hasFile ? './' + file : null, video: null, title: a.title, page: img.figure || '', badge, note };
 }
 
 import { store } from '../store.js';
-import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus } from '../data/activities.js';
+import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus, CARD_IMAGE_FILES } from '../data/activities.js';
 
 const bankState = { q: '', family: 'all', age: 'all' };
 

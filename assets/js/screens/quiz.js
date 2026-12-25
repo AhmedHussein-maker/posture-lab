@@ -64,7 +64,8 @@ export function quizScreen(unitId, opts = {}) {
   const gate = Boolean(opts.gate);
   // اختبار نهاية الوحدة: عيّنة عشوائية من البنك (١٠ أسئلة) بدل البنك كله،
   // فالمحاولة تبقى معقولة الطول والبنك يفضل للتدريب في شاشة بنك الأسئلة.
-  const GATE_SIZE = 10;
+  // ١٥ سؤالًا لو البنك ٥٠+ (طلب الدكتور)، وإلا ١٠، وكل محاولة بعيّنة مختلفة.
+  const GATE_SIZE = all.length >= 50 ? 15 : Math.min(10, all.length);
   const qs = gate && all.length > GATE_SIZE ? sample(all, GATE_SIZE) : all;
   const threshold = store.passThreshold();
   const attemptNo = store.attempts(u.id).length + 1;
