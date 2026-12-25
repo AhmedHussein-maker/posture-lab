@@ -100,7 +100,7 @@ function render() {
 
   const screen = resolve(path);
   const view = document.getElementById('view');
-  document.title = screen.title ? `${screen.title} · معمل تربية القوام` : 'معمل تربية القوام';
+  document.title = screen.title ? `${screen.title} · قوامي صح` : 'قوامي صح';
 
   renderAppbar(screen);
   renderTabs(screen);
