@@ -26,7 +26,7 @@ function cardHTML(a) {
         <span class="act__title">${esc(a.title)}</span>
         <span class="act__meta" style="display:flex">
           <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
-          <span class="chip chip--sm">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</span>
+          <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
           <span class="chip chip--sm">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
         </span>
         <span class="act__desc" style="display:block">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
@@ -161,7 +161,7 @@ export function activityScreen(id) {
         </div>
         <div class="card__title" style="margin:0;font-size:18px">${esc(a.goal)}</div>
         <div class="act-detail__grid">
-          <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</div></div>
+          <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</div></div>
           <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v">${esc(pr(a.time))}</div></div>
           <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v">${esc(a.tools)}</div></div>
         </div>

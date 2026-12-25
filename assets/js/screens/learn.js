@@ -160,7 +160,7 @@ export function lessonScreen(unitId, lessonN) {
         </div>
         <div class="act__meta">
           <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
-          <span class="chip chip--sm">${ar(a.ageMin)}–${ar(a.ageMax)} سنوات</span>
+          <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
           <span class="chip chip--sm">${esc(pr(a.time))}</span>
         </div>
         <div class="act__desc">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
