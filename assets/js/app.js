@@ -10,6 +10,7 @@ import { settingsScreen } from './screens/settings.js';
 import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
+import { applyLang, translateTree, t } from './i18n.js';
 
 const TABS = [
   { key: 'home', label: 'الرئيسية', icon: 'home', href: '#/' },
@@ -63,6 +64,7 @@ function renderAppbar(screen) {
   const a = screen.appbar || { title: screen.title || '' };
   const back = a.back ? `<a class="icon-btn" href="${a.back}" aria-label="رجوع">${icon('chevronRight', 20)}</a>` : '';
   const logo = a.logo ? `<div class="appbar__logo">${esc(a.logo)}</div>` : '';
+  const langBtn = `<button class="icon-btn lang-btn" data-action="toggle-lang" aria-label="Language">${store.lang() === 'en' ? 'ع' : 'EN'}</button>`;
   const actions = (a.actions || []).map(x => {
     if (x.text) return `<span class="${x.cls || 'chip chip--sm'}" ${x.id ? `id="${x.id}"` : ''}>${esc(x.text)}</span>`;
     return `<button class="icon-btn ${x.on ? 'is-on' : ''}" data-action="${x.action}" aria-label="${esc(x.label || '')}">${icon(x.icon, 20)}</button>`;
@@ -71,7 +73,14 @@ function renderAppbar(screen) {
   bar.innerHTML = `${back}${logo}<div class="appbar__titles">
       <div class="appbar__title">${esc(a.title || '')}</div>
       ${a.sub ? `<div class="appbar__sub">${esc(a.sub)}</div>` : ''}
-    </div><div class="appbar__actions">${actions}</div>`;
+    </div><div class="appbar__actions">${actions}${langBtn}</div>`;
+
+  const langEl = bar.querySelector('[data-action="toggle-lang"]');
+  if (langEl) langEl.addEventListener('click', async () => {
+    await store.setLang(store.lang() === 'en' ? 'ar' : 'en');
+    applyLang(store.lang());
+    render();
+  });
 
   bar.querySelectorAll('[data-action="toggle-theme"]').forEach(btn => {
     btn.addEventListener('click', async () => {
@@ -105,7 +114,9 @@ function render() {
 
   const screen = resolve(path);
   const view = document.getElementById('view');
-  document.title = screen.title ? `${screen.title} · قوامي صح` : 'قوامي صح';
+  document.title = store.lang() === 'en'
+    ? (screen.title ? `${t(screen.title)} · Qawami Sah` : 'Qawami Sah')
+    : (screen.title ? `${screen.title} · قوامي صح` : 'قوامي صح');
 
   renderAppbar(screen);
   renderTabs(screen);
@@ -113,9 +124,13 @@ function render() {
   view.scrollTop = 0;
   window.scrollTo(0, 0);
 
+  applyLang(store.lang());
+  if (store.lang() === 'en') translateTree(document.body);
+
   if (typeof screen.mount === 'function') {
     try { screen.mount(view); } catch (e) { console.error('[mount]', e); }
   }
+  if (store.lang() === 'en') translateTree(document.body);
   cleanup = screen.cleanup || null;
 }
 

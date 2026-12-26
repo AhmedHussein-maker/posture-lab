@@ -627,3 +627,8 @@ tbody td:first-child{font-weight:600}
 .act__title{display:block;overflow-wrap:anywhere}
 .act__meta{max-width:100%}
 .act__desc{overflow-wrap:anywhere}
+
+/* ---------- الوضع الإنجليزي: الواجهة LTR ومحتوى الكتاب يبقى RTL ---------- */
+html.lang-en [data-ar-content]{direction:rtl;text-align:right}
+html.lang-en .ar-content{direction:rtl;text-align:right}
+html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size:13px}

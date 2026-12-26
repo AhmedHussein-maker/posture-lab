@@ -4,7 +4,7 @@
  * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
  * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
  */
-const CACHE_VERSION = 'posture-lab-v35';
+const CACHE_VERSION = 'posture-lab-v38';
 
 const PRECACHE = [
   './',
@@ -13,6 +13,7 @@ const PRECACHE = [
   './assets/css/app.css',
   './assets/js/app.js',
   './assets/js/config.js',
+  './assets/js/i18n.js',
   './assets/js/store.js',
   './assets/js/ui.js',
   './assets/js/speak.js',

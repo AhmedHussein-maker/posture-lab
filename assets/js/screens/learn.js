@@ -5,6 +5,7 @@ import { META, UNITS, OUTSIDE_UNITS, getUnit, getLesson, neighbours, readingMinu
 import { ACTIVITIES, getActivity, familyLabel, STATUS_LABEL } from '../data/activities.js';
 import { mediaSlot, mountMedia } from '../media.js';
 import { ttsSupported, whenVoicesReady, speak, stop, voiceName } from '../speak.js';
+import { t } from '../i18n.js';
 
 /* ------------------------------ الوحدات ------------------------------ */
 export function unitsScreen() {
@@ -244,7 +245,7 @@ export function lessonScreen(unitId, lessonN) {
   const withMedia = slots.length
     ? [...blockList.slice(0, insertAt), ...slots, ...blockList.slice(insertAt)]
     : blockList;
-  const bodyHtml = withMedia.join('');
+  const bodyHtml = blockList.length ? `<div class="ar-content" data-ar-content dir="rtl">${withMedia.join('')}</div>` : withMedia.join('');
 
   const importState = blockList.length ? '' : `
     <div class="block block--locked">
@@ -331,7 +332,7 @@ export function lessonScreen(unitId, lessonN) {
       const stopBtn = root.querySelector('[data-action="speak-stop"]');
       let speaking = false;
 
-      const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
+      const setStatus = (msg) => { if (statusEl) statusEl.textContent = store.lang() === 'en' ? t(msg) : msg; };
       const setSpeaking = (on) => {
         speaking = on;
         if (playBtn) playBtn.disabled = on;

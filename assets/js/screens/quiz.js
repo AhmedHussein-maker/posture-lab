@@ -4,7 +4,10 @@ import { store } from '../store.js';
 import { UNITS, getUnit } from '../data/curriculum.js';
 import { questionsForUnit, QUESTIONS } from '../data/questions.js';
 
-const LETTERS = ['أ', 'ب', 'ج', 'د'];
+const LETTERS_AR = ['أ', 'ب', 'ج', 'د'];
+const LETTERS_EN = ['A', 'B', 'C', 'D'];
+/** أحرف الخيارات بحسب لغة الواجهة (نص السؤال نفسه يبقى عربيًا). */
+const LETTERS = () => (store.lang() === 'en' ? LETTERS_EN : LETTERS_AR);
 
 /** عيّنة عشوائية بلا تكرار. */
 function sample(list, n) {
@@ -75,7 +78,9 @@ export function quizScreen(unitId, opts = {}) {
 
   function elapsed() {
     const s = Math.floor((Date.now() - state.startedAt) / 1000);
-    return `${ar(Math.floor(s / 60))}:${ar(String(s % 60).padStart(2, '0'))}`;
+    const mm = String(Math.floor(s / 60));
+    const ss = String(s % 60).padStart(2, '0');
+    return store.lang() === 'en' ? `${mm}:${ss}` : `${ar(Number(mm))}:${ar(Number(ss))}`;
   }
 
   function segments() {
@@ -97,13 +102,13 @@ export function quizScreen(unitId, opts = {}) {
       } else if (i === state.selected) cls = 'is-selected';
       return `<button class="opt ${cls}" data-opt="${i}" ${state.checked ? 'disabled' : ''}>
         <span class="opt__text">${esc(o)}</span>
-        <span class="opt__letter">${LETTERS[i]}</span>
+        <span class="opt__letter">${LETTERS()[i]}</span>
       </button>`;
     }).join('');
 
     const explain = state.checked
       ? `<div class="block explain" style="border-color:${state.selected === q.answer ? 'var(--green)' : 'var(--danger)'}">
-          <div class="block__k">${state.selected === q.answer ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + LETTERS[q.answer]}</div>
+          <div class="block__k">${state.selected === q.answer ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + LETTERS()[q.answer]}</div>
           <p class="block__v">${esc(q.explain)}</p>
           <div class="callout__page" style="text-align:right">${esc(q.page)}</div>
         </div>`
@@ -116,9 +121,9 @@ export function quizScreen(unitId, opts = {}) {
       ${segments()}
       <div class="q-card">
         <div class="q-card__n">السؤال ${ar(state.i + 1)}</div>
-        <div class="q-card__text">${esc(q.q)}</div>
+        <div class="q-card__text" data-ar-content dir="rtl">${esc(q.q)}</div>
       </div>
-      <div class="options">${opts}</div>
+      <div class="options" data-ar-content dir="rtl">${opts}</div>
 
       <div class="card card--tight" style="margin-top:14px">
         <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px">

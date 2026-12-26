@@ -15,7 +15,7 @@ const DEFAULT_STATE = {
   last: { u: 5, l: 2 },   // آخر درس مفتوح
   quizzes: {},            // { '5': [ {score,total,at} ] }
   unitTests: {},          // { '1': { best:{score,total,pct,at}, passed, attempts } }
-  settings: { passThreshold: 70 }, // نسبة النجاح في اختبار نهاية الوحدة
+  settings: { passThreshold: 70, lang: 'ar' }, // نسبة النجاح + لغة الواجهة
   theme: null,            // 'light' | 'dark' | null
   createdAt: null
 };
@@ -133,6 +133,8 @@ export const store = {
 
   /* ---------- بوابة نهاية الوحدة ---------- */
   passThreshold() { return state.settings.passThreshold; },
+  lang() { return state.settings.lang === 'en' ? 'en' : 'ar'; },
+  async setLang(v) { return this._commit(s => { s.settings.lang = v === 'en' ? 'en' : 'ar'; }); },
   async setPassThreshold(n) {
     const v = Math.max(50, Math.min(100, Math.round(Number(n) / 5) * 5));
     return this._commit(s => { s.settings.passThreshold = v; });
