@@ -1,4 +1,11 @@
 /** أدوات واجهة مشتركة: أرقام عربية، رموز، توست، نافذة تأكيد. */
+import { t } from './i18n.js';
+
+/** نص واجهة: يُترجم لما تكون واجهة التطبيق إنجليزية (التوست والنوافذ تُبنى بعد الترجمة). */
+function uiText(s) {
+  const el = document.documentElement;
+  return el.getAttribute('lang') === 'en' ? t(String(s)) : String(s);
+}
 
 const AR = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
@@ -32,8 +39,8 @@ export function esc(s) {
 const ICONS = {
   home: '<path d="M3.2 10.6 12 3.4l8.8 7.2V20a1.4 1.4 0 0 1-1.4 1.4h-4.3v-5.7H8.9v5.7H4.6A1.4 1.4 0 0 1 3.2 20z"/>',
   book: '<path d="M4.4 5.2A2.2 2.2 0 0 1 6.6 3H19.6v18H6.6a2.2 2.2 0 0 1-2.2-2.2z"/><path d="M4.4 17.4h15.2"/>',
-  activities: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v3.4M12 16.8v3.4M3.8 12h3.4M16.8 12h3.4"/>',
-  quiz: '<circle cx="12" cy="12" r="8.4"/><path d="m8.6 12.2 2.4 2.4 4.5-4.8"/>',
+  activities: '<path d="M3.6 19.6c2.5-7.4 5.3-11.1 8.4-11.1s5.9 3.7 8.4 11.1"/><circle cx="12" cy="4.9" r="2"/>',
+  quiz: '<path d="M6.4 3.6h7l4.2 4.2v12.6H6.4z"/><path d="M13.4 3.6V8h4.2"/><path d="M9.8 12.4a1.9 1.9 0 1 1 2.5 1.8c-.4.2-.6.6-.6 1v.3"/><circle cx="11.7" cy="17.2" r=".95" fill="currentColor" stroke="none"/>',
   progress: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
   chevronRight: '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
   chevronLeft: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
@@ -100,7 +107,7 @@ export function toast(message) {
     el.className = 'toast';
     document.body.appendChild(el);
   }
-  el.textContent = message;
+  el.textContent = uiText(message);
   requestAnimationFrame(() => el.classList.add('is-on'));
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('is-on'), 2200);
@@ -110,11 +117,11 @@ export function confirmDialog({ title, text, confirmLabel = 'تأكيد', cancel
   const wrap = document.createElement('div');
   wrap.className = 'modal';
   wrap.innerHTML = `<div class="modal__box" role="dialog" aria-modal="true">
-      <div class="modal__title">${esc(title)}</div>
-      <p class="modal__text">${esc(text)}</p>
+      <div class="modal__title">${esc(uiText(title))}</div>
+      <p class="modal__text">${esc(uiText(text))}</p>
       <div class="modal__actions">
-        <button class="btn btn--ghost" data-x="cancel">${esc(cancelLabel)}</button>
-        <button class="btn ${danger ? 'btn--danger' : ''}" data-x="ok">${esc(confirmLabel)}</button>
+        <button class="btn btn--ghost" data-x="cancel">${esc(uiText(cancelLabel))}</button>
+        <button class="btn ${danger ? 'btn--danger' : ''}" data-x="ok">${esc(uiText(confirmLabel))}</button>
       </div>
     </div>`;
   const close = () => wrap.remove();
@@ -153,12 +160,15 @@ export function timeAgo(iso) {
   if (!iso) return '';
   const diff = Date.now() - new Date(iso).getTime();
   const min = Math.round(diff / 60000);
-  if (min < 1) return 'الآن';
-  if (min < 60) return `قبل ${ar(min)} دقيقة`;
+  const en = latinUi();
+  if (min < 1) return en ? 'just now' : 'الآن';
+  if (min < 60) return en ? `${min} min ago` : `قبل ${ar(min)} دقيقة`;
   const hr = Math.round(min / 60);
-  if (hr < 24) return `قبل ${ar(hr)} ساعة`;
+  if (hr < 24) return en ? `${hr} hr ago` : `قبل ${ar(hr)} ساعة`;
   const day = Math.round(hr / 24);
-  if (day < 30) return `قبل ${ar(day)} يوم`;
+  if (day < 30) return en ? `${day} ${day === 1 ? 'day' : 'days'} ago` : `قبل ${ar(day)} يوم`;
   const d = new Date(iso);
-  return `${ar(d.getDate())}/${ar(d.getMonth() + 1)}/${ar(d.getFullYear())}`;
+  return en
+    ? `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`
+    : `${ar(d.getDate())}/${ar(d.getMonth() + 1)}/${ar(d.getFullYear())}`;
 }

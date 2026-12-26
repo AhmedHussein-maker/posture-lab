@@ -46,7 +46,7 @@ function cardHTML(a) {
         <span class="act__meta" style="display:flex">
           <span class="chip chip--sm chip--green" data-ar-content dir="rtl">${esc(a.goal)}</span>
           <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
-          <span class="chip chip--sm" data-ar-content dir="rtl">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
+          ${a.time && a.time !== '—' ? `<span class="chip chip--sm" data-ar-content dir="rtl">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>` : ''}
         </span>
         <span class="act__desc" style="display:block" data-ar-content dir="rtl">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
       </a>
@@ -147,7 +147,7 @@ export function activityScreen(id) {
     ? `<div class="block">
         <div class="block__k">الخطوات</div>
         <ol style="display:flex;flex-direction:column;gap:8px;padding-inline-start:18px;list-style:arabic-indic">
-          ${a.steps.map(s => `<li style="font-size:13.5px;line-height:1.85" data-ar-content dir="rtl">${esc(s)}</li>`).join('')}
+          ${a.steps.map(s => `<li style="font-size:0.875rem;line-height:1.85" data-ar-content dir="rtl">${esc(s)}</li>`).join('')}
         </ol>
       </div>`
     : `<div class="block block--locked">
@@ -179,10 +179,10 @@ export function activityScreen(id) {
           <span class="chip chip--green">${esc(familyLabel(a.family))}</span>
           <span class="badge ${st.cls}">${esc(st.text)}</span>
         </div>
-        <div class="card__title" style="margin:0;font-size:18px" data-ar-content dir="rtl">${esc(a.goal)}</div>
+        <div class="card__title" style="margin:0;font-size:1.25rem" data-ar-content dir="rtl">${esc(a.goal)}</div>
         <div class="act-detail__grid">
           <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</div></div>
-          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v" data-ar-content dir="rtl">${esc(pr(a.time))}</div></div>
+          ${a.time && a.time !== '—' ? `<div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v" data-ar-content dir="rtl">${esc(pr(a.time))}</div></div>` : ''}
           <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v" data-ar-content dir="rtl">${esc(a.tools)}</div></div>
         </div>
       </div>
@@ -199,7 +199,7 @@ export function activityScreen(id) {
       </div>
 
       <button class="btn btn--block ${saved ? 'btn--ghost' : ''}" data-action="save" style="margin-top:16px">
-        ${saved ? 'محفوظة في بطاقاتك — إزالة' : 'احفظ البطاقة'}
+        ${saved ? 'محفوظة في بطاقاتك — إزالة' : 'احفظي البطاقة'}
       </button>
 
       <p class="note" data-ar-content dir="rtl">المصدر: ${esc(a.source)} · ص ${esc(pr(a.pages))}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
@@ -210,7 +210,7 @@ export function activityScreen(id) {
       btn.addEventListener('click', async () => {
         await store.toggleBookmark(a.id);
         const on = store.isBookmarked(a.id);
-        btn.textContent = on ? 'محفوظة في بطاقاتك — إزالة' : 'احفظ البطاقة';
+        btn.textContent = on ? 'محفوظة في بطاقاتك — إزالة' : 'احفظي البطاقة';
         btn.classList.toggle('btn--ghost', on);
         const { toast } = await import('../ui.js');
         toast(on ? 'تم حفظ البطاقة' : 'أُزيلت من المحفوظات');

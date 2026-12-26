@@ -42,7 +42,7 @@ export function quizListScreen() {
     body: `
       <div class="card" style="margin-top:6px">
         <div class="card__title">أسئلة تدريب</div>
-        <p style="font-size:13px;line-height:1.8;color:var(--muted)">
+        <p style="font-size:0.875rem;line-height:1.8;color:var(--muted)">
           ${ar(QUESTIONS.length)} سؤالًا موزعة على الوحدات، بسؤال واحد في الشاشة، وتلميح يشير إلى موضع المعلومة في الكتاب،
           وشرح للإجابة بعد التحقق.
         </p>
@@ -88,7 +88,7 @@ export function quizScreen(unitId, opts = {}) {
   }
 
   function footerLabel() {
-    if (!state.checked) return 'تحقق من الإجابة';
+    if (!state.checked) return 'تحققي من الإجابة';
     return state.i === qs.length - 1 ? 'عرض النتيجة' : 'السؤال التالي';
   }
 
@@ -100,36 +100,41 @@ export function quizScreen(unitId, opts = {}) {
         if (i === q.answer) cls = 'is-correct';
         else if (i === state.selected) cls = 'is-wrong';
       } else if (i === state.selected) cls = 'is-selected';
+      // دائرة الحرف أول عنصر: تقع في بداية السطر (يمين في RTL)، وفيها صح/خطأ بعد التحقق
+      const mark = state.checked && i === q.answer ? icon('check', 18)
+        : (state.checked && i === state.selected ? icon('close', 18) : LETTERS()[i]);
       return `<button class="opt ${cls}" data-opt="${i}" ${state.checked ? 'disabled' : ''}>
+        <span class="opt__letter">${mark}</span>
         <span class="opt__text">${esc(o)}</span>
-        <span class="opt__letter">${LETTERS()[i]}</span>
       </button>`;
     }).join('');
 
     const explain = state.checked
-      ? `<div class="block explain" style="border-color:${state.selected === q.answer ? 'var(--green)' : 'var(--danger)'}">
+      ? `<div class="block explain" style="border-color:${state.selected === q.answer ? 'var(--brand)' : 'var(--danger)'}">
           <div class="block__k">${state.selected === q.answer ? 'إجابة صحيحة' : 'الإجابة الصحيحة: ' + LETTERS()[q.answer]}</div>
           <p class="block__v">${esc(q.explain)}</p>
           <div class="callout__page" style="text-align:right">${esc(q.page)}</div>
         </div>`
       : `<div class="block block--locked" style="display:flex;align-items:center;gap:8px;justify-content:space-between">
-          <span class="block__v" style="font-size:12.5px">شرح الإجابة يظهر بعد التحقق</span>
+          <span class="block__v" style="font-size:0.8125rem">شرح الإجابة يظهر بعد التحقق</span>
           ${icon('lock', 16)}
         </div>`;
 
     return `
       ${segments()}
       <div class="q-card">
-        <div class="q-card__n">السؤال ${ar(state.i + 1)}</div>
+        <div class="q-card__n">السؤال ${ar(state.i + 1)}${state.checked
+          ? ` · <span class="badge ${state.selected === q.answer ? 'badge--ok' : 'badge--danger'}">${state.selected === q.answer ? 'صحيحة' : 'خطأ'}</span>`
+          : ''}</div>
         <div class="q-card__text" data-ar-content dir="rtl">${esc(q.q)}</div>
       </div>
       <div class="options" data-ar-content dir="rtl">${opts}</div>
 
       <div class="card card--tight" style="margin-top:14px">
-        <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:0.8125rem">
           <span class="muted">${gate ? 'نهاية الوحدة' : 'أسئلة الوحدة'}</span><span>${ar(qs.length)} أسئلة · ${ar(qs.length)} دقائق</span>
         </div>
-        <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-top:6px">
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:0.8125rem;margin-top:6px">
           <span class="muted">المحاولة</span><span>${attemptNo === 1 ? 'الأولى' : `رقم ${ar(attemptNo)}`}</span>
         </div>
       </div>
@@ -155,7 +160,7 @@ export function quizScreen(unitId, opts = {}) {
       return `
         <div class="card center ${passed ? 'result--pass' : 'result--fail'}" style="margin-top:10px;padding:26px 18px">
           <div class="result__badge">${icon(passed ? 'check' : 'lock', 22)}</div>
-          <div style="font-family:var(--font-display);font-weight:700;font-size:34px;margin-top:8px">${pct(p)}</div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:2rem;margin-top:8px">${pct(p)}</div>
           <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة · المطلوب ${pct(threshold)}</p>
           <p class="note" style="margin-top:12px;line-height:1.9">
             ${passed
@@ -179,7 +184,7 @@ export function quizScreen(unitId, opts = {}) {
     }
     return `
       <div class="card center" style="margin-top:10px;padding:26px 18px">
-        <div style="font-family:var(--font-display);font-weight:700;font-size:34px">${pct(p)}</div>
+        <div style="font-family:var(--font-display);font-weight:700;font-size:2rem">${pct(p)}</div>
         <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة</p>
         <p class="note" style="margin-top:10px">${p >= 80 ? 'مستوى مطمئن — راجعي الأسئلة التي أخطأت فيها فقط.' : 'راجعي صفحات الكتاب المشار إليها في التلميحات، ثم أعيدي المحاولة.'}</p>
       </div>

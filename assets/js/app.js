@@ -8,6 +8,7 @@ import { activitiesScreen, activityScreen } from './screens/activities.js';
 import { quizListScreen, quizScreen } from './screens/quiz.js';
 import { settingsScreen } from './screens/settings.js';
 import { planScreen } from './screens/plan.js';
+import { balanceScreen } from './screens/balance.js';
 import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
@@ -26,6 +27,9 @@ const TABS = [
 
 let cleanup = null;
 
+/* شاشات الأقسام اللي يظهر فيها العلامة المائية؛ الدرس والاختبار والقراءة تفضل نضيفة. */
+const WM_ROUTES = new Set(['/', '/units', '/activities', '/plan', '/toolkit']);
+
 function resolve(path) {
   if (path === '' || path === '/') return homeScreen();
   if (path === '/consent') return consentScreen();
@@ -36,6 +40,7 @@ function resolve(path) {
   if (path === '/toolkit') return toolkitScreen();
   if (path === '/settings') return settingsScreen();
   if (path === '/plan') return planScreen();
+  if (path === '/balance') return balanceScreen();
 
   let m;
   if ((m = path.match(/^\/unit\/(\d+)$/))) return unitScreen(m[1]);
@@ -47,12 +52,17 @@ function resolve(path) {
   return homeScreen();
 }
 
+/** حجم النص: يُضبط من الإعدادات (١٤/١٦/١٨) على جذر الصفحة فتكبر كل الأحجام معه. */
+function applyFontSize() {
+  document.documentElement.style.fontSize = `${store.fontSize()}px`;
+}
+
 function applyTheme() {
   const saved = store.theme();
   const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0E1714' : '#FBF8F2');
+  if (meta) meta.setAttribute('content', dark ? '#0A1420' : '#F3F7FC');
 }
 
 function renderAppbar(screen) {
@@ -119,6 +129,7 @@ function render() {
 
   // اللغة تُطبَّق قبل بناء الشاشة: الأرقام في الواجهة الإنجليزية تُبنى لاتينية من أول مرة.
   applyLang(store.lang());
+  applyFontSize();
 
   const screen = resolve(path);
   const view = document.getElementById('view');
@@ -126,6 +137,7 @@ function render() {
     ? (screen.title ? `${t(screen.title)} · Qawami Sah` : 'Qawami Sah')
     : (screen.title ? `${screen.title} · قوامي صح` : 'قوامي صح');
 
+  document.body.classList.toggle('wm-on', WM_ROUTES.has(path));
   renderAppbar(screen);
   renderTabs(screen);
   view.innerHTML = screen.body || '';
@@ -145,6 +157,7 @@ function render() {
 async function boot() {
   await store.init();
   applyTheme();
+  applyFontSize();
   window.addEventListener('hashchange', render);
   render();
 

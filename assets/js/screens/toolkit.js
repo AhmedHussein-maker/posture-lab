@@ -12,6 +12,15 @@ export function toolkitScreen() {
       <span class="row__chev">${icon('chevronLeft', 18)}</span>
     </a>`).join('');
 
+  const toolRow = `<a class="row" href="#/balance">
+      <span class="row__num" style="background:var(--green-tint);color:var(--green)">${icon('tool', 15)}</span>
+      <span class="row__body">
+        <span class="row__title" style="display:block">خط الاتزان — النقاط الخمس</span>
+        <span class="row__meta" style="display:block">فيديو الشرح والنقاط الخمس</span>
+      </span>
+      <span class="row__chev">${icon('chevronLeft', 18)}</span>
+    </a>`;
+
   const outsideLinks = { 'المقدمة وأهداف التعلم المجمّعة': '#/read/intro', 'حقيبة الأدوات': '#/toolkit', 'مكتبة مرجعية': '#/read/library', 'المراجع': '#/read/refs' };
   const outside = OUTSIDE_UNITS.map(o => `<a class="row" href="${outsideLinks[o.title] || '#/toolkit'}">
       <span class="row__num">${icon('doc', 15)}</span>
@@ -28,7 +37,7 @@ export function toolkitScreen() {
     appbar: { title: 'حقيبة الأدوات', sub: 'ملاحق الكتاب كأدوات عمل · ص ١٠٢–١١٠', back: '#/' },
     body: `
       <p class="note" style="margin-top:6px">الملاحق ليست وحدات تُدرَّس، بل أدوات عمل داخل التطبيق. نماذج الكتاب نفسها متاحة كاملة كما وردت (قائمة الملاحظة، سجل المتابعة، نموذج التحويل، نشرة الأهل، خطة النشاط، المصطلحات). الملء داخل التطبيق وحفظ بيانات الأطفال يأتي في مرحلة تالية.</p>
-      <div class="rows" style="margin-top:14px">${rows}</div>
+      <div class="rows" style="margin-top:14px">${toolRow}${rows}</div>
 
       <div class="section-head"><h2>خارج الوحدات</h2></div>
       <div class="rows">${outside}</div>

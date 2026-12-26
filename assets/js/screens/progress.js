@@ -4,6 +4,14 @@ import { store, overallPercent, completedCount, totalLessons, unitPercent, unitD
 import { UNITS, getUnit } from '../data/curriculum.js';
 import { ACTIVITIES } from '../data/activities.js';
 
+/** سطر الموافقة: يُبنى بلغة الواجهة نفسها (النص فقط، بلا تغيير تصميم). */
+function consentLine() {
+  const when = timeAgo(store.consentDate());
+  return store.lang() === 'en'
+    ? `Consent recorded ${when} · Notice version 1.0`
+    : `الموافقة مسجّلة بتاريخ ${when} · نسخة الإشعار ${ar('1.0')}`;
+}
+
 export function progressScreen() {
   const s = store.get();
   const best = store.bestQuiz();
@@ -34,7 +42,7 @@ export function progressScreen() {
       <div class="card" style="margin-top:6px">
         <div class="ring-card">
           <div style="flex:1">
-            <div style="font-family:var(--font-display);font-weight:700;font-size:16px">${ar(completedCount())} من ${ar(totalLessons())} درسًا</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:1rem">${ar(completedCount())} من ${ar(totalLessons())} درسًا</div>
             <p class="sub" style="margin-top:6px;line-height:1.7">
               أكملت ${cardsWord(saved)} نشاط${best ? `، وأفضل نتيجة في الاختبارات ${pct(best.pct)}` : ''}.
             </p>
@@ -65,7 +73,7 @@ export function progressScreen() {
       <div class="card" style="display:flex;align-items:center;gap:12px">
         <div style="flex:1">
           <div class="mini__k">الخطوة التالية</div>
-          <div style="font-size:14px;font-weight:600;margin-top:4px">أكملي الدرس ${ar(lesson.n)} في الوحدة ${ar(unit.id)}</div>
+          <div style="font-size:0.875rem;font-weight:600;margin-top:4px">أكملي الدرس ${ar(lesson.n)} في الوحدة ${ar(unit.id)}</div>
         </div>
         <a class="btn btn--ghost btn--sm" href="#/lesson/${unit.id}/${lesson.n}">متابعة</a>
       </div>
@@ -79,7 +87,7 @@ export function progressScreen() {
         <button class="btn btn--ghost" data-action="export">${icon('download', 17)} صدّري بياناتك</button>
         <button class="btn btn--ghost" data-action="delete">${icon('trash', 17)} حذف بياناتي</button>
       </div>
-      <p class="note note--center">الموافقة مسجّلة بتاريخ ${esc(timeAgo(store.consentDate()))} · نسخة الإشعار ${ar('1.0')}</p>
+      <p class="note note--center">${esc(consentLine())}</p>
     
       <div class="btn-row" style="margin-top:14px">
         <a class="btn btn--ghost btn--block" href="#/settings">${icon('gear', 16)} الإعدادات</a>

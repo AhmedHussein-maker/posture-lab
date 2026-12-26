@@ -12,10 +12,10 @@ const T = {
   'قوامي صح': 'Qawami Sah', 'بنك الأنشطة': 'Activity bank', 'بنك الأسئلة': 'Question bank',
   'الموافقة والخصوصية': 'Consent & privacy',
   /* أزرار عامة */
-  'رجوع': 'Back', 'حفظ': 'Save', 'احفظ البطاقة': 'Save card', 'حفظ البطاقة': 'Save card',
+  'رجوع': 'Back', 'حفظ': 'Save', 'احفظي البطاقة': 'Save card', 'حفظ البطاقة': 'Save card',
   'محفوظة في بطاقاتك — إزالة': 'Saved — remove', 'تم حفظ البطاقة': 'Card saved',
   'أُزيلت من المحفوظات': 'Removed from saved', 'إلغاء': 'Cancel', 'تأكيد': 'Confirm',
-  'احذف': 'Delete', 'احذف نهائيًا': 'Delete permanently', 'حذف البيانات المحفوظة': 'Delete saved data',
+  'احذفي': 'Delete', 'احذف نهائيًا': 'Delete permanently', 'حذف البيانات المحفوظة': 'Delete saved data',
   'حذف كل بياناتي': 'Delete all my data', 'تم حذف كل البيانات المحفوظة': 'All saved data deleted',
   'تم تصدير نسخة من بياناتك': 'Your data copy was exported',
   'هيتمسح أي شيء محفوظ على هذا الجهاز من التطبيق: تقدمك، محفوظاتك، ونتائج أسئلتك.':
@@ -26,7 +26,7 @@ const T = {
   'خيارات الوحدة': 'Unit options', 'تعليم الوحدة كاملة': 'Mark whole unit done',
   'علّم كل الدروس': 'Mark all lessons', 'تم تعليم الوحدة كمكتملة': 'Unit marked complete',
   'حالة الدرس': 'Lesson status', 'تم إكمال الدرس — إلغاء': 'Completed — undo',
-  'علّم الدرس كمكتمل': 'Mark lesson complete', 'السابق': 'Previous', 'التالي': 'Next',
+  'علّمي الدرس كمكتمل': 'Mark lesson complete', 'السابق': 'Previous', 'التالي': 'Next',
   'تم تسجيل الدرس كمكتمل': 'Lesson marked complete', 'أُلغي إكمال الدرس': 'Lesson completion undone',
   'من الكتاب': 'From the book', 'حركة الدرس': 'Lesson motion', 'حركة النشاط': 'Activity motion',
   'الأهداف': 'Objectives', 'أهداف الوحدة': 'Unit objectives', 'الدروس': 'Lessons',
@@ -61,7 +61,7 @@ const T = {
   'الأمان': 'Safety', 'التقويم': 'Assessment', 'التدرج': 'Progression', 'سنوات': 'years',
   'الخطوات': 'Steps',
   /* الاختبار */
-  'تحقق من الإجابة': 'Check answer', 'عرض النتيجة': 'Show result', 'السؤال التالي': 'Next question',
+  'تحققي من الإجابة': 'Check answer', 'عرض النتيجة': 'Show result', 'السؤال التالي': 'Next question',
   'إجابة صحيحة': 'Correct answer', 'الإجابة الصحيحة: ': 'Correct answer: ',
   'نهاية الوحدة': 'End of unit', 'أسئلة الوحدة': 'Unit questions', 'الأولى': 'First',
   'اختبار إلزامي لفتح الوحدة التالية': 'Required to unlock the next unit',
@@ -212,7 +212,39 @@ const T = {
   'قرأت الإشعار، وأوافق على حفظ بيانات الاستخدام على جهازي.': 'I have read the notice and agree to usage data being stored on my device.',
   'أوافق وأبدأ': 'I agree, start',
   'حذف أي بيانات محفوظة على هذا الجهاز': 'Delete any data saved on this device',
-  'نسخة الإشعار ١.٠ · قوامي صح ٠.١': 'Notice version 1.0 · Qawami Sah 0.1'
+  'نسخة الإشعار ١.٠ · قوامي صح ٠.١': 'Notice version 1.0 · Qawami Sah 0.1',
+  /* خط الاتزان */
+  'خط الاتزان': 'Plumb line',
+  'فيديو الشرح · النقاط الخمس': 'Video walkthrough · the five points',
+  'النقاط الخمس': 'The five points',
+  'إعادة': 'Replay',
+  'الفيديو قيد الاستكمال — يُضاف عند وصوله': 'Video pending — it is added when it arrives',
+  'متصفحك رفض التشغيل — جرّبي تاني.': 'Your browser blocked playback — try again.',
+  'خط الاتزان · من الجانب': 'Plumb line · side view',
+  'خط رأسي من الأذن للكاحل، لازم يعدّي على الكتف والورك والركبة.':
+    'A vertical line from the ear to the ankle. It should pass through the shoulder, hip and knee.',
+  'الأذن': 'Ear', 'الكتف': 'Shoulder', 'الورك': 'Hip', 'الركبة': 'Knee', 'الكاحل': 'Ankle',
+  'الرأس مرفوع': 'Head held up',
+  'مشدود للخلف': 'Drawn back',
+  'مش مدفوع لقدام': 'Not pushed forward',
+  'مشدودة قليلًا': 'Slightly firm, not locked back',
+  'الوزن على القدم كلها': 'Weight over the whole foot',
+  'تم': 'Done',
+  'خط الاتزان — النقاط الخمس': 'Plumb line — the five points',
+  'خط الاتزان — فيديو الشرح': 'Plumb line — video walkthrough',
+  'فيديو الشرح والنقاط الخمس': 'Video walkthrough and the five points',
+  /* الرئيسية والحالة الفارغة */
+  'ابدأ من الدرس الأول': 'Start with lesson 1',
+  'ابدأ القراءة': 'Start reading',
+  'دروس في الوحدة': 'lessons in this unit',
+  'أكمل من حيث توقفت': 'Continue where you left off',
+  'متابعة القراءة': 'Continue reading',
+  /* الاختبار: النتيجة بالكلمة مش باللون وحده */
+  'صحيحة': 'Correct', 'خطأ': 'Wrong',
+  /* الإعدادات */
+  'حجم النص': 'Text size', 'صغير': 'Small', 'عادي': 'Default', 'كبير': 'Large',
+  'الحجم الافتراضي ١٦، والتطبيق يكبّر كل النصوص مع الاختيار.':
+    'The default is 16, and the whole interface scales with your choice.'
 };
 
 /* أنماط للنصوص المتغيّرة (أرقام/عدّادات) */
@@ -227,6 +259,7 @@ const P = [
   [/^(\d+)\s*أسئلة\s*·\s*تصحيح فوري$/, '$1 questions · instant feedback'],
   [/^(\d+)\s*أسئلة من\s*(\d+)\s*·\s*النجاح\s*(\d+)٪$/, '$1 of $2 questions · pass mark $3%'],
   [/^(\d+)\s*وحدات\s*·\s*(\d+)\s*درسًا\s*·\s*ص\s*([\d–-]+)$/, '$1 units · $2 lessons · p. $3'],
+  [/^(\d+)\s*دروس في الوحدة$/, '$1 lessons in this unit'],
   [/^(\d+)\s*دروس$/, '$1 lessons'],
   [/^(\d+)\s*دقائق$/, '$1 min'],
   [/^السؤال\s+(\d+)$/, 'Question $1'],
@@ -285,7 +318,7 @@ const P = [
   [/^موضع المعلومة في الكتاب: ص ([\d–-]+)$/, 'Book reference: p. $1'],
   [/^الوحدة (\d+) · ص ([\d–-]+)$/, 'Unit $1 · p. $2'],
   [/^اختبار الوحدة (\d+) · (.+)$/, 'Unit $1 test · $2'],
-  [/^الوحدة (\d+)$/, 'Unit $1']
+  [/^الوحدة (\d+)$/, 'Unit $1'],
 ];
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';

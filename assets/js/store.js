@@ -12,10 +12,10 @@ const DEFAULT_STATE = {
   consent: null,          // { accepted:true, at:ISO, version }
   lessons: {},            // { '5-2': { at: ISO } }
   bookmarks: [],          // [activityId]
-  last: { u: 5, l: 2 },   // آخر درس مفتوح
+  last: { u: 1, l: 1 },   // آخر درس مفتوح
   quizzes: {},            // { '5': [ {score,total,at} ] }
   unitTests: {},          // { '1': { best:{score,total,pct,at}, passed, attempts } }
-  settings: { passThreshold: 70, lang: 'ar' }, // نسبة النجاح + لغة الواجهة
+  settings: { passThreshold: 70, lang: 'ar', fontSize: 16 }, // نسبة النجاح + لغة الواجهة + حجم النص
   theme: null,            // 'light' | 'dark' | null
   createdAt: null
 };
@@ -40,6 +40,7 @@ export const store = {
       if (!state.unitTests || typeof state.unitTests !== 'object') state.unitTests = {};
       if (!state.settings || typeof state.settings !== 'object') state.settings = { passThreshold: 70 };
       if (!Number.isFinite(state.settings.passThreshold)) state.settings.passThreshold = 70;
+      if (![14, 16, 18].includes(state.settings.fontSize)) state.settings.fontSize = 16;
     }
     emit();
     return state;
@@ -134,6 +135,9 @@ export const store = {
   /* ---------- بوابة نهاية الوحدة ---------- */
   passThreshold() { return state.settings.passThreshold; },
   lang() { return state.settings.lang === 'en' ? 'en' : 'ar'; },
+  fontSize() { return state.settings.fontSize || 16; },
+  async setFontSize(v) { return this._commit(s => { s.settings.fontSize = [14, 16, 18].includes(Number(v)) ? Number(v) : 16; }); },
+
   async setLang(v) { return this._commit(s => { s.settings.lang = v === 'en' ? 'en' : 'ar'; }); },
   async setPassThreshold(n) {
     const v = Math.max(50, Math.min(100, Math.round(Number(n) / 5) * 5));

@@ -87,7 +87,7 @@ export function consentScreen() {
         confirmDialog({
           title: 'حذف البيانات المحفوظة',
           text: 'هيتمسح أي شيء محفوظ على هذا الجهاز من التطبيق: تقدمك، محفوظاتك، ونتائج أسئلتك.',
-          confirmLabel: 'احذف',
+          confirmLabel: 'احذفي',
           danger: true,
           onConfirm: async () => {
             await store.resetAll();

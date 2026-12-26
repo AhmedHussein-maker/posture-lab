@@ -3,6 +3,16 @@ import { ar, pct, esc, icon } from '../ui.js';
 import { store } from '../store.js';
 import { CONFIG } from '../config.js';
 
+/** الإصدار: أرقام عربية بفاصلة عشرية عربية في الواجهة العربية، ولاتينية في الإنجليزية. */
+function versionText() {
+  return store.lang() === 'en' ? CONFIG.appVersion : ar(CONFIG.appVersion).replace('.', '\u066B');
+}
+/** رقم البناء بلا حرف v في العربية. */
+function buildText() {
+  const raw = String(CONFIG.buildId).replace(/^v/i, '');
+  return store.lang() === 'en' ? `Build ${raw}` : `البناء ${ar(raw)}`;
+}
+
 export function settingsScreen() {
   const threshold = store.passThreshold();
   const theme = store.theme();
@@ -16,11 +26,11 @@ export function settingsScreen() {
       <div class="card version">
         <div class="version__row">
           <span class="version__k">الإصدار</span>
-          <span class="version__v" id="appVersion">${esc(en ? CONFIG.appVersion : ar(CONFIG.appVersion))}</span>
+          <span class="version__v" id="appVersion">${esc(versionText())}</span>
         </div>
         <div class="version__row">
           <span class="version__k">تاريخ البناء</span>
-          <span class="version__v">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)} · ${esc(CONFIG.buildId)}</span>
+          <span class="version__v">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)} · ${esc(buildText())}</span>
         </div>
         <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>
@@ -28,7 +38,7 @@ export function settingsScreen() {
 
       <div class="card" style="margin-top:6px">
         <div class="card__title">نسبة النجاح في اختبار الوحدة</div>
-        <p style="font-size:13px;line-height:1.85;color:var(--muted)">
+        <p style="font-size:0.875rem;line-height:1.85;color:var(--muted)">
           أقل نسبة تُعدّ نجاحًا في اختبار نهاية الوحدة. النجاح شرط لفتح الوحدة التالية.
         </p>
         <div class="stepper">
@@ -51,8 +61,18 @@ export function settingsScreen() {
       </div>
 
       <div class="card">
+        <div class="card__title">حجم النص</div>
+        <div class="seg">
+          <button class="seg__b ${store.fontSize() === 14 ? 'is-on' : ''}" data-fs="14">صغير</button>
+          <button class="seg__b ${store.fontSize() === 16 ? 'is-on' : ''}" data-fs="16">عادي</button>
+          <button class="seg__b ${store.fontSize() === 18 ? 'is-on' : ''}" data-fs="18">كبير</button>
+        </div>
+        <p class="note" style="margin-top:10px">الحجم الافتراضي ١٦، والتطبيق يكبّر كل النصوص مع الاختيار.</p>
+      </div>
+
+      <div class="card">
         <div class="card__title">بياناتك</div>
-        <p style="font-size:13px;line-height:1.85;color:var(--muted)">
+        <p style="font-size:0.875rem;line-height:1.85;color:var(--muted)">
           كل شيء محفوظ على جهازك وحده. للحذف النهائي: شاشة «تقدمي» ← «حذف بياناتي».
         </p>
         <div class="btn-row" style="margin-top:12px">
@@ -84,6 +104,14 @@ export function settingsScreen() {
         location.replace(base + '?fresh=1');
       });
 
+      root.querySelectorAll('[data-fs]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await store.setFontSize(Number(btn.dataset.fs));
+          document.documentElement.style.fontSize = `${store.fontSize()}px`;
+          root.querySelectorAll('[data-fs]').forEach(b => b.classList.toggle('is-on', b === btn));
+        });
+      });
+
       root.querySelectorAll('[data-theme-opt]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const opt = btn.dataset.themeOpt;
@@ -93,7 +121,7 @@ export function settingsScreen() {
           const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
           document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
           const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', dark ? '#0E1714' : '#FBF8F2');
+          if (meta) meta.setAttribute('content', dark ? '#0A1420' : '#F3F7FC');
         });
       });
     }

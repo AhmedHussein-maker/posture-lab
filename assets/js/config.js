@@ -5,10 +5,10 @@
  * مع تنفيذ SupabaseRepo (انظر js/data/supabase-repo.js).
  */
 export const CONFIG = {
-  appVersion: '2.1',
+  appVersion: '2.2',
   buildDate: '٢٦ ديسمبر ٢٠٢٦',
   buildDateEn: 'Dec 26, 2026',
-  buildId: 'v53',
+  buildId: 'v54',
   backend: 'local', // 'local' | 'supabase'
   consentVersion: '1.0',
   supabase: {

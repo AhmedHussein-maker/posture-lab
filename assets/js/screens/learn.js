@@ -142,7 +142,7 @@ export function unitScreen(unitId) {
           <span class="chip chip--green" data-ar-content dir="rtl">الوحدة ${esc(u.ordinal)}</span>
           <span class="sub">${ar(done)} من ${ar(u.lessons.length)} دروس</span>
         </div>
-        <div class="card__title" style="margin-top:10px;font-size:17px" data-ar-content dir="rtl">${esc(u.title)}</div>
+        <div class="card__title" style="margin-top:10px;font-size:1rem" data-ar-content dir="rtl">${esc(u.title)}</div>
         ${bar((done / u.lessons.length) * 100)}
       </div>
 
@@ -151,7 +151,7 @@ export function unitScreen(unitId) {
       <div class="card">
         <div class="card__title">أهداف الوحدة</div>
         <ul style="display:flex;flex-direction:column;gap:8px">
-          ${u.objectives.map(o => `<li style="display:flex;gap:8px;font-size:13.5px;line-height:1.75">
+          ${u.objectives.map(o => `<li style="display:flex;gap:8px;font-size:0.875rem;line-height:1.75">
             <span style="color:var(--green);flex-shrink:0;margin-top:4px">${icon('check', 13)}</span>
             <span data-ar-content dir="rtl">${esc(o)}</span>
           </li>`).join('')}
@@ -194,7 +194,7 @@ export function renderBlockList(list) {
       const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());
       return short
         ? `<p class="p--short">${esc(b.text)}</p>`
-        : `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
+        : `<p style="font-size:0.875rem;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
     }
     if (b.type === 'table') return `${b.caption ? `<div class="table-cap">${esc(b.caption)}${b.page ? ` · <span class="table-page">ص ${esc(b.page)}</span>` : ''}${b.head.length >= 4 ? ' · <span class="table-hint">اسحب الجدول أفقيًا</span>' : ''}</div>` : ''}<div class="table-wrap${b.head.length >= 4 ? ' table-wrap--wide' : ''}">
         <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
@@ -289,6 +289,11 @@ export function lessonScreen(unitId, lessonN) {
         <div class="act__desc" data-ar-content dir="rtl">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
       </a>`).join('')}` : '';
 
+  const balanceLink = (u.id === 1 && l.n === 1) ? `
+    <div class="btn-row" style="margin-top:18px">
+      <a class="btn btn--ghost btn--block" href="#/balance">${icon('tool', 16)} خط الاتزان — فيديو الشرح</a>
+    </div>` : '';
+
   return {
     tab: 'units',
     title: `الدرس ${ar(l.n)} · ${l.title}`,
@@ -297,7 +302,7 @@ export function lessonScreen(unitId, lessonN) {
       sub: `الوحدة ${ar(u.id)} · ص ${esc(pr(l.pages))} · ${ar(readingMinutes(l.pages))} دقائق`,
       titleAr: true, subAr: true,
       back: `#/unit/${u.id}`,
-      actions: [{ action: 'toggle-done', icon: 'quiz', label: 'حالة الدرس', on: isDone }]
+      actions: [{ action: 'toggle-done', icon: 'check', label: 'حالة الدرس', on: isDone }]
     },
     body: `
       ${bodyHtml}
@@ -308,9 +313,10 @@ export function lessonScreen(unitId, lessonN) {
         <p class="block__v" data-ar-content dir="rtl">ص ${esc(pr(l.pages))} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
       </div>
       ${actsBlock}
+      ${balanceLink}
       <div class="btn-row" style="margin-top:18px">
         <button class="btn btn--block ${isDone ? 'btn--ghost' : ''}" data-action="mark-done">
-          ${isDone ? 'تم إكمال الدرس — إلغاء' : 'علّم الدرس كمكتمل'}
+          ${isDone ? 'تم إكمال الدرس — إلغاء' : 'علّمي الدرس كمكتمل'}
         </button>
       </div>
       <div class="btn-row">
@@ -383,7 +389,7 @@ export function lessonScreen(unitId, lessonN) {
         const nowDone = store.isLessonDone(u.id, l.n);
         const btn = root.querySelector('[data-action="mark-done"]');
         if (btn) {
-          btn.textContent = nowDone ? 'تم إكمال الدرس — إلغاء' : 'علّم الدرس كمكتمل';
+          btn.textContent = nowDone ? 'تم إكمال الدرس — إلغاء' : 'علّمي الدرس كمكتمل';
           btn.classList.toggle('btn--ghost', nowDone);
         }
         toast(nowDone ? 'تم تسجيل الدرس كمكتمل' : 'أُلغي إكمال الدرس');

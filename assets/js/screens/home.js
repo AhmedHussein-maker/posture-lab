@@ -12,6 +12,9 @@ export function homeScreen() {
   const unitPct = Math.round((done / unit.lessons.length) * 100);
   const saved = s.bookmarks.length;
   const quote = BOOK_QUOTES[0];
+  // «بدأت فعلًا»: فيه درس مكتمل أو أسئلة محلولة. من غير كده أول شاشة تقول «ابدأ» مش «أكمل».
+  const started = Object.keys(s.lessons || {}).length > 0 || Object.keys(s.quizzes || {}).length > 0;
+  const hasProgress = started || saved > 0;
 
   return {
     tab: 'home',
@@ -27,21 +30,21 @@ export function homeScreen() {
       <p class="sub">${esc(META.term)} · ${esc(META.section)}</p>
 
       <a class="hero" href="#/lesson/${unit.id}/${lesson.n}" data-nav>
-        <div class="hero__eyebrow">أكمل من حيث توقفت</div>
+        <div class="hero__eyebrow">${started ? 'أكمل من حيث توقفت' : 'ابدأ من الدرس الأول'}</div>
         <div class="hero__title" data-ar-content dir="rtl">الوحدة ${ar(unit.id)} · ${esc(lesson.title)}</div>
         <div class="hero__meta">ص ${esc(pr(lesson.pages))} · ${ar(readingMinutes(lesson.pages))} دقائق قراءة</div>
-        ${bar(unitPct, 'bar--onhero')}
+        ${unitPct > 0 ? bar(unitPct, 'bar--onhero') : ''}
         <div class="hero__foot">
-          <span class="hero__count">${ar(done)} من ${ar(unit.lessons.length)} دروس</span>
-          <span class="btn btn--light btn--sm">متابعة القراءة</span>
+          <span class="hero__count">${started ? `${ar(done)} من ${ar(unit.lessons.length)} دروس` : `${ar(unit.lessons.length)} دروس في الوحدة`}</span>
+          <span class="btn btn--light btn--sm">${started ? 'متابعة القراءة' : 'ابدأ القراءة'}</span>
         </div>
       </a>
 
-      <div class="stats">
+      ${hasProgress ? `<div class="stats">
         <div class="stat"><div class="stat__num">${pct(overallPercent())}</div><div class="stat__label">من المقرر</div></div>
         <div class="stat"><div class="stat__num">${ar(completedCount())}</div><div class="stat__label">درسًا مكتملًا</div></div>
         <div class="stat"><div class="stat__num">${ar(saved)}</div><div class="stat__label">بطاقة محفوظة</div></div>
-      </div>
+      </div>` : ''}
 
       <div class="grid2">
         <a class="tool" href="#/units">
