@@ -87,6 +87,83 @@ const T = {
   'قراءة قبل المقرر': 'Pre-course reading', 'أداة عمل': 'Working tool', 'مرجع': 'Reference',
 
   /* إضافات: عناوين وشاشات */
+  "أهلًا بك": "Welcome",
+  "أكمل من حيث توقفت": "Continue where you left off",
+  "متابعة القراءة": "Continue reading",
+  "من المقرر": "From the course",
+  "درسًا مكتملًا": "lessons completed",
+  "بطاقة محفوظة": "saved cards",
+  "تدريب وتصحيح فوري": "Practice with instant feedback",
+  "نماذج الملاحظة والتحويل": "Observation & referral forms",
+  "لا وحدات قيد العمل": "No units in progress",
+  "تقدّم الوحدات": "Unit progress",
+  "أنشطة محفوظة": "Saved activities",
+  "جاهزة للخطة الميدانية": "Ready for field planning",
+  "الخطوة التالية": "Next step",
+  "متابعة": "Continue",
+  "بياناتك": "Your data",
+  "صدّري بياناتك": "Export your data",
+  "حذف بياناتي": "Delete my data",
+  "آخر اختبار": "Last test",
+  "أفضل نتيجة": "Best score",
+  "إعادة الاختبار": "Retake test",
+  "اختاري الوحدة": "Choose a unit",
+  "أسئلة تدريب": "Practice questions",
+  "تم اجتياز اختبار الوحدة": "Unit test passed",
+  "الحد الحالي": "Current threshold",
+  "نسبة النجاح في اختبار الوحدة": "Unit test pass mark",
+  "المظهر": "Appearance",
+  "إعداد الجهاز": "Device setting",
+  "نهاري": "Light",
+  "ليلي": "Dark",
+  "الإصدار": "Version",
+  "تاريخ البناء": "Build date",
+  "تحديث إجباري لأحدث نسخة": "Force update to latest version",
+  "تقدمي والبيانات": "Progress & data",
+  "ليه الاختبار إلزامي؟": "Why is the test required?",
+  "ملاحظة بحثية": "Research note",
+  "حد التطبيق": "App limits",
+  "بنود الملاحظة المنظمة في القاعة والساحة.": "Structured observation items for the room and yard.",
+  "متابعة الطفل عبر أسابيع، بما لوحظ وما تم.": "Tracking the child across weeks: what was seen and done.",
+  "ما يُكتب عند الحاجة إلى تحويل، وحدود دور المعلمة فيه.": "What to write when referral is needed, and the teacher’s limits.",
+  "نشرة شهرية قابلة للتعديل للأسرة.": "A monthly, editable bulletin for families.",
+  "هدف، أدوات، خطوات، أمان، تقويم — يُملأ لكل نشاط.": "Goal, tools, steps, safety, assessment — filled per activity.",
+  "حالات وأسئلة إضافية من الملحق، تغذي بنك التدريب.": "Extra cases and questions from the annex.",
+  "معجم المصطلحات المستخدمة في المقرر.": "Glossary of terms used in the course.",
+  "أنشطة مقترحة بحسب العمر، جاهزة للاختيار.": "Suggested activities by age, ready to pick.",
+  "قراءة مرجعية للاطلاع، وليست دليل تنفيذ في الروضة.": "Reference reading only, not an implementation guide.",
+  "كاملة": "Complete",
+  "توازن": "Balance",
+  "قوة الجذع": "Core strength",
+  "استقامة الجذع": "Upright posture",
+  "تحكم في القدم": "Foot control",
+  "قوة الذراعين": "Arm strength",
+  "تآزر وسياق": "Coordination & context",
+  "دقيقة واحدة": "1 min",
+  "دقيقتان": "2 min",
+  "عدّل النشاط بأربعة مداخل": "Adapt the activity through four entries",
+  "فيديو قصير يوضح الحركة. يعمل أوفلاين بعد أول فتح.": "Short clip showing the movement. Works offline after first play.",
+  "من الكتاب · ص ١٢": "From the book · p. 12",
+  "العمر الأنسب": "Best age",
+  "أكملت ٠ بطاقات نشاط.": "You completed 0 activity cards.",
+  "أكملي الدرس ١ في الوحدة ١": "Complete lesson 1 in unit 1",
+  "كل شيء محفوظ على جهازك وحده. للحذف النهائي: شاشة «تقدمي» ← «حذف بياناتي».": "Everything is stored on your device only. To delete: Progress → Delete my data.",
+  "الإعدادات محفوظة على جهازك مع باقي بياناتك.": "Settings are saved on your device with your other data.",
+  "الموافقة مسجّلة بتاريخ الآن · نسخة الإشعار ١.٠": "Consent recorded now · notice version 1.0",
+  "أقل نسبة تُعدّ نجاحًا في اختبار نهاية الوحدة. النجاح شرط لفتح الوحدة التالية.": "Minimum pass mark for a unit test. Passing unlocks the next unit.",
+  "من ٥٠٪ إلى ١٠٠٪ بخطوات ٥٪. التغيير لا يقفل وحدة نجحتِ فيها بالفعل، ولا يفتح وحدة لم تُجتز.": "From 50% to 100% in 5% steps. Changing it never locks a unit you already passed, nor unlocks one you have not.",
+  "التطبيق يعرض ويعلم ويسجل، ولا يشخص حالة طفل. المعلمة تلاحظ، وتنظم البيئة، وتنفذ أنشطة، وتتواصل مع الأسرة، وتحوّل الحالة عند الحاجة — ولا تشخص ولا تعالج.": "The app presents, teaches and records; it never diagnoses a child. The teacher observes, organises the environment, runs activities, works with families and refers when needed — without diagnosing or treating.",
+  "أسئلة التدريب هنا منفصلة تمامًا عن أداة القياس (الاختبار القبلي/البعدي). لو كانت أسئلة القياس هي نفسها أسئلة التدريب، تدربت الطالبات على الأداة قبل القياس ويهدد ذلك صدق النتيجة.": "Practice questions here are kept separate from the measurement instrument (pre/post test); reusing the same items would train students on the instrument and threaten the validity of the result.",
+  "الملاحق ليست وحدات تُدرَّس، بل أدوات عمل داخل التطبيق. نماذج الكتاب نفسها متاحة كاملة كما وردت (قائمة الملاحظة، سجل المتابعة، نموذج التحويل، نشرة الأهل، خطة النشاط، المصطلحات). الملء داخل التطبيق وحفظ بيانات الأطفال يأتي في مرحلة تالية.": "Annexes are not taught units but working tools. The book’s own forms are available in full (observation checklist, follow-up record, referral form, parents bulletin, activity plan, glossary). In-app filling and storing children’s data come in a later phase.",
+  "كل وحدة تنتهي باختبار إلزامي، والنجاح فيه (٧٠٪ أو أكثر) شرط لفتح الوحدة التالية. التقسيم مأخوذ من الكتاب نفسه: كل فصل يبدأ بأهداف وينتهي بأسئلة تقويم وخلاصة.": "Every unit ends with a required test; passing (70% or more) unlocks the next unit. The division follows the book itself: each chapter opens with objectives and closes with review questions and a summary.",
+  "كل وحدة في الكتاب مبنية على اللي قبلها. اختبار نهاية الوحدة بيتأكد إن الأساس ثابت قبل الانتقال، والرجوع للوحدة بعد الرسوب مقصود: مراجعة اللي أخطأتِ فيه أهم من إنك تكملي.": "Each unit builds on the one before. The unit test confirms the foundation before moving on, and returning to the unit after a fail is intentional: reviewing what you missed matters more than moving ahead.",
+  "تُحفظ بيانات تقدمك لمتابعة المقرر وتحسين التطبيق فقط، ولا تُستخدم في تقييم درجتك. ولك حق طلب حذفها في أي وقت، والبيانات الآن على جهازك وحده.": "Your progress data is stored only to follow the course and improve the app; it is not used to grade you. You may request deletion at any time, and the data currently sits on your device alone.",
+  "ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.": "This is the version running on your device now. If it is not up to date, close and reopen the app — it updates itself on first open.",
+  "المصدر: كتاب «تربية القوام لطفل الروضة» — د. أحمد محمد حسين سالم · ٢٠٢٦ · ١٣٤ صفحة": "Source: “Posture Education for the Kindergarten Child” — Dr. Ahmed Mohamed Hussein Salem · 2026 · 134 pp.",
+  "كتاب «تربية القوام لطفل الروضة» — د. أحمد محمد حسين سالم · ٢٠٢٦ · ١٣٤ صفحة": "“Posture Education for the Kindergarten Child” — Dr. Ahmed Mohamed Hussein Salem · 2026 · 134 pp.",
+  "كتاب «تربية القوام لطفل الروضة» — ص ١٠٢. النص والجداول منقولة كما هي.": "“Posture Education for the Kindergarten Child” — p. 102. Text and tables reproduced as-is.",
+  "مقرر تربية القوام لطفل الروضة": "Posture education for the kindergarten child",
+  "الترم الثاني ٢٠٢٦ / ٢٠٢٧ · شعبة رياض الأطفال": "Spring 2026 / 2027 · Kindergarten section",
   'المحاولة': 'Attempt', 'تلميح': 'Hint', 'شرح الإجابة يظهر بعد التحقق': 'The explanation appears after you check',
   'الهدف': 'Goal', 'الزمن': 'Time', 'الخطوات': 'Steps', 'الأدوات': 'Tools',
   'تحقق': 'Check', 'النتيجة': 'Result', 'التالي': 'Next', 'رجوع': 'Back',
@@ -119,6 +196,25 @@ const P = [
   [/^(\d+)\s*بطاقة$/, '$1 cards'],
   [/^(\d+)\s*من\s*(\d+)$/, '$1 of $2'],
   [/^(\d+)٪$/, '$1%'],
+  [/^(\d+) من (\d+) دروس$/, '$1 of $2 lessons'],
+  [/^(\d+) من (\d+) درسًا$/, '$1 of $2 lessons'],
+  [/^(\d+) وحدات · (\d+) درسًا$/, '$1 units · $2 lessons'],
+  [/^(\d+) بطاقة قابلة للفلترة$/, '$1 filterable cards'],
+  [/^(\d+) بطاقة كاملة$/, '$1 complete cards'],
+  [/^(\d+) أسئلة متاحة · لم تُحل بعد$/, '$1 questions available · not attempted yet'],
+  [/^(\d+) دروس · (\d+) مكتمل · (\d+)٪$/, '$1 lessons · $2 done · $3%'],
+  [/^(\d+) دروس · (\d+) مكتمل · (\d+)٪ · اختبار الوحدة ✓$/, '$1 lessons · $2 done · $3% · unit test ✓'],
+  [/^(\d+) عائلات حركية$/, '$1 movement families'],
+  [/^(\d+) دقيقة واحدة$/, '$1 min'],
+  [/^(\d+) دقيقتان$/, '$1 min'],
+  [/^(\d+) دقائق(\*)?$/, '$1 min$2'],
+  [/^(\d+)[–-](\d+) دقيقة(\*)?$/, '$1–$2 min$3'],
+  [/^(\d+)[–-](\d+) سنوات$/, '$1–$2 years'],
+  [/^ص ([\d–-]+) · (\d+) دقائق قراءة$/, 'p. $1 · $2 min read'],
+  [/^ص ([\d–-]+) · (\d+) دروس · (\d+) بطاقة نشاط$/, 'p. $1 · $2 lessons · $3 activity cards'],
+  [/^أفضل نتيجة (\d+)٪ · (\d+) من (\d+) · الوحدة التالية مفتوحة$/, 'Best score $1% · $2 of $3 · next unit unlocked'],
+  [/^(\d+) · (.+)$/, '$1 · $2']
+
   [/^الدرس (\d+) · (.+)$/, 'Lesson $1 · $2'],
   [/^الوحدة (\d+) · ص ([\d–-]+) · (\d+) دقائق$/, 'Unit $1 · p. $2 · $3 min'],
   [/^ص ([\d–-]+) · الوحدة (\d+) — (.+)$/, 'p. $1 · Unit $2 — $3'],
@@ -149,7 +245,10 @@ function translateString(raw) {
   if (!key) return raw;
   if (T[key]) return T[key];
   const latin = toLatinDigits(key);
-  for (const [re, rep] of P) {
+  for (let i = 0; i < P.length; i++) {
+    const pair = P[i];
+    if (!Array.isArray(pair)) continue;
+    const re = pair[0], rep = pair[1];
     if (re.test(latin)) return latin.replace(re, rep);
   }
   return raw;
@@ -157,30 +256,39 @@ function translateString(raw) {
 
 export function t(s) { return translateString(String(s)); }
 
-const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'svg', 'path', 'circle']);
+const SKIP_TAGS = ['SCRIPT', 'STYLE', 'NOSCRIPT'];
 const ATTRS = ['placeholder', 'aria-label', 'title'];
 
-export function translateTree(root) {
-  if (!root) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-    acceptNode(node) {
-      if (node.nodeType === 1) {
-        if (node.hasAttribute && node.hasAttribute('data-ar-content')) return NodeFilter.FILTER_REJECT;
-        if (node.tagName && (SKIP_TAGS.has(node.tagName) || SKIP_TAGS.has(node.tagName.toUpperCase()))) return NodeFilter.FILTER_REJECT;
-      }
-      return NodeFilter.FILTER_ACCEPT;
-    }
-  });
-  const texts = [];
-  while (walker.nextNode()) {
-    const n = walker.currentNode;
-    if (n.nodeType === 3) texts.push(n);
-    else if (n.nodeType === 1) ATTRS.forEach(a => { if (n.hasAttribute(a)) n.setAttribute(a, translateString(n.getAttribute(a))); });
+function isContent(el) {
+  let p = el;
+  while (p && p.nodeType === 1) {
+    if (p.hasAttribute && p.hasAttribute('data-ar-content')) return true;
+    if (SKIP_TAGS.indexOf(p.tagName) !== -1) return true;
+    p = p.parentElement;
   }
-  texts.forEach(n => {
-    const t = translateString(n.nodeValue);
-    if (t !== n.nodeValue) n.nodeValue = t;
-  });
+  return false;
+}
+
+/** يترجم نصوص الواجهة داخل root، ويتخطى أي محتوى كتاب معلَّم بـ data-ar-content. */
+export function translateTree(root) {
+  if (!root || root.nodeType !== 1) return;
+  const nodes = root.querySelectorAll('*');
+  for (let i = 0; i < nodes.length; i++) {
+    const el = nodes[i];
+    if (el.hasAttribute('data-ar-content')) continue;
+    if (isContent(el)) continue;
+    for (let a = 0; a < ATTRS.length; a++) {
+      const name = ATTRS[a];
+      if (el.hasAttribute(name)) el.setAttribute(name, translateString(el.getAttribute(name)));
+    }
+    const kids = el.childNodes;
+    for (let k = 0; k < kids.length; k++) {
+      const node = kids[k];
+      if (node.nodeType !== 3) continue;
+      const out = translateString(node.nodeValue);
+      if (out !== node.nodeValue) node.nodeValue = out;
+    }
+  }
 }
 
 export function applyLang(lang) {

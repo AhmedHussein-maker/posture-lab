@@ -21,7 +21,7 @@ export function readScreen(key) {
     title: meta.title,
     appbar: { title: meta.title, sub: `${meta.kind} · ص ${meta.page}`, back: '#/toolkit' },
     body: `
-      ${renderBlocks(toBlocks(blocks))}
+      <div class="ar-content" data-ar-content dir="rtl">${renderBlocks(toBlocks(blocks))}</div>
       <div class="block" style="margin-top:18px">
         <div class="block__k">المصدر</div>
         <p class="block__v">كتاب «تربية القوام لطفل الروضة» — ص ${esc(meta.page)}. النص والجداول منقولة كما هي.</p>

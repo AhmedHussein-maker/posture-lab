@@ -42,13 +42,13 @@ function cardHTML(a) {
   return `<div class="act" data-id="${a.id}" style="margin-bottom:10px">
     <div class="act__top">
       <a href="#/activity/${a.id}" style="flex:1;min-width:0">
-        <span class="act__title">${esc(a.title)}</span>
+        <span class="act__title" data-ar-content dir="rtl">${esc(a.title)}</span>
         <span class="act__meta" style="display:flex">
-          <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
+          <span class="chip chip--sm chip--green" data-ar-content dir="rtl">${esc(a.goal)}</span>
           <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
           <span class="chip chip--sm">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
         </span>
-        <span class="act__desc" style="display:block">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
+        <span class="act__desc" style="display:block" data-ar-content dir="rtl">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
       </a>
       <button class="act__save ${saved ? 'is-on' : ''}" data-save="${a.id}" aria-label="حفظ البطاقة">
         ${icon(saved ? 'bookmarkFill' : 'bookmark', 19)}
@@ -147,7 +147,7 @@ export function activityScreen(id) {
     ? `<div class="block">
         <div class="block__k">الخطوات</div>
         <ol style="display:flex;flex-direction:column;gap:8px;padding-inline-start:18px;list-style:arabic-indic">
-          ${a.steps.map(s => `<li style="font-size:13.5px;line-height:1.85">${esc(s)}</li>`).join('')}
+          ${a.steps.map(s => `<li style="font-size:13.5px;line-height:1.85" data-ar-content dir="rtl">${esc(s)}</li>`).join('')}
         </ol>
       </div>`
     : `<div class="block block--locked">
@@ -156,11 +156,11 @@ export function activityScreen(id) {
       </div>`;
 
   const evaluate = a.evaluate
-    ? `<div class="block"><div class="block__k">التقويم</div><p class="block__v">${esc(a.evaluate)}</p></div>`
+    ? `<div class="block"><div class="block__k">التقويم</div><p class="block__v" data-ar-content dir="rtl">${esc(a.evaluate)}</p></div>`
     : `<div class="block block--locked"><div class="block__k">التقويم</div><p class="block__v">قيد الاستكمال.</p></div>`;
 
   const safety = a.safety
-    ? `<div class="block"><div class="block__k">الأمان</div><p class="block__v">${esc(a.safety)}</p></div>`
+    ? `<div class="block"><div class="block__k">الأمان</div><p class="block__v" data-ar-content dir="rtl">${esc(a.safety)}</p></div>`
     : `<div class="block block--locked"><div class="block__k">الأمان</div><p class="block__v">لا ملاحظة أمان خاصة في الكتاب لهذه البطاقة.</p></div>`;
 
   return {
@@ -190,7 +190,7 @@ export function activityScreen(id) {
       ${steps}
       ${safety}
       ${evaluate}
-      ${a.progression ? `<div class="block"><div class="block__k">التدرج</div><p class="block__v">${esc(a.progression)}</p></div>` : ''}
+      ${a.progression ? `<div class="block"><div class="block__k">التدرج</div><p class="block__v" data-ar-content dir="rtl">${esc(a.progression)}</p></div>` : ''}
 
       <div class="callout">
         <div class="callout__label">عدّل النشاط بأربعة مداخل</div>

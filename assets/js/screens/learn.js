@@ -21,7 +21,7 @@ export function unitsScreen() {
         ${locked ? icon('lock', 15) : (done === u.lessons.length ? icon('check', 15) : ar(u.id))}
       </span>
       <span class="row__body">
-        <span class="row__title">${esc(u.title)}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(u.title)}</span>
         <span class="row__meta">${meta}</span>
         ${locked ? '' : bar(unitPercent(u.id))}
       </span>
@@ -99,7 +99,7 @@ export function unitScreen(unitId) {
         ${isDone ? icon('check', 15) : (isCurrent ? 'جارٍ' : ar(l.n))}
       </span>
       <span class="row__body">
-        <span class="row__title">${esc(l.title)}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(l.title)}</span>
         <span class="row__meta">${ar(readingMinutes(l.pages))} دقائق${l.activities && l.activities.length ? ` · ${ar(l.activities.length)} بطاقة` : ''}</span>
       </span>
       <span class="row__page">ص ${esc(pr(l.pages))}</span>
@@ -142,7 +142,7 @@ export function unitScreen(unitId) {
           <span class="chip chip--green">الوحدة ${esc(u.ordinal)}</span>
           <span class="sub">${ar(done)} من ${ar(u.lessons.length)} دروس</span>
         </div>
-        <div class="card__title" style="margin-top:10px;font-size:17px">${esc(u.title)}</div>
+        <div class="card__title" style="margin-top:10px;font-size:17px" data-ar-content dir="rtl">${esc(u.title)}</div>
         ${bar((done / u.lessons.length) * 100)}
       </div>
 
@@ -153,7 +153,7 @@ export function unitScreen(unitId) {
         <ul style="display:flex;flex-direction:column;gap:8px">
           ${u.objectives.map(o => `<li style="display:flex;gap:8px;font-size:13.5px;line-height:1.75">
             <span style="color:var(--green);flex-shrink:0;margin-top:4px">${icon('check', 13)}</span>
-            <span>${esc(o)}</span>
+            <span data-ar-content dir="rtl">${esc(o)}</span>
           </li>`).join('')}
         </ul>
       </div>

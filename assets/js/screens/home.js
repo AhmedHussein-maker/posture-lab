@@ -68,7 +68,7 @@ export function homeScreen() {
 
       <div class="quote">
         <div class="quote__src">${esc(quote.page)}</div>
-        <p class="quote__text">${esc(quote.text)}</p>
+        <p class="quote__text" data-ar-content dir="rtl">${esc(quote.text)}</p>
       </div>
 
       <p class="note note--center">المصدر: ${esc(META.source)}</p>
