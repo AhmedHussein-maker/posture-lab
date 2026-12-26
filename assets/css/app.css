@@ -619,3 +619,11 @@ tbody td:first-child{font-weight:600}
 .table-wrap--wide th,.table-wrap--wide td{white-space:normal;vertical-align:top}
 .table-hint{font-weight:400;color:var(--muted,#7A8A83);font-size:11px}
 .table-page{font-weight:400;color:var(--muted,#7A8A83);font-size:11px}
+
+/* إصلاح تمدد كروت الأنشطة خارج الشاشة (كان بيقطع الكارت من اليمين) */
+.act{overflow:hidden;max-width:100%}
+.act__top{min-width:0;max-width:100%}
+.act__top > a{display:block;min-width:0;max-width:100%;overflow:hidden}
+.act__title{display:block;overflow-wrap:anywhere}
+.act__meta{max-width:100%}
+.act__desc{overflow-wrap:anywhere}
