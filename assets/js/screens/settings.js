@@ -1,6 +1,7 @@
 /** الإعدادات: نسبة النجاح في اختبار نهاية الوحدة، والمظهر. */
 import { ar, pct, esc, icon } from '../ui.js';
 import { store } from '../store.js';
+import { CONFIG } from '../config.js';
 
 export function settingsScreen() {
   const threshold = store.passThreshold();
@@ -48,6 +49,18 @@ export function settingsScreen() {
       <div class="callout">
         <div class="callout__label">ليه الاختبار إلزامي؟</div>
         <p>كل وحدة في الكتاب مبنية على اللي قبلها. اختبار نهاية الوحدة بيتأكد إن الأساس ثابت قبل الانتقال، والرجوع للوحدة بعد الرسوب مقصود: مراجعة اللي أخطأتِ فيه أهم من إنك تكملي.</p>
+      </div>
+
+      <div class="card version">
+        <div class="version__row">
+          <span class="version__k">الإصدار</span>
+          <span class="version__v" id="appVersion">${esc(ar(CONFIG.appVersion))}</span>
+        </div>
+        <div class="version__row">
+          <span class="version__k">تاريخ البناء</span>
+          <span class="version__v">${esc(CONFIG.buildDate)} · ${esc(CONFIG.buildId)}</span>
+        </div>
+        <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
       </div>
 
       <p class="note note--center">الإعدادات محفوظة على جهازك مع باقي بياناتك.</p>

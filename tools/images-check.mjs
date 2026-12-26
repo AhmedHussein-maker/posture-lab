@@ -48,7 +48,7 @@ const goto = async (hash, wait = 1100) => { await evalJs(`location.hash = '${has
 
 await S('Page.navigate', { url: BASE });
 await sleep(1800);
-await evalJs(`document.querySelector('[data-action="toggle-check"]').click(); document.querySelector('[data-action="accept"]').click(); true`);
+await evalJs(`(() => { const c = document.querySelector('[data-action="toggle-check"]'); if (c) { c.click(); document.querySelector('[data-action="accept"]').click(); } return true; })()`);
 await sleep(700);
 await evalJs(`(() => { const k='postureLab.state.v1'; const s=JSON.parse(localStorage.getItem(k)); s.lessons={}; for (let i=1;i<=6;i++) s.lessons['1-'+i]={at:new Date().toISOString()}; localStorage.setItem(k, JSON.stringify(s)); return true; })()`);
 await S('Page.reload'); await sleep(1600);

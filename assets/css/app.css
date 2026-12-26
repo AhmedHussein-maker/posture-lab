@@ -582,3 +582,9 @@ tbody td:first-child{font-weight:600}
   background: var(--surface); color: var(--muted); font-size: 12.5px; cursor: pointer; font-family: inherit;
 }
 .seg__b.is-on { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+
+/* ================= سطر الإصدار ================= */
+.version { display: flex; flex-direction: column; gap: 8px; }
+.version__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.version__k { color: var(--muted); }
+.version__v { font-weight: 600; font-family: var(--font-display); }

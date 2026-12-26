@@ -124,8 +124,26 @@ async function boot() {
   render();
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('[sw]', err));
+    // تحديث فوري: نسأل عن نسخة جديدة عند كل فتحة، ولو النسخة الجديدة أخدت
+    // السيطرة بنعيد تحميل الصفحة مرة واحدة عشان الدكتور يشوف آخر نسخة
+    // من غير ما يمسح الكاش بإيده.
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+
+    window.addEventListener('load', async () => {
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        await reg.update();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      } catch (err) {
+        console.warn('[sw]', err);
+      }
     });
   }
 }
