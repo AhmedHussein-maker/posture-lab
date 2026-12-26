@@ -20,7 +20,7 @@
 /* ---------- الرموز ---------- */
 :root{
   --bg:#FBF8F2;
-  --bg-blur:rgba(251,248,242,.88);
+  --bg-blur:#FBF8F2;
   --card:#FFFFFF;
   --surface:#F4F1E8;
   --border:#EFE9DC;
@@ -47,7 +47,7 @@
 }
 [data-theme="dark"]{
   --bg:#0E1714;
-  --bg-blur:rgba(14,23,20,.9);
+  --bg-blur:#0E1714;
   --card:#152420;
   --surface:#1A2A25;
   --border:#22332D;

@@ -9,7 +9,7 @@ export function settingsScreen() {
   const en = store.lang() === 'en';
 
   return {
-    tab: 'progress',
+    tab: null,
     title: 'الإعدادات',
     appbar: { title: 'الإعدادات', sub: 'تخصيص التطبيق', back: '#/progress' },
     body: `

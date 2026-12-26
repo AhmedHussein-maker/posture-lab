@@ -12,6 +12,9 @@ import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
 import { applyLang, translateTree, t } from './i18n.js';
 
+/* منع المتصفح من استعادة موضع التمرير: الشاشة تبدأ من أولها كل مرة. */
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+
 const TABS = [
   { key: 'home', label: 'الرئيسية', icon: 'home', href: '#/' },
   { key: 'units', label: 'الوحدات', icon: 'book', href: '#/units' },
