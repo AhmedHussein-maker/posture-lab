@@ -7,6 +7,7 @@ import { unitsScreen, unitScreen, lessonScreen } from './screens/learn.js';
 import { activitiesScreen, activityScreen } from './screens/activities.js';
 import { quizListScreen, quizScreen } from './screens/quiz.js';
 import { settingsScreen } from './screens/settings.js';
+import { planScreen } from './screens/plan.js';
 import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
@@ -34,6 +35,7 @@ function resolve(path) {
   if (path === '/progress') return progressScreen();
   if (path === '/toolkit') return toolkitScreen();
   if (path === '/settings') return settingsScreen();
+  if (path === '/plan') return planScreen();
 
   let m;
   if ((m = path.match(/^\/unit\/(\d+)$/))) return unitScreen(m[1]);

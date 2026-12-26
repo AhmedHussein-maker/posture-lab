@@ -6,7 +6,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(OUT,{recursive:true});
 const server=process.env.BASE_URL?null:spawn('python3',['-m','http.server','8123','--bind','127.0.0.1'],{cwd:'/workspace/posture-lab',stdio:'ignore'});
 if(server) await sleep(900);
-const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--user-data-dir=/tmp/cdp-enall','--no-first-run','--no-default-browser-check','--disable-gpu','--hide-scrollbars','--window-size=390,844','about:blank'],{stdio:'ignore'});
+const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--user-data-dir=/tmp/cdp-shotsA','--no-first-run','--no-default-browser-check','--disable-gpu','--hide-scrollbars','--window-size=390,844','about:blank'],{stdio:'ignore'});
 let wsUrl=null;
 for(let i=0;i<60;i++){try{const r=await fetch(`http://127.0.0.1:${PORT}/json/version`);const j=await r.json();wsUrl=j.webSocketDebuggerUrl;if(wsUrl)break;}catch{}await sleep(300);}
 const ws=new WebSocket(wsUrl);await new Promise((res,rej)=>{ws.onopen=res;ws.onerror=rej;});
@@ -33,7 +33,8 @@ const leftover = `(() => {
   while(w.nextNode()){ const t=w.currentNode.nodeValue.replace(/[\\u200e\\u200f]/g,'').trim(); if(/[\\u0600-\\u06FF]/.test(t)&&t.length>1) out.push(t); }
   return [...new Set(out)];
 })()`;
-const routes=[[process.env.SHOT_HOME||'/','01-home'],['/units','02-units'],['/unit/1','03-unit'],['/lesson/1/1','04-lesson'],['/activities','05-activities'],['/activity/15','06-activity'],['/quiz','07-quiz'],['/quiz/1','08-quiz-unit'],['/progress','09-progress'],['/toolkit','10-toolkit'],['/read/a','11-read'],['/settings','12-settings']];
+const CUSTOM = process.env.SHOT_ROUTES ? process.env.SHOT_ROUTES.split(',').map(x=>{const [h,n]=x.split(':');return [h,n];}) : null;
+const routes=CUSTOM||[[process.env.SHOT_HOME||'/','01-home'],['/units','02-units'],['/unit/1','03-unit'],['/lesson/1/1','04-lesson'],['/activities','05-activities'],['/activity/15','06-activity'],['/quiz','07-quiz'],['/quiz/1','08-quiz-unit'],['/progress','09-progress'],['/toolkit','10-toolkit'],['/read/a','11-read'],['/settings','12-settings']];
 let total=0;
 for (const [hash,name] of routes) {
   await ev(`location.hash='#${hash}'`);await sleep(1400);

@@ -64,6 +64,11 @@ export function homeScreen() {
           <span class="tool__title">حقيبة الأدوات</span>
           <span class="tool__sub">نماذج الملاحظة والتحويل</span>
         </a>
+        <a class="tool" href="#/plan" style="grid-column:1 / -1">
+          <span class="tool__icon">${icon('clock', 19)}</span>
+          <span class="tool__title">الخطة الأسبوعية</span>
+          <span class="tool__sub">${ar(14)} أسبوعًا · توزيع المقرر</span>
+        </a>
       </div>
 
       <div class="quote">
