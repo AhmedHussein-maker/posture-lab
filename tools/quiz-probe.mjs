@@ -22,10 +22,10 @@ for(let i=0;i<6;i++){const ok=await ev(`(()=>{try{const c=document.querySelector
 await ev(`location.hash='#/settings'`);await sleep(900);
 console.log('version =',JSON.stringify(await ev(`document.body.innerText.match(/v\\d+/g)`)));
 await ev(`location.hash='#/quiz'`);await sleep(1200);
-console.log('quiz list =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;const i=t.indexOf('الوحدة ٣');return t.slice(Math.max(0,i-40),i+90).replace(/\\n/g,' | ');})()`)));
-await ev(`location.hash='#/quiz/3'`);await sleep(1500);
+console.log('quiz list =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;const i=t.indexOf('الوحدة ٤');return t.slice(Math.max(0,i-40),i+90).replace(/\\n/g,' | ');})()`)));
+await ev(`location.hash='#/quiz/4'`);await sleep(1500);
 console.log('quiz3 =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;return {head:t.slice(0,220).replace(/\\n/g,' | '),opts:document.querySelectorAll('[data-opt],.opt,button.option').length};})()`)));
-await shot('qz01-unit3-quiz');
+await shot('qz02-unit4-quiz');
 const errs=events.filter(e=>(e.method==='Log.entryAdded'&&e.params.entry.level==='error')||e.method==='Runtime.exceptionThrown').map(e=>e.params.entry?.text||e.params.exceptionDetails?.text);
 console.log('errors',JSON.stringify(errs));
 ws.close();chrome.kill('SIGKILL');process.exit(0);
