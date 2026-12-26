@@ -207,8 +207,14 @@ export function lessonScreen(unitId, lessonN) {
   const isLastInUnit = !next || next.unitId !== u.id;
 
   const blocks = (l.body || []).map(b => {
-    if (b.type === 'p') return `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
-    if (b.type === 'table') return `<div class="table-wrap">
+    if (b.type === 'h') return `<h3 class="lesson-h">${esc(b.text)}</h3>`;
+    if (b.type === 'p') {
+      const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());
+      return short
+        ? `<p class="p--short">${esc(b.text)}</p>`
+        : `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
+    }
+    if (b.type === 'table') return `${b.caption ? `<div class="table-cap">${esc(b.caption)}${b.head.length >= 5 ? ' · <span class="table-hint">اسحب الجدول أفقيًا</span>' : ''}</div>` : ''}<div class="table-wrap${b.head.length >= 5 ? ' table-wrap--wide' : ''}">
         <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
         <tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' style="font-weight:600"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
       </div>`;
@@ -223,9 +229,12 @@ export function lessonScreen(unitId, lessonN) {
   // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
   const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');
   const insertAt = firstTextIdx >= 0 ? firstTextIdx + 1 : 0;
+  const slot = (l.media && (l.media.cover || l.media.video))
+    ? mediaSlot({ media: l.media, label: 'حركة الدرس' })
+    : '';
   const bodyHtml = blocks.length
-    ? [...blocks.slice(0, insertAt), mediaSlot({ media: l.media, label: 'حركة الدرس' }), ...blocks.slice(insertAt)].join('')
-    : mediaSlot({ media: l.media, label: 'حركة الدرس' });
+    ? [...blocks.slice(0, insertAt), slot, ...blocks.slice(insertAt)].join('')
+    : slot;
 
   const importState = blocks.length ? '' : `
     <div class="block block--locked">
@@ -235,7 +244,7 @@ export function lessonScreen(unitId, lessonN) {
 
   const speechText = [
     `${l.title}.`,
-    ...(l.body || []).map(b => b.type === 'p' ? b.text : (b.type === 'callout' ? `${b.label}. ${b.text}` : '')),
+    ...(l.body || []).map(b => (b.type === 'p' || b.type === 'h') ? b.text : (b.type === 'callout' ? `${b.label}. ${b.text}` : '')),
     `الوحدة ${u.id}: ${u.title}. صفحة ${l.pages}.`
   ].filter(Boolean).join(' ');
 

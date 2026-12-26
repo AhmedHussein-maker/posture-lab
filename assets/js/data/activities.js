@@ -8,6 +8,7 @@
  *  - weak / dup:        صورة موجودة لكن ضعيفة أو مكررة — تُستبدل.
  *  - needs_replacement: صورة غير صالحة — تُستبدل.
  *  - none:              بلا صورة، ومعها photo_suggestion (وصف الصورة المقترحة).
+ *  - temp:              صورة مؤقتة من صفحة قريبة في الكتاب، بشارة «صورة مؤقتة»، تُستبدل بصورة النشاط.
  * الصور نفسها لم تُرفَق بعد مع الملفات، فالتطبيق يعرض مكانها المحجوز
  * بالوصف الصحيح، ويستخدم الصورة أوتوماتيك أول ما يوصل ملفها.
  */
@@ -22,7 +23,7 @@ export const FAMILIES = [
 ];
 
 /* ملفات الصور الموجودة فعليًا في مجلد cards/ (مأخوذة من قائمة المجلد). */
-export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13.jpg", "card-15.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20.jpg"]);
+export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13.jpg", "card-15.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20.jpg"]);
 
 export const ACTIVITIES = [
 
@@ -73,7 +74,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨١", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "طفل يحمل سلة ويتوازن في الخارج — مصدر مقترح: https://www.pexels.com/photo/young-boy-balancing-basket-outdoors-33956227/"}
+    image: {file: "cards/card-04.jpg", figure: "ص ٨٥ (صورة مؤقتة)", status: "temp", note: "طفلة تمشي على عارضة توازن — أقرب شكل للتوازن في الكتاب"}
   },
   {
     id: 5, title: "العبور بين الحلقات", family: 'feet', goal: "تحكم في القدمين",
@@ -97,7 +98,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨١", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "طفل يرمي كرة على حلقة، من الخلف — مصدر مقترح: https://www.pexels.com/photo/back-view-shot-of-a-young-boy-shooting-the-ball-on-the-ring-8457963/"}
+    image: {file: "cards/card-06.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي على الحلقة"}
   },
   {
     id: 7, title: "السحب بالحبل (صندوق خفيف)", family: 'core', goal: "قوة الظهر والذراعين",
@@ -109,7 +110,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨١", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "لا يوجد سحب حبل حقيقي بين أطفال؛ أقرب بديل صورة رمادية أو فيديو لطفل يسحب لعبة — مصدر مقترح: https://www.pexels.com/photo/grayscale-photo-of-boys-pulling-toy-truck-12773885/"}
+    image: {file: "cards/card-07.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "نشاط جماعي بأذرع مرفوعة — صورة مؤقتة، تُستبدل بصورة شد الحبل"}
   },
   {
     id: 8, title: "الوقوف على قدم واحدة", family: 'balance', goal: "توازن",
@@ -197,7 +198,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨٧", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "طفلة واقفة على قدم واحدة بذراعين مفتوحتين — مصدر مقترح: https://www.pexels.com/photo/girl-standing-on-one-leg-6572632/"}
+    image: {file: "cards/card-14.jpg", figure: "ص ٨٠ (صورة مؤقتة)", status: "temp", note: "أطفال على وسائد توازن بقدم واحدة — أقرب شكل للوقوف على قدم واحدة"}
   },
   {
     id: 15, title: "القطة النائمة", family: 'core', goal: "تقوية عضلات الجذع والكتفين والتحكم في الوضع",
@@ -233,7 +234,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨٧", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "طفلان يحملان كتبًا على الرأس — مصدر مقترح: https://www.pexels.com/photo/boy-and-girl-placing-books-on-top-of-their-head-5306477/"}
+    image: {file: "cards/card-17.jpg", figure: "ص ٨٣ (صورة مؤقتة)", status: "temp", note: "رسم ساحة الحركة والتوازن — صورة مؤقتة، تُستبدل بصورة حمل الكتب على الرأس"}
   },
   {
     id: 18, title: "القفز بين الحلقات", family: 'balance', goal: "قوة الساق والتوازن",
@@ -282,7 +283,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨٧", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {status: "none", suggestion: "طفل واقف بجانب حائط، يصلح لفكرة الظل — مصدر مقترح: https://www.pexels.com/photo/boy-standing-near-wall-11405344/"}
+    image: {file: "cards/card-21.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "طفل يمشي على خط بذراعين مفتوحتين — صورة مؤقتة، تُستبدل بصورة الظل الواقف"}
   },
 ];
 

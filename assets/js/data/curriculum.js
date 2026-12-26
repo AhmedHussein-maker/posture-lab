@@ -8,6 +8,8 @@
  * والشاشة تعرض حالته بوضوح بدلًا من تأليف محتوى منسوب إلى الكتاب.
  */
 
+import { LESSON_TEXT } from './lesson-text.js';
+
 export const META = {
   name: 'قوامي صح',
   tagline: 'مقرر تربية القوام لطفل الروضة',
@@ -152,25 +154,7 @@ export const UNITS = [
         n: 2,
         title: 'بنك الأنشطة المصنف',
         pages: '٨٠–٨١',
-        activities: [1, 2, 3, 4, 5, 6, 7, 8],
-        body: [
-          { type: 'p', text: 'الأنشطة التالية كلها ألعاب، وكلها تستهدف القوام، ويمكن تنفيذها في قاعة أو ساحة بأدوات بسيطة.' },
-          {
-            type: 'table',
-            head: ['النشاط', 'الهدف', 'العمر', 'الأدوات'],
-            rows: [
-              ['المشي على الخط', 'توازن وتوزيع وزن', '٣–٦', 'شريط لاصق'],
-              ['القطط والكلاب', 'تقوية الجذع والكتفين', '٣–٦', 'بلا أدوات'],
-              ['حمل الكيس المتوازن', 'استقامة الجذع', '٤–٦', 'كيس رمل خفيف']
-            ]
-          },
-          {
-            type: 'callout',
-            label: 'قاعدة الفصل',
-            text: 'الطفل لا يقبل «تمرينًا»، ويقبل «لعبة»؛ نصل إلى القوام من باب اللعب لا من باب التدريب.',
-            page: 'ص ٧٩'
-          }
-        ]
+        activities: [1, 2, 3, 4, 5, 6, 7, 8]
       },
       { id: '5-3', n: 3, title: 'القصص الحركية ويوغا الأطفال والممرات الحركية', pages: '٨٢–٨٣', activities: [9, 10, 11] },
       { id: '5-4', n: 4, title: 'ثلاث خطط أنشطة نموذجية', pages: '٨٤–٨٥', activities: [1, 9, 15] },
@@ -266,4 +250,21 @@ export function readingMinutes(pages) {
   const nums = m.map(s => Number(s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))));
   const span = nums.length > 1 ? Math.abs(nums[1] - nums[0]) + 1 : 1;
   return Math.max(3, Math.round(span * 2.5));
+}
+
+/* ------------------------------------------------------------------
+ * ربط نصوص الكتاب بالدروس: النص منقول حرفيًا من ملف الوورد الأصلي
+ * (assets/js/data/lesson-text.js). لا تعديل ولا تلخيص.
+ * ------------------------------------------------------------------ */
+for (const u of UNITS) {
+  for (const l of u.lessons) {
+    const blocks = LESSON_TEXT[l.id];
+    if (blocks && blocks.length) {
+      l.body = blocks.map(b => {
+        if (b[0] === 'h') return { type: 'h', text: b[1] };
+        if (b[0] === 't') return { type: 'table', caption: b[1], head: b[2], rows: b[3] };
+        return { type: 'p', text: b[1] };
+      });
+    }
+  }
 }

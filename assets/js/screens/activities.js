@@ -7,9 +7,9 @@ function mediaFor(a) {
   const file = img.file || null;
   const base = file ? file.split('/').pop() : '';
   const hasFile = Boolean(base) && CARD_IMAGE_FILES.has(base);
-  const badge = hasFile ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل');
+  const badge = (hasFile && img.status === 'temp') ? 'صورة مؤقتة' : (hasFile ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل'));
   const note = hasFile
-    ? ''
+    ? (img.status === 'temp' ? (img.note || 'صورة مؤقتة') : '')
     : (img.status === 'ready'
         ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
         : (img.suggestion ? `الصورة المقترحة: ${String(img.suggestion).split(' — ')[0]}` : 'مكان محجوز لصورة الحركة'));
