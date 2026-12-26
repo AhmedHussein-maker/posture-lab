@@ -4,7 +4,7 @@
  * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
  * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
  */
-const CACHE_VERSION = 'posture-lab-v10';
+const CACHE_VERSION = 'posture-lab-v11';
 
 const PRECACHE = [
   './',
@@ -84,6 +84,20 @@ self.addEventListener('fetch', event => {
 
   // التنقل بين المسارات: قدّم الصفحة من الكاش حتى بلا شبكة
   if (req.mode === 'navigate') {
+    // مخرج طوارئ: ?fresh=1 يجيب أحدث نسخة من الشبكة ويحدّث الكاش فورًا.
+    // يفيد لما جهاز فيه نسخة قديمة معلّقة ومش بيتحدّث لوحده.
+    if (url.searchParams.has('fresh')) {
+      event.respondWith(
+        fetch(req, { cache: 'reload' })
+          .then(res => {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then(c => c.put('./index.html', copy));
+            return res;
+          })
+          .catch(() => caches.match('./index.html'))
+      );
+      return;
+    }
     event.respondWith(
       caches.match('./index.html').then(hit => hit || fetch(req).catch(() => caches.match('./')))
     );

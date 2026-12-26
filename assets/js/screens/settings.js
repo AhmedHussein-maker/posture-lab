@@ -21,7 +21,7 @@ export function settingsScreen() {
           <span class="version__k">تاريخ البناء</span>
           <span class="version__v">${esc(CONFIG.buildDate)} · ${esc(CONFIG.buildId)}</span>
         </div>
-        <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
+        <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة. ولو لسه واقف على نسخة قديمة: افتحي اللينك ومعه <span dir="ltr">?fresh=1</span>.</p>
       </div>
 
       <div class="card" style="margin-top:6px">
