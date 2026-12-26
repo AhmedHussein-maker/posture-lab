@@ -24,14 +24,14 @@ for(let i=0;i<6;i++){
   await sleep(800);
 }
 await sleep(400);await S('Page.reload');await sleep(1800);
-const probe=`(()=>{const t=document.body.innerText;const bad=['يُستورد','قيد الاستكمال','مكان محجوز للوسائط','بلا صورة بعد','تُستبدل'].filter(s=>t.includes(s));const ps=[...document.querySelectorAll('.screen p')].map(p=>p.textContent.trim()).filter(x=>x.length>0);return {bad,chars:ps.reduce((a,b)=>a+b.length,0),paras:ps.length,tables:document.querySelectorAll('.table-wrap').length,title:(document.querySelector('.appbar__title')||{}).textContent||''};})()`;
+const probe=`(()=>{const t=document.body.innerText;const stray=t.includes('class="lesson-h')||t.includes('<h3')||t.includes('undefined');const bad=['يُستورد','قيد الاستكمال','مكان محجوز للوسائط','بلا صورة بعد','تُستبدل'].filter(s=>t.includes(s));const ps=[...document.querySelectorAll('.screen p')].map(p=>p.textContent.trim()).filter(x=>x.length>0);return {stray,bad,chars:ps.reduce((a,b)=>a+b.length,0),paras:ps.length,tables:document.querySelectorAll('.table-wrap').length,title:(document.querySelector('.appbar__title')||{}).textContent||''};})()`;
 const rows=[];
 const counts={1:6,2:6,3:7,4:5,5:7,6:5};
 for(let u=1;u<=6;u++){for(let n=1;n<=counts[u];n++){await ev(`location.hash='#/lesson/${u}/${n}'`);await sleep(700);rows.push({route:`lesson ${u}-${n}`,...(await ev(probe))});}}
 for(let c=1;c<=21;c++){await ev(`location.hash='#/activity/${c}'`);await sleep(600);rows.push({route:`activity ${c}`,...(await ev(probe))});}
 for(const [hash,name] of [['/','home'],['/units','units'],['/activities','activities'],['/quiz','quiz'],['/progress','progress'],['/toolkit','toolkit'],['/settings','settings'],['/read/intro','read intro'],['/read/a','read a'],['/read/b','read b'],['/read/c','read c'],['/read/d','read d'],['/read/e','read e'],['/read/f','read f'],['/read/g','read g'],['/read/h','read h'],['/read/library','read library'],['/read/refs','read refs']]){await ev(`location.hash='#${hash}'`);await sleep(750);rows.push({route:name,...(await ev(probe))});}
 fs.writeFileSync('/tmp/sweep.json',JSON.stringify(rows,null,1));
-const problems=rows.filter(r=>r.bad.length||r.chars<200);
+const problems=rows.filter(r=>r.stray||r.bad.length||r.chars<200);
 console.log('routes checked',rows.length);
 console.log('problems =',JSON.stringify(problems));
 console.log('lessons ok =',rows.filter(r=>r.route.startsWith('lesson ')&&r.chars>300).length,'/36');

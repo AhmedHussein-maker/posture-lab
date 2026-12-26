@@ -238,11 +238,11 @@ export function lessonScreen(unitId, lessonN) {
   // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
   const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');
   const insertAt = firstTextIdx >= 0 ? firstTextIdx + 1 : 0;
-  const slot = (l.media && (l.media.cover || l.media.video))
-    ? mediaSlot({ media: l.media, label: 'حركة الدرس' })
-    : '';
-  const withMedia = slot
-    ? [...blockList.slice(0, insertAt), slot, ...blockList.slice(insertAt)]
+  const slots = [l.media, l.media2]
+    .filter(m => m && (m.cover || m.video))
+    .map(m => mediaSlot({ media: m, label: 'حركة الدرس' }));
+  const withMedia = slots.length
+    ? [...blockList.slice(0, insertAt), ...slots, ...blockList.slice(insertAt)]
     : blockList;
   const bodyHtml = withMedia.join('');
 

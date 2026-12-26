@@ -4,7 +4,7 @@
  * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
  * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
  */
-const CACHE_VERSION = 'posture-lab-v34';
+const CACHE_VERSION = 'posture-lab-v35';
 
 const PRECACHE = [
   './',
@@ -78,6 +78,8 @@ const PRECACHE = [
   './media/walking.mp4',
   './media/bending.mp4',
   './media/bending.jpg',
+  './media/carrying.mp4',
+  './media/carrying.jpg',
   './media/walking.jpg'
 ];
 
