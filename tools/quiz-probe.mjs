@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
-const BASE='https://ahmedhussein-maker.github.io/posture-lab/index.html', OUT='/downloads/quiz', PORT=9766;
+const BASE=process.env.BASE_URL||'https://ahmedhussein-maker.github.io/posture-lab/index.html', OUT='/downloads/quiz', PORT=9766;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 fs.mkdirSync(OUT,{recursive:true});
 const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--user-data-dir=/tmp/cdp-qz','--no-first-run','--no-default-browser-check','--disable-gpu','--hide-scrollbars','--window-size=390,844','about:blank'],{stdio:'ignore'});
@@ -22,10 +22,10 @@ for(let i=0;i<6;i++){const ok=await ev(`(()=>{try{const c=document.querySelector
 await ev(`location.hash='#/settings'`);await sleep(900);
 console.log('version =',JSON.stringify(await ev(`document.body.innerText.match(/v\\d+/g)`)));
 await ev(`location.hash='#/quiz'`);await sleep(1200);
-console.log('quiz list =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;const i=t.indexOf('الوحدة ٤');return t.slice(Math.max(0,i-40),i+90).replace(/\\n/g,' | ');})()`)));
-await ev(`location.hash='#/quiz/4'`);await sleep(1500);
+console.log('quiz list =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;const i=t.indexOf('الوحدة ٦');return t.slice(Math.max(0,i-40),i+90).replace(/\\n/g,' | ');})()`)));
+await ev(`location.hash='#/quiz/6'`);await sleep(1500);
 console.log('quiz3 =',JSON.stringify(await ev(`(()=>{const t=document.body.innerText;return {head:t.slice(0,220).replace(/\\n/g,' | '),opts:document.querySelectorAll('[data-opt],.opt,button.option').length};})()`)));
-await shot('qz02-unit4-quiz');
-const errs=events.filter(e=>(e.method==='Log.entryAdded'&&e.params.entry.level==='error')||e.method==='Runtime.exceptionThrown').map(e=>e.params.entry?.text||e.params.exceptionDetails?.text);
+await shot('qz03-unit6-quiz');
+const errs=events.filter(e=>(e.method==='Log.entryAdded'&&e.params.entry.level==='error')||e.method==='Runtime.exceptionThrown').map(e=>JSON.stringify(e.params.entry?.text||e.params.exceptionDetails?.exception?.description||e.params.exceptionDetails?.text).slice(0,400));
 console.log('errors',JSON.stringify(errs));
 ws.close();chrome.kill('SIGKILL');process.exit(0);
