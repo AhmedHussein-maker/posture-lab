@@ -182,7 +182,24 @@ const T = {
   'قائمة الفحص البيئية تفاعلية بعلامات صح، ونموذج النشرة الشهرية للأهل (ملحق د) قابل للتعديل.': 'An interactive environment checklist with tick marks, and an editable monthly parents bulletin (annex d).',
   'هذه الوحدة قلب التطبيق: بنك الأنشطة بفلترة الهدف والعمر، وخطط جاهزة، ومؤقت للنشاط، وسجل «ما جرّبته في الميدان».': 'This unit is the heart of the app: the activity bank filtered by goal and age, ready-made plans, an activity timer, and a "what I tried in the field" log.',
   'بطاقة «عدّل النشاط» بأربعة مداخل (الأداة، المسافة، الزمن، القاعدة) تُطبّق على أي بطاقة نشاط في البنك.': 'An "adapt the activity" card with four entry points (tool, distance, time, rule) that applies to any activity card in the bank.',
-  'اختبار نهاية الوحدة': 'End-of-unit test', 'تم اجتياز اختبار الوحدة': 'Unit test passed'
+  'اختبار نهاية الوحدة': 'End-of-unit test', 'تم اجتياز اختبار الوحدة': 'Unit test passed',
+  /* شاشة الموافقة */
+  'قبل ما نبدأ': 'Before we start',
+  'قوامي صح — تطبيق مقرر تربية القوام لطفل الروضة. عشان يتابع تقدمك، لازم يحفظ بيانات استخدام. الإشعار ده بيقول بالظبط إيه اللي بيتحفظ وفين.': 'Qawami Sah — the app for the kindergarten posture education course. To follow your progress it has to store usage data. This notice says exactly what is stored and where.',
+  'إيه اللي بيتحفظ؟': 'What is stored?',
+  'الدروس اللي خلصتيها، نتائج أسئلة التدريب، البطاقات اللي حفظتيها، وآخر درس فتحتيه.': 'The lessons you finished, your practice question results, the cards you saved, and the last lesson you opened.',
+  'فين بيتحفظ؟': 'Where is it stored?',
+  'على جهازك لوحده دلوقتي. مفيش أي إرسال لخدمة خارجية، ومفيش حساب ولا تسجيل دخول في المرحلة دي.': 'On your device alone for now. Nothing is sent to an outside service, and there is no account or sign-in at this stage.',
+  'إيه اللي مش بيتجمع؟': 'What is not collected?',
+  'مفيش اسم، ولا بريد، ولا رقم، ولا موقع، ولا صور. ومفيش درجات للمادة هنا.': 'No name, no email, no phone number, no location, no photos. And no course grades here.',
+  'حق الحذف': 'Right to delete',
+  'من شاشة «تقدمي» ← «حذف بياناتي» تمسحي كل حاجة نهائيًا في أي وقت، من غير سؤال.': 'From the Progress screen, then "Delete my data", you can erase everything for good at any time, no questions asked.',
+  'أسئلة التدريب مش أداة القياس': 'Practice questions are not the measurement tool',
+  'الأسئلة جوه التطبيق للتدريب بس، مش بتُحتسب في درجة المادة، وبنك القياس القبلي/البعدي منفصل تمامًا عنها.': 'The questions in the app are for practice only, they do not count toward the course grade, and the pre/post measurement bank is completely separate.',
+  'قرأت الإشعار، وأوافق على حفظ بيانات الاستخدام على جهازي.': 'I have read the notice and agree to usage data being stored on my device.',
+  'أوافق وأبدأ': 'I agree, start',
+  'حذف أي بيانات محفوظة على هذا الجهاز': 'Delete any data saved on this device',
+  'نسخة الإشعار ١.٠ · قوامي صح ٠.١': 'Notice version 1.0 · Qawami Sah 0.1'
 };
 
 /* أنماط للنصوص المتغيّرة (أرقام/عدّادات) */
