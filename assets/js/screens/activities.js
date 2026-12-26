@@ -13,6 +13,9 @@ function mediaFor(a) {
     : (img.status === 'ready'
         ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
         : (img.suggestion ? `الصورة المقترحة: ${String(img.suggestion).split(' — ')[0]}` : 'مكان محجوز لصورة الحركة'));
+  if (a.video) {
+    return { cover: a.videoCover || null, video: a.video, portrait: true, title: `${a.title} — فيديو الحركة`, page: '', badge: 'فيديو', note: 'فيديو قصير يوضح الحركة. يعمل أوفلاين بعد أول فتح.' };
+  }
   return { cover: hasFile ? './' + file : null, video: null, title: a.title, page: img.figure || '', badge, note };
 }
 

@@ -65,11 +65,14 @@ export const UNITS = [
     bookTools: ['جدول علامات الأثاث غير المناسب وما يظهر على الطفل (ص ٣٤)', 'شكل أوضاع الجلوس على الأرض (ص ٣٦)'],
     appAdds: 'قائمة فحص الأوضاع أثناء الحلقة، وحاسبة ارتفاع المقعد والطاولة من قياسات الفصل.',
     lessons: [
-      { id: '2-1', n: 1, title: 'الوقوف السليم', pages: '٣٢', activities: [] },
-      { id: '2-2', n: 2, title: 'الجلوس على المقعد', pages: '٣٣–٣٤', activities: [] },
+      { id: '2-1', n: 1, title: 'الوقوف السليم', pages: '٣٢', activities: [],
+        media: { video: './media/standing.mp4', cover: './media/standing.jpg', portrait: true, title: 'الوقوف الصحيح — فيديو', badge: 'فيديو' } },
+      { id: '2-2', n: 2, title: 'الجلوس على المقعد', pages: '٣٣–٣٤', activities: [],
+        media: { video: './media/sitting.mp4', cover: './media/sitting.jpg', portrait: true, title: 'الجلوس الصحيح — فيديو', badge: 'فيديو' } },
       { id: '2-3', n: 3, title: 'الجلوس على الأرض وفي الحلقة', pages: '٣٥–٣٦', activities: [] },
       { id: '2-4', n: 4, title: 'الرسم والإمساك بالقلم', pages: '٣٦–٣٧', activities: [] },
-      { id: '2-5', n: 5, title: 'الحركة: المشي والجري والصعود', pages: '٣٧–٣٨', activities: [] },
+      { id: '2-5', n: 5, title: 'الحركة: المشي والجري والصعود', pages: '٣٧–٣٨', activities: [],
+        media: { video: './media/walking.mp4', cover: './media/walking.jpg', portrait: true, title: 'المشي الصحيح — فيديو', badge: 'فيديو' } },
       { id: '2-6', n: 6, title: 'الحمل والرفع، والنوم والقيلولة، والشاشات في الروضة', pages: '٣٨–٤١', activities: [] }
     ]
   },

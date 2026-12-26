@@ -588,3 +588,8 @@ tbody td:first-child{font-weight:600}
 .version__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
 .version__k { color: var(--muted); }
 .version__v { font-weight: 600; font-family: var(--font-display); }
+
+/* فيديو رأسي (٩:١٦): يظهر كامل بلا قص */
+.media--portrait .media__frame { aspect-ratio: 9 / 16; max-height: 62vh; background: #0b1512; }
+.media--portrait .media__cover { object-fit: contain; }
+.media--portrait .media__video { object-fit: contain; }

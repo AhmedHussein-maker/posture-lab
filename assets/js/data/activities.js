@@ -28,6 +28,7 @@ export const ACTIVITIES = [
 
   {
     id: 1, title: "المشي على الخط", family: 'balance', goal: "تحسين التوازن وتوزيع الوزن",
+    video: './media/walking.mp4', videoCover: './media/walking.jpg',
     ageMin: 3, ageMax: 5, tools: "شريط لاصق طويل على الأرض",
     time: "—", estimated: false,
     steps: ["يمشي الأطفال على الشريط بخطوة بطيئة والذراعان مفتوحتان.", "ثم بخطوة عادية.", "ثم يمشي كل طفل مع حمل كيس خفيف."],
@@ -112,6 +113,7 @@ export const ACTIVITIES = [
   },
   {
     id: 8, title: "الوقوف على قدم واحدة", family: 'balance', goal: "توازن",
+    video: './media/standing.mp4', videoCover: './media/standing.jpg',
     ageMin: 3, ageMax: 6, tools: "بلا أدوات",
     time: "١٠ دقائق", estimated: true,
     steps: ["يقف الأطفال في مساحة متساوية، ويقف كل طفل على قدم واحدة والذراعان مفتوحتان.", "تعدّ المعلمة إلى ثلاث، ثم إلى خمس عند الإتقان، ثم يبدّل الطفل قدمه.", "للأصغر سنًا يقف الطفل قريبًا من الحائط ويسمح له بلمسه عند الحاجة.", "درجة أصعب: إغلاق العينين لحظات، أو الوقوف على قدم واحدة مع رفع الذراعين إلى أعلى."],
@@ -148,6 +150,7 @@ export const ACTIVITIES = [
   },
   {
     id: 11, title: "الممر الحركي", family: 'coord', goal: "كل الأهداف مجتمعة",
+    video: './media/walking.mp4', videoCover: './media/walking.jpg',
     ageMin: 4, ageMax: 6, tools: "عوائق لينة",
     time: "١٥ دقيقة", estimated: true,
     steps: ["حلقات للعبور، ثم لوح للتوازن، ثم حبل مشدود على الأرض للمشي عليه، ثم سلة للرمي، ثم عائق منخفض للزحف.", "تُرتب العوائق من الأسهل إلى الأصعب، ويُشرح الممر كله قبل بدء أول طفل.", "يمر الطفل بالممر مرة واحدة ثم يعود إلى آخر الصف، وتُعاد الدورة ثلاث مرات.", "تقف المعلمة عند العائق الأخير، وتُعاد مراجعة الأمان بين كل دورة."],
@@ -160,6 +163,7 @@ export const ACTIVITIES = [
   },
   {
     id: 12, title: "الأشجار الطويلة", family: 'balance', goal: "استقامة الجذع وتوزيع الوزن",
+    video: './media/standing.mp4', videoCover: './media/standing.jpg',
     ageMin: 3, ageMax: 6, tools: "بلا أدوات",
     time: "دقيقة واحدة", estimated: false,
     steps: ["يقف الأطفال في مساحة متساوية ويشدون أذرعهم إلى أعلى كأنهم أشجار طويلة.", "تعدّ المعلمة إلى ثلاث وهم واقفون، ثم يقولون «الريح تمر من فوقنا» فيرتخون قليلًا ويعودون."],
@@ -172,6 +176,7 @@ export const ACTIVITIES = [
   },
   {
     id: 13, title: "المشي على الحبل", family: 'balance', goal: "التوازن والتحكم",
+    video: './media/walking.mp4', videoCover: './media/walking.jpg',
     ageMin: 3, ageMax: 6, tools: "خط مرسوم أو حبل",
     time: "دقيقتان", estimated: false,
     steps: ["يُرسم خط على الأرض أو يُمد حبل ملتصق بها.", "يمشي الطفل على الخط قدمًا أمام قدم بخطوة بطيئة والذراعان مفتوحان."],
@@ -268,6 +273,7 @@ export const ACTIVITIES = [
   },
   {
     id: 21, title: "ظلي واقف", family: 'coord', goal: "تصحيح الوضع وتوعيته",
+    video: './media/standing.mp4', videoCover: './media/standing.jpg',
     ageMin: 3, ageMax: 6, tools: "بلا أدوات",
     time: "دقيقة واحدة", estimated: false,
     steps: ["يقف الطفل بظهره قريبًا من حائط مستوٍ، وقدماه بعيدتان قليلًا عن الحائط، وينظر إلى الأمام.", "تُلاحظ ثلاثة أمور: هل يلامس الحائط برأسه وأعلى ظهره وأردافه؟ وهل هناك فراغ كبير بين أسفل الظهر والحائط؟ وهل الكتفان في مستوى واحد؟"],

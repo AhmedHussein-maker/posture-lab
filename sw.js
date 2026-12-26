@@ -4,7 +4,7 @@
  * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
  * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
  */
-const CACHE_VERSION = 'posture-lab-v12';
+const CACHE_VERSION = 'posture-lab-v13';
 
 const PRECACHE = [
   './',
@@ -56,7 +56,13 @@ const PRECACHE = [
   './cards/card-16.jpg',
   './cards/card-18.jpg',
   './cards/card-19.jpg',
-  './cards/card-20.jpg'
+  './cards/card-20.jpg',
+  './media/standing.mp4',
+  './media/standing.jpg',
+  './media/sitting.mp4',
+  './media/sitting.jpg',
+  './media/walking.mp4',
+  './media/walking.jpg'
 ];
 
 self.addEventListener('install', event => {
