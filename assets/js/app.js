@@ -115,6 +115,9 @@ function render() {
     return;
   }
 
+  // اللغة تُطبَّق قبل بناء الشاشة: الأرقام في الواجهة الإنجليزية تُبنى لاتينية من أول مرة.
+  applyLang(store.lang());
+
   const screen = resolve(path);
   const view = document.getElementById('view');
   document.title = store.lang() === 'en'

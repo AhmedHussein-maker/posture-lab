@@ -276,10 +276,26 @@ function norm(raw) {
   return String(raw).replace(/[\u200e\u200f\u061c]/g, '').replace(/\s+/g, ' ').trim();
 }
 
+/* فهرس ثانٍ: نفس المفاتيح لكن بأرقام لاتينية، لأن الواجهة الإنجليزية
+   تعرض الأرقام لاتينية بينما نصوص القاموس مكتوبة بأرقام عربية هندية. */
+let T_LATIN = null;
+function latinIndex() {
+  if (T_LATIN) return T_LATIN;
+  T_LATIN = {};
+  for (const k in T) {
+    const lk = toLatinDigits(k);
+    if (!(lk in T_LATIN)) T_LATIN[lk] = T[k];
+  }
+  return T_LATIN;
+}
+
 function translateString(raw) {
   const key = norm(raw);
   if (!key) return raw;
   if (T[key]) return T[key];
+  const idx = latinIndex();
+  const hit = idx[key] || idx[toLatinDigits(key)];
+  if (hit) return hit;
   const latin = toLatinDigits(key);
   for (let i = 0; i < P.length; i++) {
     const pair = P[i];

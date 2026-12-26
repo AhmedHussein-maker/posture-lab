@@ -38,6 +38,17 @@ for (const r of routes) {
   for (const s of list) found.set(s, (found.get(s)||0)+1);
 }
 const arr=[...found.keys()].sort();
+const digitList = await ev(`(() => {
+  const out=[];
+  const w=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode(n){
+    let p=n.parentElement; while(p){ if(p.hasAttribute && p.hasAttribute('data-ar-content')) return NodeFilter.FILTER_REJECT; if(p.tagName==='NOSCRIPT') return NodeFilter.FILTER_REJECT; p=p.parentElement; }
+    return NodeFilter.FILTER_ACCEPT;
+  }});
+  while(w.nextNode()){ const t=w.currentNode.nodeValue.replace(/[\\u200e\\u200f]/g,'').trim(); if(/[\\u0660-\\u0669]/.test(t)) out.push(t); }
+  return [...new Set(out)];
+})()`);
+fs.writeFileSync('/tmp/i18n-digits.json', JSON.stringify(digitList,null,1));
+console.log('arabic-digit strings', digitList.length, JSON.stringify(digitList.slice(0,10)));
 fs.writeFileSync('/tmp/i18n-missing.json', JSON.stringify(arr,null,1));
 console.log('routes',routes.length,'missing strings',arr.length);
 console.log(arr.join('\n'));

@@ -9,8 +9,18 @@ export function pr(s) {
   return String(s == null ? '' : s).replace(/\u2013/g, '\u200e\u2013\u200e');
 }
 
+// في الواجهة الإنجليزية نستخدم الأرقام اللاتينية: خط الواجهة اللاتيني لا يحتوي
+// الأرقام العربية الهندية فكانت تظهر مربعات/معينات ناقصة بدل الرقم.
+function latinUi() {
+  const el = document.documentElement;
+  if (!el) return false;
+  return el.getAttribute('lang') === 'en' || (el.classList && el.classList.contains('lang-en'));
+}
+
 export function ar(value) {
-  return String(value).replace(/[0-9]/g, d => AR[Number(d)]);
+  const s = String(value);
+  if (latinUi()) return s;
+  return s.replace(/[0-9]/g, d => AR[Number(d)]);
 }
 export function pct(n) { return `${ar(Math.round(n))}٪`; }
 export function esc(s) {
