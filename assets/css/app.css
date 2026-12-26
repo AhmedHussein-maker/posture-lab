@@ -4,6 +4,9 @@
    ========================================================= */
 
 /* ---------- الخطوط (مستضافة محليًا، تعمل أوفلاين) ---------- */
+/* أرقام عربية هندية من خط يرسم الصفر دائرة واضحة */
+@font-face{font-family:'Digits AR';src:url(../fonts/digits-am-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0660-0669}
+@font-face{font-family:'Digits AR';src:url(../fonts/digits-am-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0660-0669}
 @font-face{font-family:'Plex Arabic';src:url(../fonts/plex-400-arabic.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Plex Arabic';src:url(../fonts/plex-500-arabic.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:'Plex Arabic';src:url(../fonts/plex-600-arabic.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
@@ -40,8 +43,8 @@
   --radius:22px;
   --radius-sm:16px;
   --shadow:0 1px 2px rgba(18,49,43,.04), 0 10px 26px -18px rgba(18,49,43,.22);
-  --font-ui:'Plex Arabic','Segoe UI',system-ui,sans-serif;
-  --font-display:'Kufi Arabic','Plex Arabic',system-ui,sans-serif;
+  --font-ui:'Digits AR','Plex Arabic','Noto Sans Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,'Geeza Pro',system-ui,sans-serif;
+  --font-display:'Digits AR','Kufi Arabic','Plex Arabic','Noto Sans Arabic','Noto Naskh Arabic','Segoe UI',Tahoma,'Geeza Pro',system-ui,sans-serif;
   --nav-h:70px;
   --tap:46px;
 }
