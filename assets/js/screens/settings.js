@@ -3,14 +3,24 @@ import { ar, pct, esc, icon } from '../ui.js';
 import { store } from '../store.js';
 import { CONFIG } from '../config.js';
 
-/** الإصدار: أرقام عربية بفاصلة عشرية عربية في الواجهة العربية، ولاتينية في الإنجليزية. */
+/**
+ * الإصدار ورقم البناء: أرقام لاتينية في اللغتين.
+ * السبب: الأرقام العربية الهندية بتتقرأ بالعكس (٥٤ تبان ٤٥)، وده لخبط الدكتور في مراجعة الإصدار.
+ * باقي أرقام التطبيق بتفضل عربية هندية في الواجهة العربية زي ما هي.
+ */
 function versionText() {
-  return store.lang() === 'en' ? CONFIG.appVersion : ar(CONFIG.appVersion).replace('.', '\u066B');
+  return String(CONFIG.appVersion);
 }
-/** رقم البناء بلا حرف v في العربية. */
-function buildText() {
-  const raw = String(CONFIG.buildId).replace(/^v/i, '');
-  return store.lang() === 'en' ? `Build ${raw}` : `البناء ${ar(raw)}`;
+function buildText(num) {
+  const raw = String(num || CONFIG.buildId).replace(/^v/i, '');
+  return store.lang() === 'en' ? `Build ${raw}` : `البناء ${raw}`;
+}
+/** رقم البناء الحقيقي من ملف الـ service worker المنشور — مصدر واحد للحقيقة. */
+function deployedBuild() {
+  return fetch('sw.js', { cache: 'no-store' })
+    .then(r => r.text())
+    .then(t => { const m = t.match(/CACHE_VERSION\s*=\s*'([^']+)'/); return m ? m[1].replace(/^posture-lab-v/, '') : null; })
+    .catch(() => null);
 }
 
 export function settingsScreen() {
@@ -49,7 +59,7 @@ export function settingsScreen() {
         </div>
         <div class="version__row">
           <span class="version__k">تاريخ البناء</span>
-          <span class="version__v">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)} · ${esc(buildText())}</span>
+          <span class="version__v"><span id="buildVal">${esc(buildText())}</span> · ${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)}</span>
         </div>
         <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>
@@ -107,6 +117,10 @@ export function settingsScreen() {
       <p class="note note--center">الإعدادات محفوظة على جهازك مع باقي بياناتك.</p>
     `,
     mount(root) {
+      // رقم البناء المعروض = رقم النسخة المنشورة فعليًا (sw.js)، مش ثابت في الكود
+      const buildEl = root.querySelector('#buildVal');
+      if (buildEl) deployedBuild().then(n => { if (n) buildEl.textContent = buildText(n); });
+
       const valEl = root.querySelector('#thVal');
       root.querySelectorAll('[data-step]').forEach(btn => {
         btn.addEventListener('click', async () => {
