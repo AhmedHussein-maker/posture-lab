@@ -186,7 +186,7 @@ export function unitScreen(unitId) {
   };
 }
 
-export function renderBlocks(list) {
+export function renderBlockList(list) {
   return (list || []).map(b => {
     if (b.type === 'h') return `<h3 class="lesson-h">${esc(b.text)}</h3>`;
     if (b.type === 'p') {
@@ -205,7 +205,12 @@ export function renderBlocks(list) {
         <div class="callout__page">${esc(b.page)}</div>
       </div>`;
     return '';
-  }).join('');
+  });
+}
+
+/** نفس القائمة مجمّعة كنص HTML. */
+export function renderBlocks(list) {
+  return renderBlockList(list).join('');
 }
 
 /* ------------------------------ الدرس ------------------------------ */
@@ -228,7 +233,7 @@ export function lessonScreen(unitId, lessonN) {
   const acts = (l.activities || []).map(getActivity).filter(Boolean);
   const isLastInUnit = !next || next.unitId !== u.id;
 
-  const blocks = renderBlocks(l.body || []);
+  const blockList = renderBlockList(l.body || []);
 
   // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
   const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');
@@ -236,11 +241,12 @@ export function lessonScreen(unitId, lessonN) {
   const slot = (l.media && (l.media.cover || l.media.video))
     ? mediaSlot({ media: l.media, label: 'حركة الدرس' })
     : '';
-  const bodyHtml = blocks.length
-    ? [...blocks.slice(0, insertAt), slot, ...blocks.slice(insertAt)].join('')
-    : slot;
+  const withMedia = slot
+    ? [...blockList.slice(0, insertAt), slot, ...blockList.slice(insertAt)]
+    : blockList;
+  const bodyHtml = withMedia.join('');
 
-  const importState = blocks.length ? '' : `
+  const importState = blockList.length ? '' : `
     <div class="block block--locked">
       <div class="block__k">نص الدرس</div>
       <p class="block__v">نص هذا الدرس في الكتاب ص ${esc(pr(l.pages))}. يُستورد إلى التطبيق في مرحلة المحتوى كما هو، دون تغيير.</p>
