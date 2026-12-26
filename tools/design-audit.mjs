@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 const LANG=process.env.SHOT_LANG||'ar';
 const THEME=process.env.THEME||'light';
+const ACCENT=process.env.ACCENT||'blue';
 const PORT=Number(process.env.CDP_PORT||9871);
 const BASE=process.env.BASE_URL||'http://127.0.0.1:8123/index.html';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -22,7 +23,7 @@ await S('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFa
 const ev=async e=>{const r=await S('Runtime.evaluate',{expression:e,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails).slice(0,500));return r.result?.value;};
 await S('Page.navigate',{url:BASE});await sleep(2300);
 await ev(`(async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k);}catch(e){}return true;})()`);
-await ev(`(()=>{const c=document.querySelector('[data-action="toggle-check"]');if(c){c.click();const a=document.querySelector('[data-action="accept"]');if(a)a.click();}const raw=localStorage.getItem('postureLab.state.v1');if(raw){const s=JSON.parse(raw);s.settings=s.settings||{};s.settings.lang=${JSON.stringify(LANG)};s.theme=${JSON.stringify(THEME)};s.unitTests={};for(let i=1;i<=5;i++)s.unitTests[i]={best:{score:10,total:10,pct:100,at:new Date().toISOString()},attempts:1,passed:true,passedAt:new Date().toISOString()};localStorage.setItem('postureLab.state.v1',JSON.stringify(s));}return true;})()`);
+await ev(`(()=>{const c=document.querySelector('[data-action="toggle-check"]');if(c){c.click();const a=document.querySelector('[data-action="accept"]');if(a)a.click();}const raw=localStorage.getItem('postureLab.state.v1');if(raw){const s=JSON.parse(raw);s.settings=s.settings||{};s.settings.lang=${JSON.stringify(LANG)};s.theme=${JSON.stringify(THEME)};s.accent=${JSON.stringify(ACCENT)};s.unitTests={};for(let i=1;i<=5;i++)s.unitTests[i]={best:{score:10,total:10,pct:100,at:new Date().toISOString()},attempts:1,passed:true,passedAt:new Date().toISOString()};localStorage.setItem('postureLab.state.v1',JSON.stringify(s));}return true;})()`);
 await sleep(400);await S('Page.reload');await sleep(1900);
 
 const AUDIT=`(() => {

@@ -23,6 +23,25 @@ export function settingsScreen() {
     title: 'الإعدادات',
     appbar: { title: 'الإعدادات', sub: 'تخصيص التطبيق', back: '#/progress' },
     body: `
+      <div class="card" style="margin-top:6px">
+        <div class="set-row">
+          <span class="set-row__k">اللغة</span>
+          <div class="seg seg--sm">
+            <button class="seg__b ${!en ? 'is-on' : ''}" data-lang-opt="ar">العربية</button>
+            <button class="seg__b ${en ? 'is-on' : ''}" data-lang-opt="en">English</button>
+          </div>
+        </div>
+        <div class="set-row">
+          <span class="set-row__k">لون التطبيق</span>
+          <div class="seg seg--sm">
+            <button class="seg__b accent-b ${store.accent() === 'blue' ? 'is-on' : ''}" data-accent-opt="blue"><span class="sw sw--blue"></span>أزرق</button>
+            <button class="seg__b accent-b ${store.accent() === 'green' ? 'is-on' : ''}" data-accent-opt="green"><span class="sw sw--green"></span>أخضر</button>
+            <button class="seg__b accent-b ${store.accent() === 'red' ? 'is-on' : ''}" data-accent-opt="red"><span class="sw sw--red"></span>أحمر</button>
+          </div>
+        </div>
+        <p class="note" style="margin-top:10px">الاختيار بيغيّر ألوان التطبيق كلها ويفضل محفوظ بعد ما تقفلي التطبيق. النصوص بنفس الوضوح في التلاتة.</p>
+      </div>
+
       <div class="card version">
         <div class="version__row">
           <span class="version__k">الإصدار</span>
@@ -112,16 +131,30 @@ export function settingsScreen() {
         });
       });
 
+      root.querySelectorAll('[data-lang-opt]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const next = btn.dataset.langOpt;
+          if (next === store.lang()) return;
+          await store.setLang(next);
+          if (window.applyLangNow) { window.applyLangNow(); return; }
+          location.reload();
+        });
+      });
+
+      root.querySelectorAll('[data-accent-opt]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await store.setAccent(btn.dataset.accentOpt);
+          root.querySelectorAll('[data-accent-opt]').forEach(b => b.classList.toggle('is-on', b === btn));
+          if (window.applyThemeNow) window.applyThemeNow();
+        });
+      });
+
       root.querySelectorAll('[data-theme-opt]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const opt = btn.dataset.themeOpt;
           await store.setTheme(opt === 'auto' ? null : opt);
           root.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('is-on', b === btn));
-          const saved = store.theme();
-          const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-          const meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', dark ? '#0A1420' : '#F3F7FC');
+          if (window.applyThemeNow) window.applyThemeNow();
         });
       });
     }

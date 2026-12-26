@@ -78,9 +78,9 @@ export function quizScreen(unitId, opts = {}) {
 
   function elapsed() {
     const s = Math.floor((Date.now() - state.startedAt) / 1000);
-    const mm = String(Math.floor(s / 60));
-    const ss = String(s % 60).padStart(2, '0');
-    return store.lang() === 'en' ? `${mm}:${ss}` : `${ar(Number(mm))}:${ar(Number(ss))}`;
+    // دايماً خانتين لكل من الدقايق والثواني عشان عرض الشريحة ما يتغيّرش
+    const txt = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    return store.lang() === 'en' ? txt : txt.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
   }
 
   function segments() {

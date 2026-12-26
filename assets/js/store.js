@@ -17,6 +17,7 @@ const DEFAULT_STATE = {
   unitTests: {},          // { '1': { best:{score,total,pct,at}, passed, attempts } }
   settings: { passThreshold: 70, lang: 'ar', fontSize: 16 }, // نسبة النجاح + لغة الواجهة + حجم النص
   theme: null,            // 'light' | 'dark' | null
+  accent: 'blue',         // 'blue' | 'green' | 'red' — لون التطبيق
   createdAt: null
 };
 
@@ -41,6 +42,7 @@ export const store = {
       if (!state.settings || typeof state.settings !== 'object') state.settings = { passThreshold: 70 };
       if (!Number.isFinite(state.settings.passThreshold)) state.settings.passThreshold = 70;
       if (![14, 16, 18].includes(state.settings.fontSize)) state.settings.fontSize = 16;
+      if (!['blue', 'green', 'red'].includes(state.accent)) state.accent = 'blue';
     }
     emit();
     return state;
@@ -183,6 +185,9 @@ export const store = {
   /* ---------- المظهر ---------- */
   theme() { return state.theme; },
   async setTheme(t) { return this._commit(s => { s.theme = t; }); },
+
+  accent() { return state.accent || 'blue'; },
+  async setAccent(a) { return this._commit(s => { s.accent = ['blue', 'green', 'red'].includes(a) ? a : 'blue'; }); },
 
   /* ---------- الحذف ---------- */
   async resetAll() {

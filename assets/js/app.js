@@ -57,13 +57,28 @@ function applyFontSize() {
   document.documentElement.style.fontSize = `${store.fontSize()}px`;
 }
 
+/* لون التطبيق: أزرق (الافتراضي) / أخضر / أحمر-بينك. كل ثيم عنده قيم فاتحة وغامقة. */
+const ACCENT_THEME_COLOR = {
+  blue:  { light: '#F3F7FC', dark: '#0A1420' },
+  green: { light: '#F4FAF6', dark: '#08150F' },
+  red:   { light: '#FEF5F7', dark: '#150A0F' }
+};
+
+function applyAccent() {
+  document.documentElement.setAttribute('data-accent', store.accent());
+}
+
 function applyTheme() {
   const saved = store.theme();
   const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  applyAccent();
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0A1420' : '#F3F7FC');
+  const pair = ACCENT_THEME_COLOR[store.accent()] || ACCENT_THEME_COLOR.blue;
+  if (meta) meta.setAttribute('content', dark ? pair.dark : pair.light);
 }
+window.applyThemeNow = applyTheme;
+window.applyLangNow = () => { applyLang(store.lang()); render(); };
 
 function renderAppbar(screen) {
   const bar = document.getElementById('appbar');

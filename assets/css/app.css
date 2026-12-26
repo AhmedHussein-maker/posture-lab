@@ -81,6 +81,93 @@
   --shadow-lg:0 16px 34px -22px rgba(0,0,0,.85);
 }
 
+/* ---------- لون التطبيق: أخضر ---------- */
+html[data-accent="green"]{
+  --bg:#F4FAF6;
+  --bg-blur:#F4FAF6;
+  --surface:#E6F1EA;
+  --border:#C9DDD1;
+  --border-strong:#A6C2B2;
+  --control:#6F8C7C;
+  --brand:#14603C;
+  --brand-2:#0E4A2E;
+  --brand-3:#1E7A50;
+  --brand-ink:#14603C;
+  --brand-tint:#E2F1E9;
+  --sand:#E9F3EC;
+  --gold:#1D6444;
+  --chip:#EDF5F0;
+  --shadow-lg:0 16px 34px -22px rgba(20,96,60,.75);
+}
+html[data-theme="dark"][data-accent="green"]{
+  --bg:#08150F;
+  --bg-blur:#08150F;
+  --card:#101F17;
+  --surface:#12271D;
+  --border:#2E4A3B;
+  --border-strong:#3C5C4A;
+  --control:#547A67;
+  --brand:#1E6B47;
+  --brand-2:#17573A;
+  --brand-3:#27795A;
+  --brand-ink:#7FD0A8;
+  --brand-tint:#12261C;
+  --sand:#132A20;
+  --gold:#8FD3AE;
+  --chip:#142A20;
+  --text:#E8F3EC;
+  --muted:#A9C2B4;
+  --muted-2:#93AC9E;
+  --danger:#E4817A;
+  --danger-tint:#2A1A18;
+  --shadow-lg:0 16px 34px -22px rgba(0,0,0,.85);
+}
+
+/* ---------- لون التطبيق: أحمر بدرجات البينك ---------- */
+html[data-accent="red"]{
+  --bg:#FEF5F7;
+  --bg-blur:#FEF5F7;
+  --surface:#F9E6EC;
+  --border:#EBCBD6;
+  --border-strong:#D8A9BA;
+  --control:#9E7383;
+  --brand:#A81238;
+  --brand-2:#7E0E2A;
+  --brand-3:#C23A6E;
+  --brand-ink:#A81238;
+  --brand-tint:#FBE4EC;
+  --sand:#F9E9EF;
+  --gold:#A8245A;
+  --chip:#FCEEF2;
+  /* أحمر الخطأ أغمق من أحمر الهوية عشان يفضل متمايز */
+  --danger:#7A1220;
+  --danger-tint:#F6E1E3;
+  --shadow-lg:0 16px 34px -22px rgba(168,18,56,.75);
+}
+html[data-theme="dark"][data-accent="red"]{
+  --bg:#150A0F;
+  --bg-blur:#150A0F;
+  --card:#21131A;
+  --surface:#241318;
+  --border:#4A2C36;
+  --border-strong:#5C3A45;
+  --control:#8A6270;
+  --brand:#B03050;
+  --brand-2:#8E2540;
+  --brand-3:#C0466B;
+  --brand-ink:#F2A3BC;
+  --brand-tint:#2A1219;
+  --sand:#2A141A;
+  --gold:#F0A6BE;
+  --chip:#2B1520;
+  --text:#F8ECF0;
+  --muted:#C9AEB8;
+  --muted-2:#B396A1;
+  --danger:#FF9AA6;
+  --danger-tint:#33161C;
+  --shadow-lg:0 16px 34px -22px rgba(0,0,0,.85);
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;font-size:16px}
 html,body{margin:0;padding:0}
@@ -149,6 +236,7 @@ body.wm-on #wm{display:block}
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .appbar__actions{display:flex;gap:8px;flex-shrink:0}
+.appbar__actions>*{flex-shrink:0}
 .appbar__logo{
   width:44px;height:44px;border-radius:50%;flex-shrink:0;
   background:var(--brand);color:#fff;display:grid;place-items:center;
@@ -424,7 +512,7 @@ tbody td:first-child{font-weight:600}
 }
 
 .quiz-spacer{height:150px}
-.timer{font-size:0.8125rem;font-weight:600;color:var(--muted);background:var(--surface);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums}
+.timer{font-size:0.8125rem;font-weight:600;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-variant-numeric:tabular-nums;min-width:72px;text-align:center;white-space:nowrap;flex-shrink:0;line-height:1.4}
 
 /* ---------- التقدم ---------- */
 .ring-card{display:flex;align-items:center;gap:16px}
@@ -660,3 +748,19 @@ tbody td:first-child{font-weight:600}
 html.lang-en [data-ar-content]{direction:rtl;text-align:right}
 html.lang-en .ar-content{direction:rtl;text-align:right}
 html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size:0.875rem}
+
+/* ---------- لون التطبيق: أزرار الاختيار ---------- */
+.seg--accents{flex-wrap:nowrap}
+.accent-b{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.sw{width:14px;height:14px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.14);box-shadow:0 0 0 2px var(--card)}
+.sw--blue{background:#17538F}
+.sw--green{background:#14603C}
+.sw--red{background:#A81238}
+.seg__b.is-on .sw{outline:2px solid #fff;outline-offset:0;border-color:rgba(0,0,0,.18)}
+
+/* ---------- صفوف الإعدادات: عنوان + قيمة ---------- */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:6px 0;flex-wrap:wrap}
+.set-row__k{font-weight:700;font-size:1rem;color:var(--text)}
+.set-row + .set-row{border-top:1px solid var(--border)}
+.seg--sm{flex:0 1 auto;margin-top:0;gap:4px}
+.seg--sm .seg__b{min-height:44px;padding:0 8px;font-size:0.8125rem}

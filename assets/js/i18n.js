@@ -242,7 +242,10 @@ const T = {
   /* الاختبار: النتيجة بالكلمة مش باللون وحده */
   'صحيحة': 'Correct', 'خطأ': 'Wrong',
   /* الإعدادات */
-  'حجم النص': 'Text size', 'صغير': 'Small', 'عادي': 'Default', 'كبير': 'Large',
+  'حجم النص': 'Text size',
+  'اللغة': 'Language', 'العربية': 'Arabic',
+  'لون التطبيق': 'App colour', 'أزرق': 'Blue', 'أخضر': 'Green', 'أحمر': 'Red',
+  'الاختيار بيغيّر ألوان التطبيق كلها ويفضل محفوظ بعد ما تقفلي التطبيق. النصوص بنفس الوضوح في التلاتة.': 'The choice recolours the whole app and stays saved after you close it. Text stays equally legible in all three.', 'صغير': 'Small', 'عادي': 'Default', 'كبير': 'Large',
   'الحجم الافتراضي ١٦، والتطبيق يكبّر كل النصوص مع الاختيار.':
     'The default is 16, and the whole interface scales with your choice.'
 };

@@ -4,7 +4,8 @@ import { spawn } from 'node:child_process';
 const PORT=Number(process.env.CDP_PORT||9911);
 const BASE='http://127.0.0.1:8123/index.html';
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const OUT='/downloads/final';
+const OUT=process.env.OUT_DIR||'/downloads/final';
+const ACCENT=process.env.ACCENT||'blue';
 fs.mkdirSync(OUT,{recursive:true});
 const server=spawn('python3',['-m','http.server','8123','--bind','127.0.0.1'],{cwd:'/workspace/posture-lab',stdio:'ignore'});await sleep(900);
 const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${PORT}`,'--user-data-dir=/tmp/cdp-fin','--no-first-run','--disable-gpu','--hide-scrollbars','--window-size=390,844','about:blank'],{stdio:'ignore'});
@@ -51,7 +52,7 @@ const AUDIT=`(() => {
 })()`;
 
 async function setState(lang, theme){
-  await ev(`(()=>{const raw=localStorage.getItem('postureLab.state.v1');const s=raw?JSON.parse(raw):{};s.settings=s.settings||{};s.settings.lang='${lang}';s.theme='${theme}';s.unitTests={};for(let i=1;i<=5;i++)s.unitTests[i]={best:{score:10,total:10,pct:100,at:new Date().toISOString()},attempts:1,passed:true,passedAt:new Date().toISOString()};localStorage.setItem('postureLab.state.v1',JSON.stringify(s));return true;})()`);
+  await ev(`(()=>{const raw=localStorage.getItem('postureLab.state.v1');const s=raw?JSON.parse(raw):{};s.settings=s.settings||{};s.settings.lang='${lang}';s.theme='${theme}';s.accent='${ACCENT}';s.unitTests={};for(let i=1;i<=5;i++)s.unitTests[i]={best:{score:10,total:10,pct:100,at:new Date().toISOString()},attempts:1,passed:true,passedAt:new Date().toISOString()};localStorage.setItem('postureLab.state.v1',JSON.stringify(s));return true;})()`);
   await S('Page.reload');await sleep(1700);
 }
 
