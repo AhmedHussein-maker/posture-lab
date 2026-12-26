@@ -46,7 +46,7 @@ function cardHTML(a) {
         <span class="act__meta" style="display:flex">
           <span class="chip chip--sm chip--green" data-ar-content dir="rtl">${esc(a.goal)}</span>
           <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
-          <span class="chip chip--sm">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
+          <span class="chip chip--sm" data-ar-content dir="rtl">${esc(pr(a.time))}${a.estimated ? '*' : ''}</span>
         </span>
         <span class="act__desc" style="display:block" data-ar-content dir="rtl">${esc(a.tools)}${a.status !== 'complete' ? ` · <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>` : ''}</span>
       </a>
@@ -90,7 +90,7 @@ export function activitiesScreen() {
 
       <div id="actList" style="margin-top:16px"></div>
 
-      <p class="note">* الزمن مقدَّر من قاعدة الفصل (ص ٨٠: النشاط من ١٠ إلى ٢٠ دقيقة مقسمة بفترات راحة) أو من ملحق (ح)، لا من جدول البطاقة.${counts.pending ? ' والبطاقات المعلّمة «قيد الاستكمال» لا تُعرض خطواتها قبل اعتماد الدكتور.' : ''}</p>
+      <p class="note" data-ar-content dir="rtl">* الزمن مقدَّر من قاعدة الفصل (ص ٨٠: النشاط من ١٠ إلى ٢٠ دقيقة مقسمة بفترات راحة) أو من ملحق (ح)، لا من جدول البطاقة.${counts.pending ? ' والبطاقات المعلّمة «قيد الاستكمال» لا تُعرض خطواتها قبل اعتماد الدكتور.' : ''}</p>
       <p class="note">${[counts.complete ? `${ar(counts.complete)} بطاقة كاملة` : '', counts.book ? `${ar(counts.book)} خطواتها من الكتاب` : '', counts.pending ? `${ar(counts.pending)} قيد الاستكمال` : ''].filter(Boolean).join(' · ')}</p>
     `,
     mount(root) {
@@ -169,6 +169,7 @@ export function activityScreen(id) {
     appbar: {
       title: a.title,
       sub: `ص ${pr(a.pages)} · ${a.source}`,
+      titleAr: true, subAr: true,
       back: '#/activities',
       actions: [{ action: 'toggle-save', icon: saved ? 'bookmarkFill' : 'bookmark', label: 'حفظ', on: saved }]
     },
@@ -178,11 +179,11 @@ export function activityScreen(id) {
           <span class="chip chip--green">${esc(familyLabel(a.family))}</span>
           <span class="badge ${st.cls}">${esc(st.text)}</span>
         </div>
-        <div class="card__title" style="margin:0;font-size:18px">${esc(a.goal)}</div>
+        <div class="card__title" style="margin:0;font-size:18px" data-ar-content dir="rtl">${esc(a.goal)}</div>
         <div class="act-detail__grid">
           <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</div></div>
-          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v">${esc(pr(a.time))}</div></div>
-          <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v">${esc(a.tools)}</div></div>
+          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v" data-ar-content dir="rtl">${esc(pr(a.time))}</div></div>
+          <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v" data-ar-content dir="rtl">${esc(a.tools)}</div></div>
         </div>
       </div>
 
@@ -194,14 +195,14 @@ export function activityScreen(id) {
 
       <div class="callout">
         <div class="callout__label">عدّل النشاط بأربعة مداخل</div>
-        <p>الأداة · المسافة · الزمن · القاعدة — المداخل الأربعة من الوحدة السادسة (ص ٩٦). عدّل واحدًا منها ليشمل النشاط طفلًا مختلف القدرة دون استبعاده.</p>
+        <p data-ar-content dir="rtl">الأداة · المسافة · الزمن · القاعدة — المداخل الأربعة من الوحدة السادسة (ص ٩٦). عدّل واحدًا منها ليشمل النشاط طفلًا مختلف القدرة دون استبعاده.</p>
       </div>
 
       <button class="btn btn--block ${saved ? 'btn--ghost' : ''}" data-action="save" style="margin-top:16px">
         ${saved ? 'محفوظة في بطاقاتك — إزالة' : 'احفظ البطاقة'}
       </button>
 
-      <p class="note">المصدر: ${esc(a.source)} · ص ${esc(pr(a.pages))}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
+      <p class="note" data-ar-content dir="rtl">المصدر: ${esc(a.source)} · ص ${esc(pr(a.pages))}.${a.estimated ? ' * الزمن مقدَّر من قاعدة الفصل ص ٨٠.' : ''}</p>
     `,
     mount(root) {
       mountMedia(root);

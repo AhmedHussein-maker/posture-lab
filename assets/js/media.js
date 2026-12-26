@@ -32,7 +32,7 @@ export function mediaSlot({ media, label = 'الوسائط', compact = false, no
         ${play}
         <span class="media__badge">${esc(badgeText)}</span>
       </div>
-      <figcaption class="media__cap">
+      <figcaption class="media__cap" data-ar-content dir="rtl">
         <span>${esc(caption)}</span>
         ${m.page ? `<span class="media__page">${esc(m.page)}</span>` : ''}
       </figcaption>

@@ -174,7 +174,15 @@ const T = {
   'أفضل نتيجة': 'Best score', 'اختبار الوحدة': 'Unit test',
   'الأسئلة': 'Questions', 'إجابة': 'Answer', 'إجابات': 'Answers'
 ,
-  'قراءة فقط': 'Reading only', 'للاطلاع': 'For reference', 'قراءة سريعة': 'Quick read', 'أدوات عمل': 'Working tools'
+  'قراءة فقط': 'Reading only', 'للاطلاع': 'For reference', 'قراءة سريعة': 'Quick read', 'أدوات عمل': 'Working tools',
+  /* ما يضيفه التطبيق لكل وحدة */
+  'خريطة مفاهيم لخط الاتزان، وتدريب تصنيف: طبيعي نمائي أم يستدعي تحويلًا؟': 'A concept map of the line of balance, and a sorting exercise: a developmental variation or a case for referral?',
+  'قائمة فحص الأوضاع أثناء الحلقة، وحاسبة ارتفاع المقعد والطاولة من قياسات الفصل.': 'A posture checklist for circle time, and a seat-and-table height calculator from class measurements.',
+  'مسار «لاحظ ← سجّل ← حوّل» كخطوات تفاعلية، مع نماذج الملاحق (أ) و(ب) و(ج).': 'A "notice, record, refer" path as interactive steps, with the annex (a), (b) and (c) forms.',
+  'قائمة الفحص البيئية تفاعلية بعلامات صح، ونموذج النشرة الشهرية للأهل (ملحق د) قابل للتعديل.': 'An interactive environment checklist with tick marks, and an editable monthly parents bulletin (annex d).',
+  'هذه الوحدة قلب التطبيق: بنك الأنشطة بفلترة الهدف والعمر، وخطط جاهزة، ومؤقت للنشاط، وسجل «ما جرّبته في الميدان».': 'This unit is the heart of the app: the activity bank filtered by goal and age, ready-made plans, an activity timer, and a "what I tried in the field" log.',
+  'بطاقة «عدّل النشاط» بأربعة مداخل (الأداة، المسافة، الزمن، القاعدة) تُطبّق على أي بطاقة نشاط في البنك.': 'An "adapt the activity" card with four entry points (tool, distance, time, rule) that applies to any activity card in the bank.',
+  'اختبار نهاية الوحدة': 'End-of-unit test', 'تم اجتياز اختبار الوحدة': 'Unit test passed'
 };
 
 /* أنماط للنصوص المتغيّرة (أرقام/عدّادات) */
@@ -213,7 +221,15 @@ const P = [
   [/^ص ([\d–-]+) · (\d+) دقائق قراءة$/, 'p. $1 · $2 min read'],
   [/^ص ([\d–-]+) · (\d+) دروس · (\d+) بطاقة نشاط$/, 'p. $1 · $2 lessons · $3 activity cards'],
   [/^أفضل نتيجة (\d+)٪ · (\d+) من (\d+) · الوحدة التالية مفتوحة$/, 'Best score $1% · $2 of $3 · next unit unlocked'],
-  [/^(\d+) · (.+)$/, '$1 · $2']
+  [/^(\d+) · (.+)$/, '$1 · $2'],
+  [/^(\d+) سؤالًا موزعة على الوحدات، بسؤال واحد في الشاشة، وتلميح يشير إلى موضع المعلومة في الكتاب، وشرح للإجابة بعد التحقق\.$/, '$1 practice questions across the units, one per screen, with a hint pointing to where the book covers it, and an explanation after you check.'],
+  [/^(\d+) دقائق · (\d+) بطاقة$/, '$1 min · $2 cards'],
+  [/^الزمن\*$/, 'Time*'],
+  [/^يتفتح الاختبار بعد إكمال دروس الوحدة كلها \((\d+) من (\d+)\)\. النجاح (\d+)٪ أو أكثر\.$/, 'The test unlocks after all the unit lessons are complete ($1 of $2). Pass mark $3% or more.'],
+  [/^أكملي الدرس (\d+) في الوحدة (\d+)$/, 'Complete lesson $1 in unit $2'],
+  [/^كتاب «تربية القوام لطفل الروضة» — ص ([\d–-]+)\. النص والجداول منقولة كما هي\.$/, 'Book “Posture Education for the Kindergarten Child” — p. $1. Text and tables reproduced as-is.'],
+  [/^(\d+) بطاقة من الفصل الخامس وملحق الأنشطة$/, '$1 cards from chapter five and the activities annex'],
+  [/^ص ([\d–-]+) · كتاب \+ استكمال ◆$/, 'p. $1 · book + completion ◆'],
 
   [/^الدرس (\d+) · (.+)$/, 'Lesson $1 · $2'],
   [/^الوحدة (\d+) · ص ([\d–-]+) · (\d+) دقائق$/, 'Unit $1 · p. $2 · $3 min'],

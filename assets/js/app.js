@@ -71,8 +71,8 @@ function renderAppbar(screen) {
   }).join('');
 
   bar.innerHTML = `${back}${logo}<div class="appbar__titles">
-      <div class="appbar__title">${esc(a.title || '')}</div>
-      ${a.sub ? `<div class="appbar__sub">${esc(a.sub)}</div>` : ''}
+      <div class="appbar__title"${a.titleAr ? ' data-ar-content dir="rtl"' : ''}>${esc(a.title || '')}</div>
+      ${a.sub ? `<div class="appbar__sub"${a.subAr ? ' data-ar-content dir="rtl"' : ''}>${esc(a.sub)}</div>` : ''}
     </div><div class="appbar__actions">${actions}${langBtn}</div>`;
 
   const langEl = bar.querySelector('[data-action="toggle-lang"]');

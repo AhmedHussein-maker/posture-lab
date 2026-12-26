@@ -28,7 +28,7 @@ export function quizListScreen() {
     return `<a class="row" href="#/quiz/${u.id}">
       <span class="row__num">${ar(u.id)}</span>
       <span class="row__body">
-        <span class="row__title">${esc(u.title)}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(u.title)}</span>
         <span class="row__meta">${ar(qs.length)} أسئلة متاحة${best >= 0 ? ` · أفضل نتيجة ${pct(best)}` : ' · لم تُحل بعد'}</span>
       </span>
       <span class="row__chev">${icon('chevronLeft', 18)}</span>

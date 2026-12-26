@@ -4,10 +4,10 @@ import { TOOLKIT, OUTSIDE_UNITS, META } from '../data/curriculum.js';
 
 export function toolkitScreen() {
   const rows = TOOLKIT.map(t => `<a class="row" href="#/read/${t.read}">
-      <span class="row__num" style="background:var(--green-tint);color:var(--green)">${esc(t.code)}</span>
+      <span class="row__num" style="background:var(--green-tint);color:var(--green)" data-ar-content dir="rtl">${esc(t.code)}</span>
       <span class="row__body">
-        <span class="row__title">${esc(t.title)}</span>
-        <span class="row__meta">${esc(t.note)}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(t.title)}</span>
+        <span class="row__meta" data-ar-content dir="rtl">${esc(t.note)}</span>
       </span>
       <span class="row__chev">${icon('chevronLeft', 18)}</span>
     </a>`).join('');
@@ -16,8 +16,8 @@ export function toolkitScreen() {
   const outside = OUTSIDE_UNITS.map(o => `<a class="row" href="${outsideLinks[o.title] || '#/toolkit'}">
       <span class="row__num">${icon('doc', 15)}</span>
       <span class="row__body">
-        <span class="row__title">${esc(o.title)}</span>
-        <span class="row__meta">${esc(pr(o.pages))} · ${esc(o.note)}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(o.title)}</span>
+        <span class="row__meta" data-ar-content dir="rtl">${esc(pr(o.pages))} · ${esc(o.note)}</span>
       </span>
       <span class="row__chev">${icon('chevronLeft', 18)}</span>
     </a>`).join('');

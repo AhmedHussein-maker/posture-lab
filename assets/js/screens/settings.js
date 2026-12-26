@@ -6,6 +6,7 @@ import { CONFIG } from '../config.js';
 export function settingsScreen() {
   const threshold = store.passThreshold();
   const theme = store.theme();
+  const en = store.lang() === 'en';
 
   return {
     tab: 'progress',
@@ -15,11 +16,11 @@ export function settingsScreen() {
       <div class="card version">
         <div class="version__row">
           <span class="version__k">الإصدار</span>
-          <span class="version__v" id="appVersion">${esc(ar(CONFIG.appVersion))}</span>
+          <span class="version__v" id="appVersion">${esc(en ? CONFIG.appVersion : ar(CONFIG.appVersion))}</span>
         </div>
         <div class="version__row">
           <span class="version__k">تاريخ البناء</span>
-          <span class="version__v">${esc(CONFIG.buildDate)} · ${esc(CONFIG.buildId)}</span>
+          <span class="version__v">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)} · ${esc(CONFIG.buildId)}</span>
         </div>
         <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>

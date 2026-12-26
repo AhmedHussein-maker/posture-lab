@@ -22,7 +22,7 @@ export function unitsScreen() {
       </span>
       <span class="row__body">
         <span class="row__title" data-ar-content dir="rtl">${esc(u.title)}</span>
-        <span class="row__meta">${meta}</span>
+        <span class="row__meta" data-ar-content dir="rtl">${meta}</span>
         ${locked ? '' : bar(unitPercent(u.id))}
       </span>
       <span class="row__chev">${locked ? icon('lock', 16) : icon('chevronLeft', 18)}</span>
@@ -32,8 +32,8 @@ export function unitsScreen() {
   const outside = OUTSIDE_UNITS.map(o => `<div class="row">
       <span class="row__num">${icon('doc', 15)}</span>
       <span class="row__body">
-        <span class="row__title">${esc(o.title)}</span>
-        <span class="row__meta">${esc(o.kind)} · ${esc(pr(o.pages))}</span>
+        <span class="row__title" data-ar-content dir="rtl">${esc(o.title)}</span>
+        <span class="row__meta" data-ar-content dir="rtl">${esc(o.kind)} · ${esc(pr(o.pages))}</span>
       </span>
     </div>`).join('');
 
@@ -139,7 +139,7 @@ export function unitScreen(unitId) {
     body: `
       <div class="card" style="margin-top:6px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-          <span class="chip chip--green">الوحدة ${esc(u.ordinal)}</span>
+          <span class="chip chip--green" data-ar-content dir="rtl">الوحدة ${esc(u.ordinal)}</span>
           <span class="sub">${ar(done)} من ${ar(u.lessons.length)} دروس</span>
         </div>
         <div class="card__title" style="margin-top:10px;font-size:17px" data-ar-content dir="rtl">${esc(u.title)}</div>
@@ -163,7 +163,7 @@ export function unitScreen(unitId) {
 
       <div class="callout">
         <div class="callout__label">أدوات جاهزة من الكتاب</div>
-        <p>${u.bookTools.map(esc).join(' · ')}</p>
+        <p data-ar-content dir="rtl">${u.bookTools.map(esc).join(' · ')}</p>
         <div class="callout__label" style="margin-top:12px">ما يضيفه التطبيق</div>
         <p>${esc(u.appAdds)}</p>
       </div>
@@ -278,15 +278,15 @@ export function lessonScreen(unitId, lessonN) {
     <div class="section-head"><h2>بطاقات مرتبطة</h2><a class="link" href="#/activities">البنك كله</a></div>
     ${acts.map(a => `<a class="act" href="#/activity/${a.id}" style="display:block;margin-bottom:10px">
         <div class="act__top">
-          <span class="act__title">${esc(a.title)}</span>
+          <span class="act__title" data-ar-content dir="rtl">${esc(a.title)}</span>
           <span class="badge ${STATUS_LABEL[a.status].cls}">${esc(STATUS_LABEL[a.status].text)}</span>
         </div>
         <div class="act__meta">
-          <span class="chip chip--sm chip--green">${esc(a.goal)}</span>
+          <span class="chip chip--sm chip--green" data-ar-content dir="rtl">${esc(a.goal)}</span>
           <span class="chip chip--sm">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</span>
-          <span class="chip chip--sm">${esc(pr(a.time))}</span>
+          <span class="chip chip--sm" data-ar-content dir="rtl">${esc(pr(a.time))}</span>
         </div>
-        <div class="act__desc">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
+        <div class="act__desc" data-ar-content dir="rtl">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
       </a>`).join('')}` : '';
 
   return {
@@ -295,6 +295,7 @@ export function lessonScreen(unitId, lessonN) {
     appbar: {
       title: `الدرس ${ar(l.n)} · ${l.title}`,
       sub: `الوحدة ${ar(u.id)} · ص ${esc(pr(l.pages))} · ${ar(readingMinutes(l.pages))} دقائق`,
+      titleAr: true, subAr: true,
       back: `#/unit/${u.id}`,
       actions: [{ action: 'toggle-done', icon: 'quiz', label: 'حالة الدرس', on: isDone }]
     },
@@ -304,7 +305,7 @@ export function lessonScreen(unitId, lessonN) {
       ${speakCard}
       <div class="block">
         <div class="block__k">من الكتاب</div>
-        <p class="block__v">ص ${esc(pr(l.pages))} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
+        <p class="block__v" data-ar-content dir="rtl">ص ${esc(pr(l.pages))} · الوحدة ${ar(u.id)} — ${esc(u.title)}</p>
       </div>
       ${actsBlock}
       <div class="btn-row" style="margin-top:18px">

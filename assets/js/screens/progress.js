@@ -15,7 +15,7 @@ export function progressScreen() {
   const unitRows = UNITS.map(u => {
     const p = unitPercent(u.id);
     return `<div class="unit-progress">
-      <span class="unit-progress__name">${ar(u.id)} · ${esc(u.title)}</span>
+      <span class="unit-progress__name" data-ar-content dir="rtl">${ar(u.id)} · ${esc(u.title)}</span>
       <span class="unit-progress__bar"><i style="width:${p}%"></i></span>
       <span class="unit-progress__pct">${pct(p)}</span>
     </div>`;

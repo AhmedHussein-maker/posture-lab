@@ -19,7 +19,7 @@ export function readScreen(key) {
   return {
     tab: 'home',
     title: meta.title,
-    appbar: { title: meta.title, sub: `${meta.kind} · ص ${meta.page}`, back: '#/toolkit' },
+    appbar: { title: meta.title, sub: `${meta.kind} · ص ${meta.page}`, titleAr: true, subAr: true, back: '#/toolkit' },
     body: `
       <div class="ar-content" data-ar-content dir="rtl">${renderBlocks(toBlocks(blocks))}</div>
       <div class="block" style="margin-top:18px">

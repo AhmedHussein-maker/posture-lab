@@ -28,7 +28,7 @@ export function homeScreen() {
 
       <a class="hero" href="#/lesson/${unit.id}/${lesson.n}" data-nav>
         <div class="hero__eyebrow">أكمل من حيث توقفت</div>
-        <div class="hero__title">الوحدة ${ar(unit.id)} · ${esc(lesson.title)}</div>
+        <div class="hero__title" data-ar-content dir="rtl">الوحدة ${ar(unit.id)} · ${esc(lesson.title)}</div>
         <div class="hero__meta">ص ${esc(pr(lesson.pages))} · ${ar(readingMinutes(lesson.pages))} دقائق قراءة</div>
         ${bar(unitPct, 'bar--onhero')}
         <div class="hero__foot">
