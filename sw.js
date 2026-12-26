@@ -17,6 +17,7 @@ const PRECACHE = [
   './assets/js/store.js',
   './assets/js/ui.js',
   './assets/js/speak.js',
+  './assets/js/voice.js',
   './assets/js/media.js',
   './assets/js/screens/home.js',
   './assets/js/screens/consent.js',

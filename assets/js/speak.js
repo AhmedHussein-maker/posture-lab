@@ -1,7 +1,9 @@
 /**
  * القراءة الصوتية عبر Web Speech API — صوت الجهاز نفسه.
  * لا خدمة خارجية ولا إنترنت ولا إرسال نص لأي مكان: المتصفح ينطق النص محليًا.
+ * إعداد الصوت كله (اللغة/السرعة/النغمة/اختيار الصوت) في voice.js — مكان واحد.
  */
+import { VOICE, pickVoice } from './voice.js';
 
 export function ttsSupported() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
@@ -33,17 +35,18 @@ export function stop() {
  * ينطق النص بصوت عربي. يرجع { ok, reason }.
  * reason: 'unsupported' | 'no-voice' | null
  */
-export function speak(text, { onEnd, onError, rate = 0.95 } = {}) {
+export function speak(text, { onEnd, onError, rate = VOICE.rate } = {}) {
   if (!ttsSupported()) return { ok: false, reason: 'unsupported' };
   const voices = arabicVoices();
   if (!voices.length) return { ok: false, reason: 'no-voice' };
   stop();
   try {
+    const chosen = pickVoice(voices) || voices[0];
     const u = new window.SpeechSynthesisUtterance(text);
-    u.lang = voices[0].lang || 'ar-EG';
-    try { u.voice = voices[0]; } catch (e) { /* بعض المتصفحات ترفض تعيين الصوت — نكمل باللغة */ }
-    u.rate = rate;
-    u.pitch = 1;
+    u.lang = VOICE.lang || chosen.lang || 'ar-EG';
+    try { u.voice = chosen; } catch (e) { /* بعض المتصفحات ترفض تعيين الصوت — نكمل باللغة */ }
+    u.rate = rate;              // البصمة المعتمدة: 0.88 (−12%)
+    u.pitch = VOICE.pitch;      // البصمة المعتمدة: 0.98 (≈ −2Hz)
     if (onEnd) u.onend = onEnd;
     if (onError) u.onerror = onError;
     window.speechSynthesis.speak(u);
@@ -54,6 +57,6 @@ export function speak(text, { onEnd, onError, rate = 0.95 } = {}) {
 }
 
 export function voiceName() {
-  const v = arabicVoices()[0];
+  const v = pickVoice(arabicVoices());
   return v ? `${v.name} (${v.lang})` : '';
 }
