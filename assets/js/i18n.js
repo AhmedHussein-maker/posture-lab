@@ -225,6 +225,7 @@ const P = [
   [/^(\d+) سؤالًا موزعة على الوحدات، بسؤال واحد في الشاشة، وتلميح يشير إلى موضع المعلومة في الكتاب، وشرح للإجابة بعد التحقق\.$/, '$1 practice questions across the units, one per screen, with a hint pointing to where the book covers it, and an explanation after you check.'],
   [/^(\d+) دقائق · (\d+) بطاقة$/, '$1 min · $2 cards'],
   [/^الزمن\*$/, 'Time*'],
+  [/^اختبار الوحدة (\d+) \(إلزامي\)$/, 'Unit $1 test (required)'],
   [/^يتفتح الاختبار بعد إكمال دروس الوحدة كلها \((\d+) من (\d+)\)\. النجاح (\d+)٪ أو أكثر\.$/, 'The test unlocks after all the unit lessons are complete ($1 of $2). Pass mark $3% or more.'],
   [/^أكملي الدرس (\d+) في الوحدة (\d+)$/, 'Complete lesson $1 in unit $2'],
   [/^كتاب «تربية القوام لطفل الروضة» — ص ([\d–-]+)\. النص والجداول منقولة كما هي\.$/, 'Book “Posture Education for the Kindergarten Child” — p. $1. Text and tables reproduced as-is.'],
