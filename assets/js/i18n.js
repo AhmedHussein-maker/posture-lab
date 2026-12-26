@@ -243,6 +243,8 @@ const P = [
   [/^(\d+) دقائق · (\d+) بطاقة$/, '$1 min · $2 cards'],
   [/^الزمن\*$/, 'Time*'],
   [/^اختبار الوحدة (\d+) \(إلزامي\)$/, 'Unit $1 test (required)'],
+  [/^مقفلة · تُفتح بعد اجتياز اختبار الوحدة (\d+)$/, 'Locked · unlocks after passing the unit $1 test'],
+  [/^(\d+) دروس · (\d+) مكتمل · (\d+)٪ · اختبار الوحدة ✓$/, '$1 lessons · $2 done · $3% · unit test ✓'],
   [/^يتفتح الاختبار بعد إكمال دروس الوحدة كلها \((\d+) من (\d+)\)\. النجاح (\d+)٪ أو أكثر\.$/, 'The test unlocks after all the unit lessons are complete ($1 of $2). Pass mark $3% or more.'],
   [/^أكملي الدرس (\d+) في الوحدة (\d+)$/, 'Complete lesson $1 in unit $2'],
   [/^كتاب «تربية القوام لطفل الروضة» — ص ([\d–-]+)\. النص والجداول منقولة كما هي\.$/, 'Book “Posture Education for the Kindergarten Child” — p. $1. Text and tables reproduced as-is.'],

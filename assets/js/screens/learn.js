@@ -22,7 +22,7 @@ export function unitsScreen() {
       </span>
       <span class="row__body">
         <span class="row__title" data-ar-content dir="rtl">${esc(u.title)}</span>
-        <span class="row__meta" data-ar-content dir="rtl">${meta}</span>
+        <span class="row__meta">${meta}</span>
         ${locked ? '' : bar(unitPercent(u.id))}
       </span>
       <span class="row__chev">${locked ? icon('lock', 16) : icon('chevronLeft', 18)}</span>
