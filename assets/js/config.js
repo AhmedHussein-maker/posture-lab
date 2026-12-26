@@ -7,7 +7,7 @@
 export const CONFIG = {
   appVersion: '2.0',
   buildDate: '٢٦ ديسمبر ٢٠٢٦',
-  buildId: 'v9',
+  buildId: 'v10',
   backend: 'local', // 'local' | 'supabase'
   consentVersion: '1.0',
   supabase: {
