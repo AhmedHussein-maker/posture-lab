@@ -98,7 +98,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨١", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {file: "cards/card-06.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي على الحلقة"}
+    image: {file: "cards/card-06.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة"}
   },
   {
     id: 7, title: "السحب بالحبل (صندوق خفيف)", family: 'core', goal: "قوة الظهر والذراعين",
@@ -110,7 +110,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨١", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {file: "cards/card-07.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "نشاط جماعي بأذرع مرفوعة — صورة مؤقتة، تُستبدل بصورة شد الحبل"}
+    image: {file: "cards/card-07.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "نشاط جماعي بأذرع مرفوعة — صورة مؤقتة، تُستبدل بصورة السحب بالحبل"}
   },
   {
     id: 8, title: "الوقوف على قدم واحدة", family: 'balance', goal: "توازن",
@@ -234,7 +234,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨٧", source: "كتاب + استكمال ◆",
     status: 'complete',
-    image: {file: "cards/card-17.jpg", figure: "ص ٨٣ (صورة مؤقتة)", status: "temp", note: "رسم ساحة الحركة والتوازن — صورة مؤقتة، تُستبدل بصورة حمل الكتب على الرأس"}
+    image: {file: "cards/card-17.jpg", figure: "ص ٨٣ (صورة مؤقتة)", status: "temp", note: "رسم ساحة الحركة والتوازن — صورة مؤقتة، تُستبدل بصورة حمل الوسادة"}
   },
   {
     id: 18, title: "القفز بين الحلقات", family: 'balance', goal: "قوة الساق والتوازن",

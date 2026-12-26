@@ -91,7 +91,7 @@ export function activitiesScreen() {
       <div id="actList" style="margin-top:16px"></div>
 
       <p class="note">* الزمن مقدَّر من قاعدة الفصل (ص ٨٠: النشاط من ١٠ إلى ٢٠ دقيقة مقسمة بفترات راحة) أو من ملحق (ح)، لا من جدول البطاقة. البطاقات المعلّمة «قيد الاستكمال» لا تُعرض خطواتها قبل اعتماد الدكتور.</p>
-      <p class="note">${ar(counts.complete || 0)} بطاقة كاملة · ${ar(counts.book || 0)} خطواتها من الكتاب · ${ar(counts.pending || 0)} قيد الاستكمال</p>
+      <p class="note">${[counts.complete ? `${ar(counts.complete)} بطاقة كاملة` : '', counts.book ? `${ar(counts.book)} خطواتها من الكتاب` : '', counts.pending ? `${ar(counts.pending)} قيد الاستكمال` : ''].filter(Boolean).join(' · ')}</p>
     `,
     mount(root) {
       const list = root.querySelector('#actList');
