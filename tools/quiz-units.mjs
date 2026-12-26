@@ -21,11 +21,11 @@ await S('Page.navigate',{url:BASE});await sleep(2600);
 for(let i=0;i<6;i++){const ok=await ev(`(()=>{try{const c=document.querySelector('[data-action="toggle-check"]');if(c){c.click();const a=document.querySelector('[data-action="accept"]');if(a)a.click();}return !!localStorage.getItem('postureLab.state.v1');}catch(e){return false;}})()`);if(ok)break;await sleep(700);}
 await ev(`location.hash='#/settings'`);await sleep(900);
 console.log('version',JSON.stringify(await ev(`document.body.innerText.match(/v\\d+/g)`)));
-for(const u of [1,3,4,5,6]){
+for(const u of [2]){
   await ev(`location.hash='#/quiz/${u}'`);await sleep(1300);
   const r=await ev(`(()=>{const t=document.body.innerText;const m=t.match(/اختبار الوحدة [٠-٩]+\\s*·\\s*[٠-٩]+ أسئلة/);return {head:m?m[0]:t.slice(0,60).replace(/\\n/g,' '),opts:document.querySelectorAll('.opt, [data-opt]').length,q:t.includes('السؤال ١')};})()`);
   console.log('unit',u,JSON.stringify(r));
-  if(u===5) await shot('qz05-unit5-quiz');
+  await shot('qz06-unit2-quiz');
 }
 const errs=events.filter(e=>(e.method==='Log.entryAdded'&&e.params.entry.level==='error')||e.method==='Runtime.exceptionThrown').map(e=>e.params.entry?.text||e.params.exceptionDetails?.text);
 console.log('errors',JSON.stringify(errs));

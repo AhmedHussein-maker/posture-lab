@@ -258,6 +258,7 @@ export const ACTIVITIES = [
     progression: "",
     pages: "٨٧", source: "كتاب + استكمال ◆",
     status: 'complete',
+    video: './media/bending.mp4', videoCover: './media/bending.jpg',
     image: {file: "cards/card-19.jpg", figure: "ص١٢٣-١", status: "weak", note: "مقصوصة من لوحة العادات: الانحناء الصحيح والخطأ"}
   },
   {
