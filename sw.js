@@ -4,7 +4,7 @@
  * لكل طلب من نفس الأصل، مع رجوع إلى الشبكة عند غياب الملف.
  * أي تعديل في الأصول يستلزم رفع رقم CACHE_VERSION.
  */
-const CACHE_VERSION = 'posture-lab-v23';
+const CACHE_VERSION = 'posture-lab-v24';
 
 const PRECACHE = [
   './',
@@ -33,6 +33,7 @@ const PRECACHE = [
   './assets/js/data/questions.js',
   './assets/js/data/questions-unit1.js',
   './assets/js/data/questions-unit3.js',
+  './assets/js/data/questions-unit4.js',
   './assets/js/data/local-repo.js',
   './assets/js/data/supabase-repo.js',
   './assets/fonts/plex-400-arabic.woff2',
