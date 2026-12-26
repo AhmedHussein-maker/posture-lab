@@ -185,7 +185,7 @@ const T = {
   'اختبار نهاية الوحدة': 'End-of-unit test', 'تم اجتياز اختبار الوحدة': 'Unit test passed',
   /* شاشة الموافقة */
   'قبل ما نبدأ': 'Before we start',
-  'قوامي صح — تطبيق مقرر تربية القوام لطفل الروضة. عشان يتابع تقدمك، لازم يحفظ بيانات استخدام. الإشعار ده بيقول بالظبط إيه اللي بيتحفظ وفين.': 'Qawami Sah — the app for the kindergarten posture education course. To follow your progress it has to store usage data. This notice says exactly what is stored and where.',
+  'قوامي صح — تطبيق مقرر تربية القوام لطفل الروضة. عشان يتابع تقدمك، لازم يحفظ بيانات استخدام. الإشعار ده بيقول بالضبط إيه اللي بيتحفظ وفين.': 'Qawami Sah — the app for the kindergarten posture education course. To follow your progress it has to store usage data. This notice says exactly what is stored and where.',
   'إيه اللي بيتحفظ؟': 'What is stored?',
   'الدروس اللي خلصتيها، نتائج أسئلة التدريب، البطاقات اللي حفظتيها، وآخر درس فتحتيه.': 'The lessons you finished, your practice question results, the cards you saved, and the last lesson you opened.',
   'فين بيتحفظ؟': 'Where is it stored?',
