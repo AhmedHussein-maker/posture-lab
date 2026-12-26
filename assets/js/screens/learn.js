@@ -186,6 +186,28 @@ export function unitScreen(unitId) {
   };
 }
 
+export function renderBlocks(list) {
+  return (list || []).map(b => {
+    if (b.type === 'h') return `<h3 class="lesson-h">${esc(b.text)}</h3>`;
+    if (b.type === 'p') {
+      const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());
+      return short
+        ? `<p class="p--short">${esc(b.text)}</p>`
+        : `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
+    }
+    if (b.type === 'table') return `${b.caption ? `<div class="table-cap">${esc(b.caption)}${b.page ? ` · <span class="table-page">ص ${esc(b.page)}</span>` : ''}${b.head.length >= 4 ? ' · <span class="table-hint">اسحب الجدول أفقيًا</span>' : ''}</div>` : ''}<div class="table-wrap${b.head.length >= 4 ? ' table-wrap--wide' : ''}">
+        <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
+        <tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' style="font-weight:600"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      </div>`;
+    if (b.type === 'callout') return `<div class="callout">
+        <div class="callout__label">${esc(pr(b.label))}</div>
+        <p>${esc(b.text)}</p>
+        <div class="callout__page">${esc(b.page)}</div>
+      </div>`;
+    return '';
+  }).join('');
+}
+
 /* ------------------------------ الدرس ------------------------------ */
 export function lessonScreen(unitId, lessonN) {
   const u = getUnit(unitId);
@@ -206,25 +228,7 @@ export function lessonScreen(unitId, lessonN) {
   const acts = (l.activities || []).map(getActivity).filter(Boolean);
   const isLastInUnit = !next || next.unitId !== u.id;
 
-  const blocks = (l.body || []).map(b => {
-    if (b.type === 'h') return `<h3 class="lesson-h">${esc(b.text)}</h3>`;
-    if (b.type === 'p') {
-      const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());
-      return short
-        ? `<p class="p--short">${esc(b.text)}</p>`
-        : `<p style="font-size:14px;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
-    }
-    if (b.type === 'table') return `${b.caption ? `<div class="table-cap">${esc(b.caption)}${b.head.length >= 5 ? ' · <span class="table-hint">اسحب الجدول أفقيًا</span>' : ''}</div>` : ''}<div class="table-wrap${b.head.length >= 5 ? ' table-wrap--wide' : ''}">
-        <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
-        <tbody>${b.rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' style="font-weight:600"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
-      </div>`;
-    if (b.type === 'callout') return `<div class="callout">
-        <div class="callout__label">${esc(pr(b.label))}</div>
-        <p>${esc(b.text)}</p>
-        <div class="callout__page">${esc(b.page)}</div>
-      </div>`;
-    return '';
-  });
+  const blocks = renderBlocks(l.body || []);
 
   // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
   const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');

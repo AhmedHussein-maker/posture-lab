@@ -3,29 +3,31 @@ import { ar, esc, icon, pr } from '../ui.js';
 import { TOOLKIT, OUTSIDE_UNITS, META } from '../data/curriculum.js';
 
 export function toolkitScreen() {
-  const rows = TOOLKIT.map(t => `<div class="row">
+  const rows = TOOLKIT.map(t => `<a class="row" href="#/read/${t.read}">
       <span class="row__num" style="background:var(--green-tint);color:var(--green)">${esc(t.code)}</span>
       <span class="row__body">
         <span class="row__title">${esc(t.title)}</span>
         <span class="row__meta">${esc(t.note)}</span>
       </span>
-      <span class="badge badge--pending">قيد الإعداد</span>
-    </div>`).join('');
+      <span class="row__chev">${icon('chevronLeft', 18)}</span>
+    </a>`).join('');
 
-  const outside = OUTSIDE_UNITS.map(o => `<div class="row">
+  const outsideLinks = { 'المقدمة وأهداف التعلم المجمّعة': '#/read/intro', 'حقيبة الأدوات': '#/toolkit', 'مكتبة مرجعية': '#/read/library', 'المراجع': '#/read/refs' };
+  const outside = OUTSIDE_UNITS.map(o => `<a class="row" href="${outsideLinks[o.title] || '#/toolkit'}">
       <span class="row__num">${icon('doc', 15)}</span>
       <span class="row__body">
         <span class="row__title">${esc(o.title)}</span>
         <span class="row__meta">${esc(pr(o.pages))} · ${esc(o.note)}</span>
       </span>
-    </div>`).join('');
+      <span class="row__chev">${icon('chevronLeft', 18)}</span>
+    </a>`).join('');
 
   return {
     tab: 'home',
     title: 'حقيبة الأدوات',
     appbar: { title: 'حقيبة الأدوات', sub: 'ملاحق الكتاب كأدوات عمل · ص ١٠٢–١١٠', back: '#/' },
     body: `
-      <p class="note" style="margin-top:6px">الملاحق ليست وحدات تُدرَّس، بل أدوات عمل داخل التطبيق. النماذج التفاعلية (قائمة الملاحظة، سجل المتابعة، نموذج التحويل، نشرة الأهل) تأتي في المرحلة التالية.</p>
+      <p class="note" style="margin-top:6px">الملاحق ليست وحدات تُدرَّس، بل أدوات عمل داخل التطبيق. نماذج الكتاب نفسها متاحة كاملة كما وردت (قائمة الملاحظة، سجل المتابعة، نموذج التحويل، نشرة الأهل، خطة النشاط، المصطلحات). الملء داخل التطبيق وحفظ بيانات الأطفال يأتي في مرحلة تالية.</p>
       <div class="rows" style="margin-top:14px">${rows}</div>
 
       <div class="section-head"><h2>خارج الوحدات</h2></div>

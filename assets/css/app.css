@@ -618,3 +618,4 @@ tbody td:first-child{font-weight:600}
 .table-wrap--wide table{min-width:660px}
 .table-wrap--wide th,.table-wrap--wide td{white-space:normal;vertical-align:top}
 .table-hint{font-weight:400;color:var(--muted,#7A8A83);font-size:11px}
+.table-page{font-weight:400;color:var(--muted,#7A8A83);font-size:11px}

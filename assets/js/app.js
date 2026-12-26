@@ -9,6 +9,7 @@ import { quizListScreen, quizScreen } from './screens/quiz.js';
 import { settingsScreen } from './screens/settings.js';
 import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
+import { readScreen } from './screens/read.js';
 
 const TABS = [
   { key: 'home', label: 'الرئيسية', icon: 'home', href: '#/' },
@@ -36,6 +37,7 @@ function resolve(path) {
   if ((m = path.match(/^\/activity\/(\d+)$/))) return activityScreen(m[1]);
   if ((m = path.match(/^\/quiz\/(\d+)$/))) return quizScreen(m[1]);
   if ((m = path.match(/^\/test\/(\d+)$/))) return quizScreen(m[1], { gate: true });
+  if ((m = path.match(/^\/read\/([a-z]+)$/))) return readScreen(m[1]);
   return homeScreen();
 }
 

@@ -200,13 +200,15 @@ export const OUTSIDE_UNITS = [
 
 /** حقيبة الأدوات — الملاحق كما وردت في التصور */
 export const TOOLKIT = [
-  { code: 'أ', title: 'قائمة ملاحظة القوام', note: 'بنود الملاحظة المنظمة في القاعة والساحة.', ready: false },
-  { code: 'ب', title: 'سجل المتابعة', note: 'متابعة الطفل عبر أسابيع، بما لوحظ وما تم.', ready: false },
-  { code: 'ج', title: 'نموذج التحويل', note: 'ما يُكتب عند الحاجة إلى تحويل، وحدود دور المعلمة فيه.', ready: false },
-  { code: 'د', title: 'نشرة الأهل', note: 'نشرة شهرية قابلة للتعديل للأسرة.', ready: false },
-  { code: 'هـ', title: 'نموذج خطة النشاط', note: 'هدف، أدوات، خطوات، أمان، تقويم — يُملأ لكل نشاط.', ready: false },
-  { code: 'و', title: 'بنك الأسئلة والحالات', note: 'حالات وأسئلة إضافية من الملحق، تغذي بنك التدريب.', ready: false },
-  { code: 'ز', title: 'قائمة المصطلحات عربي/إنجليزي', note: 'معجم المصطلحات المستخدمة في المقرر.', ready: false }
+  { code: 'أ', title: 'قائمة ملاحظة القوام', note: 'بنود الملاحظة المنظمة في القاعة والساحة.', read: 'a', ready: true },
+  { code: 'ب', title: 'سجل المتابعة', note: 'متابعة الطفل عبر أسابيع، بما لوحظ وما تم.', read: 'b', ready: true },
+  { code: 'ج', title: 'نموذج التحويل', note: 'ما يُكتب عند الحاجة إلى تحويل، وحدود دور المعلمة فيه.', read: 'c', ready: true },
+  { code: 'د', title: 'نشرة الأهل', note: 'نشرة شهرية قابلة للتعديل للأسرة.', read: 'd', ready: true },
+  { code: 'هـ', title: 'نموذج خطة النشاط', note: 'هدف، أدوات، خطوات، أمان، تقويم — يُملأ لكل نشاط.', read: 'e', ready: true },
+  { code: 'و', title: 'بنك الأسئلة والحالات', note: 'حالات وأسئلة إضافية من الملحق، تغذي بنك التدريب.', read: 'f', ready: true },
+  { code: 'ز', title: 'قائمة المصطلحات عربي/إنجليزي', note: 'معجم المصطلحات المستخدمة في المقرر.', read: 'g', ready: true },
+  { code: 'ح', title: 'قائمة الأنشطة مصنفة بالعمر', note: 'أنشطة مقترحة بحسب العمر، جاهزة للاختيار.', read: 'h', ready: true },
+  { code: 'ط', title: 'نماذج التشوهات وطرق علاجها', note: 'قراءة مرجعية للاطلاع، وليست دليل تنفيذ في الروضة.', read: 'library', ready: true }
 ];
 
 /** اقتباسات من الكتاب تظهر كبطاقات سياق */
@@ -262,7 +264,7 @@ for (const u of UNITS) {
     if (blocks && blocks.length) {
       l.body = blocks.map(b => {
         if (b[0] === 'h') return { type: 'h', text: b[1] };
-        if (b[0] === 't') return { type: 'table', caption: b[1], head: b[2], rows: b[3] };
+        if (b[0] === 't') return { type: 'table', caption: b[1], page: b[2], head: b[3], rows: b[4] };
         return { type: 'p', text: b[1] };
       });
     }
