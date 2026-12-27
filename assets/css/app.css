@@ -42,9 +42,9 @@
   --sand:#E6EEF8;
   --gold:#24568C;
   --chip:#EDF2FA;
-  --text:#0D1B2A;
-  --muted:#48586B;
-  --muted-2:#55677C;
+  --text:#08131F;
+  --muted:#3A4756;
+  --muted-2:#465569;
   --danger:#B4453C;
   --danger-tint:#FBEDEB;
   --radius:24px;
@@ -88,6 +88,9 @@
 /* ---------- لون التطبيق: أخضر ---------- */
 html[data-accent="green"]{
   --bg:#F4FAF6;
+  --text:#08170F;
+  --muted:#384E42;
+  --muted-2:#43594C;
   --bg-blur:#F4FAF6;
   --surface:#E6F1EA;
   --border:#C9DDD1;
@@ -130,6 +133,9 @@ html[data-theme="dark"][data-accent="green"]{
 /* ---------- لون التطبيق: أحمر بدرجات البينك ---------- */
 html[data-accent="red"]{
   --bg:#FEF5F7;
+  --text:#1A0A10;
+  --muted:#543B44;
+  --muted-2:#634852;
   --bg-blur:#FEF5F7;
   --surface:#F9E6EC;
   --border:#EBCBD6;
@@ -180,7 +186,8 @@ body{
   color:var(--text);
   font-family:var(--font-ui);
   font-size:1rem;
-  line-height:1.6;
+  font-weight:500;
+  line-height:1.72;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   overscroll-behavior-y:none;
@@ -817,3 +824,28 @@ html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size
   box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(0,0,0,.14), 0 0 0 2px var(--card), 0 0 0 4px var(--brand-ink), 0 2px 6px rgba(0,0,0,.22);
 }
 .color-row__dot.is-on svg{ opacity:1; }
+
+/* ---------- التنسيق الطباعي العربي: كاشيدة صغيرة + مسافات موحّدة ---------- */
+/* إزاحة السطر الأول (كاشيدة صغيرة) للفقرات النصية بس — مش للعناوين ولا الجداول
+   ولا بنود القوائم المرقّمة ولا التسميات القصيرة. */
+.lesson-p,
+.block__v,
+.q-card__text,
+.hint p,
+.callout p,
+.note,
+.quote__text,
+.media__cap > span:first-child { text-indent: 1.15em; }
+
+/* اللي مش بيتزح: العناوين، بنود القوائم، خلايا الجداول، الاختيارات، التسميات القصيرة */
+li, td, th, .opt__text, .p--short, .act__desc, .note--center,
+.set-row__k, .field__k, .block__k, .appbar__title, .tab, .chip { text-indent: 0; }
+
+/* مسافة موحّدة بين الفقرات المتتابعة */
+.lesson-p { font-size:0.9375rem; line-height:1.95; margin:12px 0 0; }
+.lesson-p + .lesson-p { margin-top:10px; }
+.block__v { line-height:1.95; }
+.callout p, .hint p { line-height:1.9; }
+.note { line-height:1.85; }
+.q-card__text { line-height:1.85; }
+

@@ -194,7 +194,7 @@ export function renderBlockList(list) {
       const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());
       return short
         ? `<p class="p--short">${esc(b.text)}</p>`
-        : `<p style="font-size:0.875rem;line-height:1.9;margin-top:10px">${esc(b.text)}</p>`;
+        : `<p class="lesson-p">${esc(b.text)}</p>`;
     }
     if (b.type === 'table') return `${b.caption ? `<div class="table-cap">${esc(b.caption)}${b.page ? ` · <span class="table-page">ص ${esc(b.page)}</span>` : ''}${b.head.length >= 4 ? ' · <span class="table-hint">اسحب الجدول أفقيًا</span>' : ''}</div>` : ''}<div class="table-wrap${b.head.length >= 4 ? ' table-wrap--wide' : ''}">
         <table><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>
