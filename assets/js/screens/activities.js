@@ -8,7 +8,8 @@ function mediaFor(a) {
     return {
       cover: vid.cover ? './' + vid.cover : null,
       video: './' + vid.file,
-      portrait: true,
+      portrait: !(vid.w && vid.h && vid.w > vid.h),
+      landscape: Boolean(vid.w && vid.h && vid.w > vid.h),
       title: `${a.title} — فيديو الحركة`,
       page: '',
       badge: 'فيديو',

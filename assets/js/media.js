@@ -30,7 +30,7 @@ export function mediaSlot({ media, label = 'الوسائط', compact = false, no
     : '';
 
   return `
-    <figure class="media ${compact ? 'media--compact' : ''} ${m.portrait ? 'media--portrait' : ''}" data-media data-video="${esc(m.video || '')}" data-poster="${esc(m.cover || '')}">
+    <figure class="media ${compact ? 'media--compact' : ''} ${m.portrait ? 'media--portrait' : ''} ${m.landscape ? 'media--landscape' : ''}" data-media data-video="${esc(m.video || '')}" data-poster="${esc(m.cover || '')}">
       <div class="media__frame">
         ${frame}
         ${play}

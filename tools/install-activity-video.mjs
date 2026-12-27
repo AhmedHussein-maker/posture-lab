@@ -35,7 +35,8 @@ const end = s.indexOf('};', start);
 if (start < 0 || end < 0) { console.error('مش لاقي خريطة ACTIVITY_VIDEOS'); process.exit(1); }
 const body = s.slice(start, end);
 const lines = body.split('\n').filter(l => !new RegExp(`^\\s*${id}:`).test(l));
-const entry = `  ${id}: { file: 'media/act-${id}.mp4', cover: 'media/act-${id}.jpg', seconds: ${Math.round(duration)} },`;
+const [vw, vh] = wh.split('x').map(Number);
+const entry = `  ${id}: { file: 'media/act-${id}.mp4', cover: 'media/act-${id}.jpg', seconds: ${Math.round(duration)}, w: ${vw}, h: ${vh} },`;
 // نحط السطر في مكانه بالترتيب الرقمي
 const idx = lines.findIndex(l => { const m = l.match(/^\s*(\d+):/); return m && Number(m[1]) > id; });
 if (idx === -1) lines.push(entry); else lines.splice(idx, 0, entry);

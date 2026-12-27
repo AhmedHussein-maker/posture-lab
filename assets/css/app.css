@@ -713,6 +713,10 @@ tbody td:first-child{font-weight:600}
 .media--portrait .media__frame { aspect-ratio: 9 / 16; max-height: 62vh; background: #0b1512; }
 .media--portrait .media__cover { object-fit: contain; }
 .media--portrait .media__video { object-fit: contain; }
+/* فيديو أفقي (١٦:٩): يظهر كامل بعرض الشاشة بلا قص */
+.media--landscape .media__frame { aspect-ratio: 16 / 9; }
+.media--landscape .media__cover { object-fit: cover; }
+.media--landscape .media__video { object-fit: contain; }
 
 /* ---------- عناوين أقسام نص الدرس (من الكتاب) ---------- */
 .lesson-h {

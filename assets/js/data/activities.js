@@ -34,6 +34,7 @@ export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "c
    التركيب: node tools/install-activity-video.mjs <رقم النشاط> <مسار الفيديو> */
 export const ACTIVITY_VIDEOS = {
   // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
+  6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 6, w: 1280, h: 720 },
   12: { file: 'media/act-12.mp4', cover: 'media/act-12.jpg', seconds: 42 },
 };
 
