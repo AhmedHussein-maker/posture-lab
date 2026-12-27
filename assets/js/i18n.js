@@ -233,6 +233,20 @@ const T = {
   'خط الاتزان — النقاط الخمس': 'Plumb line — the five points',
   'خط الاتزان — فيديو الشرح': 'Plumb line — video walkthrough',
   'فيديو الشرح والنقاط الخمس': 'Video walkthrough and the five points',
+  /* خط الاتزان: الفيديوهات الثلاثة */
+  'ثلاثة فيديوهات · النقاط الخمس': 'Three videos · the five points',
+  'اختر الفيديو': 'Choose a video',
+  'الوقوف الصحيح': 'Standing correctly',
+  'الوقوف على قدم واحدة': 'Standing on one leg',
+  'المشي على خط مستقيم': 'Walking in a straight line',
+  'من الجانب: الأذن والكتف والورك والركبة والكاحل على خط واحد.':
+    'Side view: ear, shoulder, hip, knee and ankle in one line.',
+  'رفع القدم ببطء مع بقاء الجسم على الخط وبلا ميل.':
+    'Lift the foot slowly while the body stays on the line, with no tilt.',
+  'قدم أمام قدم على خط مرسوم، والنظر للأمام.':
+    'Foot in front of foot along a drawn line, looking straight ahead.',
+  'مش قادر يفتح الفيديو — اتأكد إن التطبيق محمَّل كامل، وجرّب تاني.':
+    'The video could not open — make sure the app finished loading, then try again.',
   /* الرئيسية والحالة الفارغة */
   'ابدأ من الدرس الأول': 'Start with lesson 1',
   'ابدأ القراءة': 'Start reading',
