@@ -3,16 +3,6 @@ import { ar, esc, icon, pr } from '../ui.js';
 import { mediaSlot, mountMedia } from '../media.js';
 /** يحوّل بيانات صورة البطاقة إلى وصف الوسائط المعروض. */
 function mediaFor(a) {
-  const img = a.image || {};
-  const file = img.file || null;
-  const base = file ? file.split('/').pop() : '';
-  const hasFile = Boolean(base) && CARD_IMAGE_FILES.has(base);
-  const badge = (hasFile && img.status === 'temp') ? 'صورة مؤقتة' : (hasFile ? 'صورة الكتاب' : (img.status === 'none' ? 'بلا صورة بعد' : 'تُستبدل'));
-  const note = hasFile
-    ? (img.status === 'temp' ? (img.note || 'صورة مؤقتة') : '')
-    : (img.status === 'ready'
-        ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
-        : (img.suggestion ? `الصورة المقترحة: ${String(img.suggestion).split(' — ')[0]}` : 'مكان محجوز لصورة الحركة'));
   const vid = activityVideo(a);
   if (vid) {
     return {
@@ -25,7 +15,13 @@ function mediaFor(a) {
       note: 'فيديو قصير يوضح الحركة. يعمل أوفلاين بعد أول مشاهدة.'
     };
   }
-  return { cover: hasFile ? './' + file : null, video: null, title: a.title, page: img.figure || '', badge, note };
+  // الصور: بلا شارة وبلا ملاحظة داخلية. تصنيف الصورة (مؤقتة/ضعيفة/مكررة) شغل داخلي
+  // مش حاجة الطالبة تشوفها.
+  const img = a.image || {};
+  const base = img.file ? img.file.split('/').pop() : '';
+  const hasFile = Boolean(base) && CARD_IMAGE_FILES.has(base);
+  if (!hasFile) return null;
+  return { cover: './' + img.file, video: null, title: a.title, page: '', badge: null, note: '' };
 }
 
 import { store } from '../store.js';
@@ -196,7 +192,7 @@ export function activityScreen(id) {
         </div>
       </div>
 
-      ${mediaSlot({ media: mediaFor(a), label: 'حركة النشاط' })}
+      ${mediaFor(a) ? mediaSlot({ media: mediaFor(a), label: 'حركة النشاط' }) : ''}
       ${steps}
       ${safety}
       ${evaluate}

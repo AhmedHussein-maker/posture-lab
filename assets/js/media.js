@@ -11,7 +11,9 @@ export function mediaSlot({ media, label = 'الوسائط', compact = false, no
   const hasCover = Boolean(m.cover);
   const hasVideo = Boolean(m.video);
   const title = m.title || '';
-  const badgeText = m.badge || (hasVideo ? 'فيديو' : (hasCover ? 'صورة' : 'قيد الاستكمال'));
+  // badge === null يعني مفيش شارة خالص (الصور ما بتاخدش شارة: مفيش داعي الطالبة
+  // تشوف تصنيف داخلي زي «صورة مؤقتة»).
+  const badgeText = m.badge === null ? '' : (m.badge || (hasVideo ? 'فيديو' : (hasCover ? 'صورة' : 'قيد الاستكمال')));
   const caption = note || m.note || title || (hasCover || hasVideo ? label : 'تُضاف صورة/فيديو الحركة هنا في مرحلة المحتوى');
 
   const frame = hasCover
@@ -32,7 +34,7 @@ export function mediaSlot({ media, label = 'الوسائط', compact = false, no
       <div class="media__frame">
         ${frame}
         ${play}
-        <span class="media__badge">${esc(badgeText)}</span>
+        ${badgeText ? `<span class="media__badge">${esc(badgeText)}</span>` : ''}
       </div>
       <figcaption class="media__cap" data-ar-content dir="rtl">
         <span>${esc(caption)}</span>
