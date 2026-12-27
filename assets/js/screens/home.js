@@ -9,11 +9,11 @@ const ACCENT_DOTS = [
   { key: 'green', label: 'أخضر' },
   { key: 'red', label: 'أحمر' }
 ];
-/** شريط الألوان: تلات دواير بلون التطبيق، فوق بعض، ثابتة على جنب الرئيسية. */
-function colorRail() {
+/** صف الألوان: تلات دواير بلون التطبيق، تحت أزرار الشريط العلوي، بنفس مقاسها. */
+function colorRow() {
   const cur = store.accent();
-  return `<div class="color-rail" role="group" aria-label="لون التطبيق">
-    ${ACCENT_DOTS.map(d => `<button type="button" class="color-rail__dot sw--${d.key} ${cur === d.key ? 'is-on' : ''}"
+  return `<div class="color-row" role="group" aria-label="لون التطبيق">
+    ${ACCENT_DOTS.map(d => `<button type="button" class="color-row__dot sw--${d.key} ${cur === d.key ? 'is-on' : ''}"
       data-rail-accent="${d.key}" aria-label="${d.label}" aria-pressed="${cur === d.key ? 'true' : 'false'}"
       title="${d.label}">${icon('check', 18)}</button>`).join('')}
   </div>`;
@@ -41,6 +41,7 @@ export function homeScreen() {
       actions: [{ action: 'toggle-theme', icon: store.theme() === 'dark' ? 'sun' : 'moon', label: 'الوضع الليلي' }]
     },
     body: `
+      ${colorRow()}
       <h1 class="h1">أهلًا بك</h1>
       <p class="sub">${esc(META.term)} · ${esc(META.section)}</p>
 
@@ -101,19 +102,13 @@ export function homeScreen() {
 
       <p class="note note--center">المصدر: ${esc(META.source)}</p>
 
-      ${colorRail()}
     `,
     mount(root) {
-      // شريط الألوان ثابت على جنب الشاشة: نجيب مساحة له في المحتوى عشان ما يغطّيش الكروت.
-      // بننقله لـbody عشان يبقى ثابت بالنسبة للشاشة (جوه شاشة متحركة الـfixed بيتعلق بيها).
-      const railEl = root.querySelector('.color-rail');
-      if (railEl) document.body.appendChild(railEl);
-      document.body.classList.add('rail-on');
-      (railEl || root).querySelectorAll('[data-rail-accent]').forEach(btn => {
+      root.querySelectorAll('[data-rail-accent]').forEach(btn => {
         btn.addEventListener('click', async () => {
           await store.setAccent(btn.dataset.railAccent);
           if (window.applyThemeNow) window.applyThemeNow();
-          (railEl || root).querySelectorAll('[data-rail-accent]').forEach(b => {
+          root.querySelectorAll('[data-rail-accent]').forEach(b => {
             const on = b === btn;
             b.classList.toggle('is-on', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -121,9 +116,6 @@ export function homeScreen() {
         });
       });
     },
-    cleanup() {
-      document.body.classList.remove('rail-on');
-      document.querySelectorAll('.color-rail').forEach(n => n.remove());
-    }
+    cleanup() {}
   };
 }

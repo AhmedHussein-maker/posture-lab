@@ -801,25 +801,19 @@ html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size
 /* الإطار يلفّ الفيديو الرأسي بالظبط (بلا أشرطة سودا على الجانبين) */
 .bl-figure .media__frame { max-width: calc(62vh * 9 / 16); margin-inline: auto; }
 
-/* ---------- شريط الألوان الثابت في الرئيسية ---------- */
-.color-rail{
-  position:fixed; left:10px; top:50%; transform:translateY(-50%);
-  display:flex; flex-direction:column; gap:12px; padding:6px;
-  background:var(--card); border:1px solid var(--border); border-radius:999px;
-  box-shadow:var(--shadow); z-index:40;
-}
-.color-rail__dot{
-  width:42px; height:42px; border-radius:50%; border:0; padding:0; cursor:pointer;
-  display:grid; place-items:center; color:#fff;
+/* ---------- صف ألوان التطبيق في الرئيسية ---------- */
+/* تحت أزرار الشريط العلوي بالظبط: نفس مقاسها (٤٤) ونفس المسافة (٨)، وعلى نفس الجنب */
+.color-row{ display:flex; gap:8px; justify-content:flex-end; margin:4px 0 8px; }
+.color-row__dot{
+  width:44px; height:44px; border-radius:50%; border:0; padding:0; cursor:pointer;
+  display:grid; place-items:center; color:#fff; flex-shrink:0;
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.45), 0 1px 3px rgba(0,0,0,.28);
   transition:transform .14s ease, box-shadow .14s ease;
 }
-.color-rail__dot svg{ opacity:0; transition:opacity .14s ease; }
-.color-rail__dot:active{ transform:scale(.93); }
-.color-rail__dot.is-on{
-  /* الحلقة تفضل جوّه الشريط الأبيض (٤px بدل ٦px) عشان ما تلمسش حافة الكبسولة */
-  box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--brand-ink), 0 2px 8px rgba(0,0,0,.22);
+.color-row__dot svg{ opacity:0; transition:opacity .14s ease; }
+.color-row__dot:active{ transform:scale(.94); }
+/* المختار: حلقة بيضا جوّه الدايرة + علامة صح — واضحة حتى في ٤٤ بكسل */
+.color-row__dot.is-on{
+  box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 6px rgba(0,0,0,.14), 0 0 0 2px var(--card), 0 0 0 4px var(--brand-ink), 0 2px 6px rgba(0,0,0,.22);
 }
-.color-rail__dot.is-on svg{ opacity:1; }
-/* مساحة للشريط في محتوى الرئيسية عشان ما يغطّيش أي كارت */
-body.rail-on .screen{ padding-left:66px; }
+.color-row__dot.is-on svg{ opacity:1; }
