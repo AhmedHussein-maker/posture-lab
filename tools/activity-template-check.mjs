@@ -27,9 +27,15 @@ await S('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceS
 const ev = async e => { const r = await S('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails)); return r.result?.value; };
 const shot = async n => { const { data } = await S('Page.captureScreenshot', { format: 'png', fromSurface: true }); fs.writeFileSync(`${OUT}/${n}.png`, Buffer.from(data, 'base64')); };
 
-await S('Page.navigate', { url: BASE }); await sleep(2200);
-await ev(`(()=>{const c=document.querySelector('[data-action="toggle-check"]');if(c){c.click();const a=document.querySelector('[data-action="accept"]');if(a)a.click();}return true;})()`);
-await sleep(600); await S('Page.reload'); await sleep(1600);
+await S('Page.navigate', { url: BASE }); await sleep(2500);
+// الموافقة: نستنى الشاشة تظهر فعلًا (على الموقع اللايف التحميل الأول أبطأ)
+let accepted = false;
+for (let i = 0; i < 25; i++) {
+  accepted = await ev(`(()=>{const c=document.querySelector('[data-action="toggle-check"]');if(!c)return false;c.click();const a=document.querySelector('[data-action="accept"]');if(a)a.click();return true;})()`);
+  if (accepted) break;
+  await sleep(400);
+}
+await sleep(800); await S('Page.reload'); await sleep(2500);
 
 const expected = ['الخطوات', 'الأمان', 'التقويم', 'التدرج'];
 const rows = [];
