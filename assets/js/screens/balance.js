@@ -112,7 +112,7 @@ export function balanceScreen() {
         if (!b) return;
         if (!video) return;
         const a = b.dataset.bl;
-        if (a === 'play') video.play().catch(() => toast('متصفحك رفض التشغيل — جرّبي تاني.'));
+        if (a === 'play') video.play().catch(() => toast('المتصفح رفض التشغيل — تُعاد المحاولة.'));
         else if (a === 'pause') video.pause();
         else if (a === 'restart') { video.currentTime = 0; video.play().catch(() => {}); }
       });

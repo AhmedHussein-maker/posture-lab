@@ -1,5 +1,5 @@
 /** الشاشة الرئيسية — «أكمل من حيث توقفت» + أدوات المقرر. */
-import { ar, pct, esc, icon, bar, pr } from '../ui.js';
+import { ar, pct, esc, icon, bar, pr, toast } from '../ui.js';
 import { store, overallPercent, completedCount, totalLessons } from '../store.js';
 import { META, UNITS, getUnit, BOOK_QUOTES, readingMinutes } from '../data/curriculum.js';
 import { ACTIVITIES } from '../data/activities.js';
@@ -16,6 +16,23 @@ function colorRow() {
     ${ACCENT_DOTS.map(d => `<button type="button" class="color-row__dot sw--${d.key} ${cur === d.key ? 'is-on' : ''}"
       data-rail-accent="${d.key}" aria-label="${d.label}" aria-pressed="${cur === d.key ? 'true' : 'false'}"
       title="${d.label}">${icon('check', 18)}</button>`).join('')}
+  </div>`;
+}
+
+/** حالة التثبيت: هل التطبيق مفتوح كتطبيق مثبَّت؟ وهل المتصفح بيسمح بزرار تثبيت؟ */
+function isStandalone() {
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+}
+/** بطاقة «ثبّت التطبيق»: تظهر في الرئيسية بس لما التطبيق مش مثبَّت. */
+function installCard() {
+  if (isStandalone()) return '';
+  return `<div class="card install" id="installCard">
+    <div class="install__top">${icon('download', 20)}<span class="install__t">تثبيت التطبيق على الشاشة الرئيسية</span></div>
+    <p class="install__p">يفتح زي أي تطبيق على الموبايل، ويشتغل بلا إنترنت بعد أول فتح.</p>
+    <button class="btn btn--ghost btn--block" data-action="install">${icon('download', 17)} إضافة إلى الشاشة الرئيسية</button>
   </div>`;
 }
 
@@ -95,6 +112,8 @@ export function homeScreen() {
         </a>
       </div>
 
+      ${installCard()}
+
       <div class="quote">
         <div class="quote__src">${esc(quote.page)}</div>
         <p class="quote__text" data-ar-content dir="rtl">${esc(quote.text)}</p>
@@ -104,6 +123,23 @@ export function homeScreen() {
 
     `,
     mount(root) {
+      const installBtn = root.querySelector('[data-action="install"]');
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          const ev = window.__deferredInstall;
+          if (ev && typeof ev.prompt === 'function') {
+            ev.prompt();
+            try { await ev.userChoice; } catch (e) {}
+            window.__deferredInstall = null;
+            const card = document.getElementById('installCard');
+            if (card) card.remove();
+            return;
+          }
+          toast(isIOS()
+            ? 'على الآيفون: زرار المشاركة في سفاري ← «إضافة إلى الشاشة الرئيسية»'
+            : 'من قائمة المتصفح (⋮) ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
+        });
+      }
       root.querySelectorAll('[data-rail-accent]').forEach(btn => {
         btn.addEventListener('click', async () => {
           await store.setAccent(btn.dataset.railAccent);

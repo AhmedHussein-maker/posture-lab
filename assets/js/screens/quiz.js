@@ -47,7 +47,7 @@ export function quizListScreen() {
           وشرح للإجابة بعد التحقق.
         </p>
       </div>
-      <div class="section-head"><h2>اختاري الوحدة</h2></div>
+      <div class="section-head"><h2>اختيار الوحدة</h2></div>
       <div class="rows">${rows}</div>
       <div class="callout">
         <div class="callout__label">ملاحظة بحثية</div>
@@ -164,8 +164,8 @@ export function quizScreen(unitId, opts = {}) {
           <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة · المطلوب ${pct(threshold)}</p>
           <p class="note" style="margin-top:12px;line-height:1.9">
             ${passed
-              ? (nextUnit <= 6 ? `نجحتِ في اختبار الوحدة ${ar(u.id)}، والوحدة ${ar(nextUnit)} اتفتحت.` : 'نجحتِ في اختبار آخر وحدة في المقرر.')
-              : `النتيجة أقل من ${pct(threshold)}. الوحدة ${ar(u.id)} ${nextUnit <= 6 ? `والوحدة ${ar(nextUnit)} لسه مقفلة` : ''}، ورجعناك للوحدة تراجعي الدروس اللي أخطأتِ فيها.`}
+              ? (nextUnit <= 6 ? `تم اجتياز اختبار الوحدة ${ar(u.id)}، واتفتحت الوحدة ${ar(nextUnit)}.` : 'تم اجتياز اختبار آخر وحدة في المقرر.')
+              : `النتيجة أقل من ${pct(threshold)}. الوحدة ${ar(u.id)} ${nextUnit <= 6 ? `والوحدة ${ar(nextUnit)} لسه مقفلة` : ''}، والدروس التي وقع فيها الخطأ تحتاج مراجعة.`}
           </p>
         </div>
         <div class="btn-row">
@@ -186,7 +186,7 @@ export function quizScreen(unitId, opts = {}) {
       <div class="card center" style="margin-top:10px;padding:26px 18px">
         <div style="font-family:var(--font-display);font-weight:700;font-size:2rem">${pct(p)}</div>
         <p class="sub" style="margin-top:6px">${ar(state.correct)} من ${ar(total)} إجابة صحيحة</p>
-        <p class="note" style="margin-top:10px">${p >= 80 ? 'مستوى مطمئن — راجعي الأسئلة التي أخطأت فيها فقط.' : 'راجعي صفحات الكتاب المشار إليها في التلميحات، ثم أعيدي المحاولة.'}</p>
+        <p class="note" style="margin-top:10px">${p >= 80 ? 'مستوى مطمئن — تُراجَع الأسئلة التي وقع فيها الخطأ فقط.' : 'تُراجَع صفحات الكتاب المشار إليها في التلميحات، ثم تُعاد المحاولة.'}</p>
       </div>
       <div class="btn-row">
         <button class="btn" data-action="again">أعيدي المحاولة</button>

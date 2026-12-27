@@ -848,4 +848,8 @@ li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 .callout p, .hint p { line-height:1.9; }
 .note { line-height:1.85; }
 .q-card__text { line-height:1.85; }
+/* ---------- بطاقة تثبيت التطبيق ---------- */
+.install{margin-top:14px}
+.install__top{display:flex;align-items:center;gap:8px;color:var(--brand-ink);font-weight:700;font-size:1rem}
+.install__p{font-size:0.875rem;line-height:1.85;color:var(--muted);margin:8px 0 12px;text-indent:0}
 

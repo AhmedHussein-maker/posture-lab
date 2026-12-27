@@ -50,7 +50,7 @@ export function settingsScreen() {
             <button class="seg__b accent-b ${store.accent() === 'red' ? 'is-on' : ''}" data-accent-opt="red"><span class="sw sw--red"></span>أحمر</button>
           </div>
         </div>
-        <p class="note" style="margin-top:10px">الاختيار بيغيّر ألوان التطبيق كلها ويفضل محفوظ بعد ما تقفلي التطبيق. النصوص بنفس الوضوح في التلاتة.</p>
+        <p class="note" style="margin-top:10px">الاختيار بيغيّر ألوان التطبيق كلها ويفضل محفوظًا بعد إغلاق التطبيق. النصوص بنفس الوضوح في التلاتة.</p>
       </div>
 
       <div class="card version">
@@ -66,7 +66,7 @@ export function settingsScreen() {
           <span class="version__k">تاريخ البناء</span>
           <span class="version__v" dir="rtl">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)}</span>
         </div>
-        <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
+        <p class="note" style="margin-top:10px">هذا هو الإصدار العامل على الجهاز الآن. إن لم يكن محدَّثًا، يُغلق التطبيق ويُفتح مرة أخرى — يتحدّث تلقائيًا من أول فتحة.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>
       </div>
 

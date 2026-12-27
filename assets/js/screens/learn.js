@@ -119,12 +119,12 @@ export function unitScreen(unitId) {
     : `<div class="gate ${gate === 'ready' ? 'gate--ready' : ''}">
         <div class="gate__top"><span class="gate__ico">${icon(gate === 'ready' ? 'quiz' : 'lock', 18)}</span><span class="gate__t">اختبار نهاية الوحدة</span></div>
         <p class="gate__p">${gate === 'ready'
-          ? `خلصتِ دروس الوحدة. الاختبار إلزامي، والنجاح ${pct(threshold)} أو أكثر يفتح الوحدة ${u.id < UNITS.length ? 'اللي بعدها' : 'وينهي المقرر'}.`
+          ? `اكتملت دروس الوحدة. الاختبار إلزامي، والنجاح ${pct(threshold)} أو أكثر يفتح الوحدة ${u.id < UNITS.length ? 'اللي بعدها' : 'وينهي المقرر'}.`
           : `يتفتح الاختبار بعد إكمال دروس الوحدة كلها (${ar(done)} من ${ar(u.lessons.length)}). النجاح ${pct(threshold)} أو أكثر.`}</p>
         <div class="btn-row" style="margin-top:12px">
           <a class="btn btn--block ${gate === 'ready' ? '' : 'btn--ghost'}" href="#/test/${u.id}">${gate === 'ready' ? 'ابدأ اختبار الوحدة' : 'معاينة الاختبار'}</a>
         </div>
-        ${test && test.best ? `<p class="gate__last">آخر محاولة: ${pct(test.lastPct)} — أقل من ${pct(threshold)}. راجعي الدروس وحاولي تاني.</p>` : ''}
+        ${test && test.best ? `<p class="gate__last">آخر محاولة: ${pct(test.lastPct)} — أقل من ${pct(threshold)}. تُراجَع الدروس وتُعاد المحاولة.</p>` : ''}
       </div>`;
 
   return {
@@ -174,7 +174,7 @@ export function unitScreen(unitId) {
         const { confirmDialog } = await import('../ui.js');
         confirmDialog({
           title: 'تعليم الوحدة كاملة',
-          text: `تُعلَّم دروس الوحدة كلها كمكتملة، وتتغير نسبة تقدمك. اختبار نهاية الوحدة يفضل إلزاميًا. يمكنك إلغاء أي درس من شاشته.`,
+          text: `تُعلَّم دروس الوحدة كلها كمكتملة، وتتغير نسبة التقدم. اختبار نهاية الوحدة يفضل إلزاميًا. يمكن إلغاء أي درس من شاشته.`,
           confirmLabel: 'علّم كل الدروس',
           onConfirm: async () => {
             for (const l of u.lessons) await store.setLessonDone(u.id, l.n, true);
@@ -346,8 +346,8 @@ export function lessonScreen(unitId, lessonN) {
         if (stopBtn) stopBtn.disabled = !on;
       };
 
-      const unsupportedMsg = 'القراءة الصوتية غير مدعومة في هذا المتصفح. جرّبي متصفح أحدث (Chrome أو Safari).';
-      const noVoiceMsg = 'مفيش صوت عربي مثبَّت على جهازك. من إعدادات الجهاز: اللغة والإدخال ← تحويل النص لكلام ← ثبّتي صوت عربي.';
+      const unsupportedMsg = 'القراءة الصوتية غير مدعومة في هذا المتصفح. يلزم متصفح أحدث (Chrome أو Safari).';
+      const noVoiceMsg = 'مفيش صوت عربي مثبَّت على الجهاز. من إعدادات الجهاز: اللغة والإدخال ← تحويل النص لكلام ← تثبيت صوت عربي.';
 
       if (!ttsSupported()) {
         setStatus(unsupportedMsg);
@@ -365,11 +365,11 @@ export function lessonScreen(unitId, lessonN) {
 
       if (playBtn) playBtn.addEventListener('click', () => {
         const res = speak(speechText, {
-          onEnd: () => { setSpeaking(false); setStatus('خلص الدرس. تقدر تسمعه تاني في أي وقت.'); },
-          onError: () => { setSpeaking(false); setStatus('حصل خطأ في التشغيل — جرّبي تاني.'); }
+          onEnd: () => { setSpeaking(false); setStatus('اكتمل الدرس. يمكن سماعه في أي وقت.'); },
+          onError: () => { setSpeaking(false); setStatus('حصل خطأ في التشغيل — تُعاد المحاولة.'); }
         });
         if (!res.ok) {
-          setStatus(res.reason === 'no-voice' ? noVoiceMsg : (res.reason === 'error' ? 'متصفحك رفض تشغيل الصوت — جرّبي تاني أو افتحي التطبيق في كروم.' : unsupportedMsg));
+          setStatus(res.reason === 'no-voice' ? noVoiceMsg : (res.reason === 'error' ? 'المتصفح رفض تشغيل الصوت — تُعاد المحاولة أو يُفتح التطبيق في كروم.' : unsupportedMsg));
           toast(res.reason === 'no-voice' ? 'مفيش صوت عربي على الجهاز' : 'القراءة الصوتية غير مدعومة');
           return;
         }
@@ -380,7 +380,7 @@ export function lessonScreen(unitId, lessonN) {
       if (stopBtn) stopBtn.addEventListener('click', () => {
         stop();
         setSpeaking(false);
-        setStatus('اتوقف. تقدر تكمل في أي وقت.');
+        setStatus('توقف التشغيل. يمكن المتابعة في أي وقت.');
       });
 
       /* ---------- إكمال الدرس ---------- */

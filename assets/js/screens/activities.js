@@ -199,7 +199,7 @@ export function activityScreen(id) {
       ${evaluate}
       <div class="block"><div class="block__k">التدرج</div>${a.progression
         ? `<p class="block__v" data-ar-content dir="rtl">${esc(a.progression)}</p>`
-        : `<p class="block__v">لا تدرج خاص بالكتاب لهذه البطاقة — استخدمي المداخل الأربعة تحت: الأداة · المسافة · الزمن · القاعدة.</p>`}</div>
+        : `<p class="block__v">لا تدرج خاص بالكتاب لهذه البطاقة — المداخل الأربعة: الأداة · المسافة · الزمن · القاعدة.</p>`}</div>
 
       <div class="callout">
         <div class="callout__label">عدّل النشاط بأربعة مداخل</div>

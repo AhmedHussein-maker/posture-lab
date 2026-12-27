@@ -136,6 +136,13 @@ function renderTabs(screen) {
     </a>`).join('');
 }
 
+/* التثبيت على الشاشة الرئيسية: بنحتفظ بحدث المتصفح عشان زرار التثبيت في الرئيسية يستخدمه. */
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  window.__deferredInstall = e;
+  document.dispatchEvent(new CustomEvent('installable'));
+});
+
 function render() {
   if (cleanup) { try { cleanup(); } catch (e) {} cleanup = null; }
 
