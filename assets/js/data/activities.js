@@ -1,7 +1,8 @@
 /**
  * بنك الأنشطة — ٢١ بطاقة نهائية (تاسك المحتوى، ٢٦/١٢).
- * كل بطاقة بحقولها الكاملة: الهدف، العمر، الأدوات، الأمان، الزمن، الخطوات،
- * التقويم، التدرج، ومسار الصورة وحالتها.
+ * هنا البيانات البنيوية بس: العائلة، الأعمار، المصدر، الصورة، الفيديو.
+ * **نصوص الأنشطة** (العنوان، الهدف، الزمن، الأدوات، الخطوات، الأمان، التقويم، التدرج)
+ * في ملف مستقل: `activities-text.js` — ده الملف اللي بيتعدّل عند تغيير الصياغة.
  *
  * حالة الصورة image.status:
  *  - ready:             صورة الكتاب جاهزة في ملفات المحتوى (المسار في image.file).
@@ -12,6 +13,8 @@
  * الصور نفسها لم تُرفَق بعد مع الملفات، فالتطبيق يعرض مكانها المحجوز
  * بالوصف الصحيح، ويستخدم الصورة أوتوماتيك أول ما يوصل ملفها.
  */
+
+import { ACTIVITY_TEXT } from './activities-text.js';
 
 export const FAMILIES = [
   { key: 'balance', label: 'توازن' },
@@ -48,268 +51,35 @@ export function activityVideo(a) {
   return null;
 }
 
-export const ACTIVITIES = [
 
-  {
-    id: 1, title: "المشي على الخط", family: 'balance', goal: "تحسين التوازن وتوزيع الوزن",
-    video: './media/walking.mp4', videoCover: './media/walking.jpg',
-    ageMin: 3, ageMax: 5, tools: "شريط لاصق طويل على الأرض",
-    time: "—", estimated: false,
-    steps: ["يمشي الأطفال على الشريط بخطوة بطيئة والذراعان مفتوحتان.", "ثم بخطوة عادية.", "ثم يمشي كل طفل مع حمل كيس خفيف."],
-    safety: "بلا عوائق في المسار، والمسافة بين الأطفال لا تقل عن مترين.",
-    evaluate: "هل يبقى الطفل على الشريط معظم الخطوة؟ وهل يستخدم ذراعيه بتوازن؟",
-    progression: "شريط أضيق، ثم مشي إلى الخلف في الشريط الأوسع للأكبر سنًا.",
-    pages: "٨٤ (الخطة الأولى)، ٨١ (الجدول)", source: "كتاب: نص كامل",
-    status: 'complete',
-    image: {file: "cards/card-01.jpg", figure: "ص٨٤-٣", status: "ready", note: "مكبّرة ٢٫٥× من ٤٧٨px"}
-  },
-  {
-    id: 2, title: "الجسر المتحرك", family: 'balance', goal: "توازن وثبات الجذع",
-    ageMin: 4, ageMax: 6, tools: "لوح خشبي عريض منخفض",
-    time: "١٠–١٥ دقيقة", estimated: true,
-    steps: ["تقول المعلمة: «هذا جسر فوق النهر، نعبره إلى الضفة الثانية»، ويقف الأطفال في صف بمسافة مترين بين كل طفل والذي يليه.", "يعبر الطفل اللوح بخطوة بطيئة والذراعان مفتوحتان إلى الجانبين، والمعلمة واقفة عند طرف اللوح.", "بعد إتقان العبور البطيء يعبر الطفل بخطوة عادية، ثم بخطوة أسرع قليلًا.", "درجة أصعب: يقف الطفل في منتصف اللوح ويعدّ إلى ثلاث ثم يكمل العبور (بلا ثبات طويل)."],
-    safety: "ارتفاع لا يزيد على ١٠ سم",
-    evaluate: "هل يعبر الطفل دون أن ينزل عن اللوح؟ وهل يستخدم ذراعيه في التوازن؟ وهل يثبت في المنتصف ثلاث ثوانٍ أم يفقد التوازن؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-02.jpg", figure: "ص٨٥-١", status: "ready", note: "مقصوصة من صورة مزدوجة"}
-  },
-  {
-    id: 3, title: "القطط والكلاب", family: 'core', goal: "تقوية الجذع والكتفين",
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["يقف الأطفال على أربع (اليدان والركبتان) في مساحة متساوية بينهم.", "«القطة تمشي»: زحف على أربع بخطوات صغيرة، والمعلمة تعدّ إلى خمس ثم ترتاح المجموعة.", "«الكلب يرفع ذيله»: يرفع كل طفل قدمًا واحدة ببطء ويعيدها، ثم القدم الأخرى.", "ثم ترفع اليد اليمنى ثم اليسرى، وللأكبر سنًا يد وقدم معًا، مع الرجوع إلى الوقوف على أربع بين كل محاولة."],
-    safety: "لا يُطلب ثبات طويل على اليدين",
-    evaluate: "هل يبقى الظهر مستويًا عند رفع الطرف؟ وهل يميل الطفل إلى الجانب؟ وهل يرفع يدًا واحدة دون أن يسقط؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-03.jpg", figure: "ص٨٤-٤", status: "weak", note: "دقة أصلية ٤١٩px مكبّرة ٢٫٩×"}
-  },
-  {
-    id: 4, title: "حمل الكيس المتوازن", family: 'balance', goal: "استقامة الجذع",
-    ageMin: 4, ageMax: 6, tools: "كيس رمل خفيف على الرأس",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["يضع كل طفل كيس الرمل على رأسه بمساعدة المعلمة، ويقف مستقيمًا.", "يمشي مسافة قصيرة (٢–٣ أمتار) ذهابًا وعودة بخطوة هادئة.", "يقف في نهاية المسافة ويعدّ إلى ثلاث ثم يرفع الكيس بيده ويعيده.", "درجة أصعب: المشي بين خطين متوازيين، ثم الوقوف على قدم واحدة بلا كيس كتمرين انتقالي."],
-    safety: "وزن خفيف جدًا، ومسافة قصيرة",
-    evaluate: "هل يسقط الكيس؟ وهل ينظر إلى الأرض أم إلى الأمام؟ وهل يستقيم جذعه أم يميل إلى الجانب؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-04.jpg", figure: "ص ٨٥ (صورة مؤقتة)", status: "temp", note: "طفلة تمشي على عارضة توازن — أقرب شكل للتوازن في الكتاب"}
-  },
-  {
-    id: 5, title: "العبور بين الحلقات", family: 'feet', goal: "تحكم في القدمين",
-    ageMin: 3, ageMax: 6, tools: "حلقات بلاستيكية",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["تُرتب الحلقات على الأرض بمسافة قدم تقريبًا بين كل حلقة والتي تليها.", "يمشي الطفل ويضع قدمًا واحدة في كل حلقة بخطوة هادئة.", "ثم يعيد العبور بقفز خفيف من حلقة إلى حلقة، بلا قفز متكرر على سطح صلب.", "درجة أصعب: حلقات أبعد قليلًا، ثم ترتيب متعرج."],
-    safety: "ثبات الحلقات على الأرض، ومسافة قصيرة",
-    evaluate: "هل يضع قدمًا واحدة في كل حلقة؟ وهل ينظر إلى قدميه؟ وهل يتعثر عند القفز؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-05.jpg", figure: "ص٨٤-١", status: "ready", note: "مقصوصة من صورة مزدوجة"}
-  },
-  {
-    id: 6, title: "رمي الكرة في السلة", family: 'core', goal: "قوة الذراعين والجذع",
-    ageMin: 4, ageMax: 6, tools: "كرة خفيفة وسلة منخفضة",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["يقف الطفل على خط قصير أمام السلة المنخفضة.", "يرمي الكرة بكلتا يديه من أسفل، ثم يذهب ليأخذها ويعود إلى الخط.", "ثم يرمي بيد واحدة، ثم بيده الأخرى بالتناوب.", "درجة أصعب: خط أبعد قليلًا أو هدف أضيق، وليس كرة أصغر إلا للأكبر سنًا."],
-    safety: "مسافة قصيرة، وبلا تنافس شديد",
-    evaluate: "هل يرمي بكلتا اليدين أم بيد واحدة؟ وهل يمد ذراعيه أم يرفع كتفيه؟ وهل ينجح في المحاولة الأولى على الأقل؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-06.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة"}
-  },
-  {
-    id: 7, title: "السحب بالحبل (صندوق خفيف)", family: 'core', goal: "قوة الظهر والذراعين",
-    ageMin: 5, ageMax: 6, tools: "حبل سميك وصندوق خفيف",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["يُربط الحبل بصندوق خفيف (فارغ أو فيه أشياء خفيفة)، ويُمد الحبل على الأرض.", "يقف الطفل على مسافة ويمسك طرف الحبل بيديه الاثنتين، ويسحب الصندوق نحوه بخطوة إلى الخلف.", "تُعيد المعلمة الصندوق إلى مكانه بعد كل محاولة، ويتبادل الأطفال الأدوار حتى يشارك الجميع.", "درجة أصعب: صندوق أثقل قليلًا، أو مسافة أطول."],
-    safety: "بلا شد عنيف، وبلا جذب طفل لطفل",
-    evaluate: "هل يسحب الطفل بذراعيه أم بجذعه؟ وهل يبقى واقفًا بلا تصلب؟ وهل يشارك بحماس دون تنافس يُحرج أحدًا؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-07.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "نشاط جماعي بأذرع مرفوعة — صورة مؤقتة، تُستبدل بصورة السحب بالحبل"}
-  },
-  {
-    id: 8, title: "الوقوف على قدم واحدة", family: 'balance', goal: "توازن",
-    video: './media/standing.mp4', videoCover: './media/standing.jpg',
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["يقف الأطفال في مساحة متساوية، ويقف كل طفل على قدم واحدة والذراعان مفتوحتان.", "تعدّ المعلمة إلى ثلاث، ثم إلى خمس عند الإتقان، ثم يبدّل الطفل قدمه.", "للأصغر سنًا يقف الطفل قريبًا من الحائط ويسمح له بلمسه عند الحاجة.", "درجة أصعب: إغلاق العينين لحظات، أو الوقوف على قدم واحدة مع رفع الذراعين إلى أعلى."],
-    safety: "قرب الحائط للأصغر سنًا",
-    evaluate: "كم ثانية يثبت؟ وهل يفتح ذراعيه؟ وهل يميل إلى الجانب أو يهبط بالقدم الأخرى فورًا؟",
-    progression: "",
-    pages: "٨١", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-08.jpg", figure: "ص٨٠-١", status: "needs_replacement", note: "الصورة توازن على قرص دوّار لا وقوف على قدم واحدة"}
-  },
-  {
-    id: 9, title: "القصة الحركية", family: 'feet', goal: "تجميع الحركة والتخيل واللغة في نشاط واحد، وخدمة هدف قوّامي: وقوف متزن، ثبات جذع، توزيع وزن، تحكم في القدم",
-    ageMin: 4, ageMax: 6, tools: "صور أو عرائس للبط وحدة، ولوح منخفض",
-    time: "—", estimated: false,
-    steps: ["تُروى قصة قصيرة ويؤدي الطفل حركاتها مع الراوي.", "مثال الكتاب: «البطة الصغيرة أرادت أن تعبر الجسر لترى البحيرة»؛ يعبر الأطفال الجسر واحدًا واحدًا مع ترديد: «أرفع رأسي، وأنظر أمامي، وأوزع وزني على قدمي».", "ثم تنزل البطة وتجلس متربعة وتستريح."],
-    safety: "مسافة، ولوح منخفض، ومشرفة عند اللوح.",
-    evaluate: "من يعبر دون أن ينظر إلى قدميه؟ ومن يستخدم ذراعيه؟",
-    progression: "يُفضَّل أن تكون القصة من بيئة الطفل، وأن تُختار حركاتها لتخدم هدفًا قوّاميًا.",
-    pages: "٨٢، ٨٥ (الخطة الثالثة)", source: "كتاب: نص كامل",
-    status: 'complete',
-    image: {file: "cards/card-09.jpg", figure: "ص٨٢-١", status: "weak", note: "دقة أصلية ٤١٨px مكبّرة ٢٫٩×"}
-  },
-  {
-    id: 10, title: "يوغا الأطفال المبسطة", family: 'coord', goal: "تحكم في الجسم وتهدئة",
-    ageMin: 4, ageMax: 6, tools: "سجادة",
-    time: "١٠ دقائق", estimated: true,
-    steps: ["أوضاع بسيطة تشبه أشكالًا مألوفة: الشجرة (وقوف على قدم واحدة والذراعان كالأغصان)، والقطة (على أربع مع تقويس الظهر ورفعه)، والفراشة (جلوس مع فتح الركبتين).", "مع كل وضع تنفس هادئ قصير، وبلا ثبات طويل في وضع واحد.", "ينتقل الأطفال بين الأوضاع ببطء، وتختم المعلمة بالجلوس المتربع وتنفس هادئ."],
-    safety: "بلا أوضاع ثابتة طويلة أو مرونة زائدة",
-    evaluate: "هل يبقى في الوضع ثوانٍ معدودة ثم ينتقل؟ وهل يتنفس بهدوء؟ وهل يحتاج تذكيرًا متكررًا بالتنفس؟",
-    progression: "",
-    pages: "٨١–٨٢", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-10.jpg", figure: "ص٨٢-٢", status: "ready", note: ""}
-  },
-  {
-    id: 11, title: "الممر الحركي", family: 'coord', goal: "كل الأهداف مجتمعة",
-    video: './media/walking.mp4', videoCover: './media/walking.jpg',
-    ageMin: 4, ageMax: 6, tools: "عوائق لينة",
-    time: "١٥ دقيقة", estimated: true,
-    steps: ["حلقات للعبور، ثم لوح للتوازن، ثم حبل مشدود على الأرض للمشي عليه، ثم سلة للرمي، ثم عائق منخفض للزحف.", "تُرتب العوائق من الأسهل إلى الأصعب، ويُشرح الممر كله قبل بدء أول طفل.", "يمر الطفل بالممر مرة واحدة ثم يعود إلى آخر الصف، وتُعاد الدورة ثلاث مرات.", "تقف المعلمة عند العائق الأخير، وتُعاد مراجعة الأمان بين كل دورة."],
-    safety: "ارتفاع منخفض، وشرح السلامة قبل البدء، ووقوف شخص بجانب العائق الأخير",
-    evaluate: "في أي عائق يتعثر الطفل أو يتوقف؟ وهل يعيد الممر بحماس؟ وهل يحتاج مساعدة في عائق واحد بعينه؟",
-    progression: "",
-    pages: "٨١، ٨٣", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-11.jpg", figure: "ص٨٣-١", status: "ready", note: "داخل الرسم كلمات إنجليزية مطبوعة"}
-  },
-  {
-    id: 12, title: "الأشجار الطويلة", family: 'balance', goal: "استقامة الجذع وتوزيع الوزن",
-    video: './media/standing.mp4', videoCover: './media/standing.jpg',
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "دقيقة واحدة", estimated: false,
-    steps: ["يقف الأطفال في مساحة متساوية ويشدون أذرعهم إلى أعلى كأنهم أشجار طويلة.", "تعدّ المعلمة إلى ثلاث وهم واقفون، ثم يقولون «الريح تمر من فوقنا» فيرتخون قليلًا ويعودون."],
-    safety: "مساحة كافية، وبلا عوائق",
-    evaluate: "هل يستقيم ظهره مع رفع الذراعين؟ وهل يرفع كتفيه إلى أذنيه؟ وهل يبقى وزنه على القدمين بالتساوي؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-12.jpg", figure: "ص٨٤-٢", status: "ready", note: ""}
-  },
-  {
-    id: 13, title: "المشي على الحبل", family: 'balance', goal: "التوازن والتحكم",
-    video: './media/walking.mp4', videoCover: './media/walking.jpg',
-    ageMin: 3, ageMax: 6, tools: "خط مرسوم أو حبل",
-    time: "دقيقتان", estimated: false,
-    steps: ["يُرسم خط على الأرض أو يُمد حبل ملتصق بها.", "يمشي الطفل على الخط قدمًا أمام قدم بخطوة بطيئة والذراعان مفتوحان."],
-    safety: "حبل ملتصق بالأرض لا مرتفع",
-    evaluate: "هل يخرج عن الخط؟ وهل ينظر إلى قدميه أم إلى الأمام؟ وهل يستخدم ذراعيه؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-13.jpg", figure: "ص٨٤-٣", status: "dup", note: "نفس شكل البطاقة ١"}
-  },
-  {
-    id: 14, title: "الطائر", family: 'balance', goal: "التوازن الثابت",
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "دقيقة واحدة", estimated: false,
-    steps: ["يقف الطفل على قدم واحدة ويفتح ذراعيه كجناحين.", "تعدّ المعلمة إلى ثلاث، ثم يبدّل الطفل قدمه."],
-    safety: "قرب الحائط للأصغر",
-    evaluate: "كم يثبت؟ وهل يفتح ذراعيه أم يضمهما؟ وهل يميل جذعه إلى الجانب؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-14.jpg", figure: "ص ٨٠ (صورة مؤقتة)", status: "temp", note: "أطفال على وسائد توازن بقدم واحدة — أقرب شكل للوقوف على قدم واحدة"}
-  },
-  {
-    id: 15, title: "القطة النائمة", family: 'core', goal: "تقوية عضلات الجذع والكتفين والتحكم في الوضع",
-    ageMin: 3, ageMax: 5, tools: "بلا أدوات",
-    time: "دقيقتان (جدول ص ٨٧)", estimated: false,
-    steps: ["يقف الأطفال على أربع (اليدان والركبتان).", "ثم يرفع كل طفل يدًا واحدة ببطء ويعيدها.", "ثم قدمًا واحدة، ثم يدًا وقدمًا معًا.", "ثم ثلاثًا ويعيدها، ثم يرفع يدًا وقدمًا معًا قبل الخامسة."],
-    safety: "توزيع الأطفال في مساحة متساوية، ولا يُطلب من الطفل الثبات على اليدين وحدهما، ولا يُترك الطفل يرفع يدًا وقدمًا قبل الخامسة.",
-    evaluate: "هل يحافظ الطفل على ظهر مستقيم عند الرفع؟ وهل يميل إلى الجانب؟",
-    progression: "—",
-    pages: "٨٤–٨٥ (الخطة الثانية)، ٨٧ (الجدول)", source: "كتاب: نص كامل",
-    status: 'complete',
-    image: {file: "cards/card-15.jpg", figure: "ص٨٤-٤", status: "dup", note: "نفس شكل ٣ + دقة ضعيفة"}
-  },
-  {
-    id: 16, title: "الدبكة الخفيفة", family: 'feet', goal: "التحكم في القدم والتآزر",
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "دقيقتان", estimated: false,
-    steps: ["تقف المعلمة أمام الأطفال وتصفق بإيقاع منتظم.", "يخطو الأطفال خطوات منتظمة على الإيقاع، ثم تتغير السرعة قليلًا مع بقاء الخطوة منتظمة."],
-    safety: "مساحة كافية، وبلا تنافس",
-    evaluate: "هل يحافظ على الإيقاع؟ وهل خطواته منتظمة أم عشوائية؟ وهل يتعثر عند تسريع الإيقاع؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-16.jpg", figure: "ص٨٢-١", status: "dup", note: "نفس شكل ٩ + دقة ضعيفة"}
-  },
-  {
-    id: 17, title: "حمل الوسادة", family: 'core', goal: "استقامة الرقبة والجذع",
-    ageMin: 3, ageMax: 6, tools: "وسادة خفيفة",
-    time: "دقيقة واحدة", estimated: false,
-    steps: ["يضع الطفل وسادة خفيفة على رأسه ويقف مستقيمًا.", "يمشي خطوات قصيرة إلى الأمام ثم يعود، بلا جري."],
-    safety: "وسادة خفيفة جدًا، ومسافة قصيرة",
-    evaluate: "هل يسقط الوسادة؟ وهل يرفع رأسه أم يخفضه؟ وهل يستقيم جذعه؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-17.jpg", figure: "ص ٨٣ (صورة مؤقتة)", status: "temp", note: "رسم ساحة الحركة والتوازن — صورة مؤقتة، تُستبدل بصورة حمل الوسادة"}
-  },
-  {
-    id: 18, title: "القفز بين الحلقات", family: 'balance', goal: "قوة الساق والتوازن",
-    ageMin: 3, ageMax: 6, tools: "حلقات",
-    time: "دقيقتان", estimated: false,
-    steps: ["تُرتب ثلاث إلى خمس حلقات على الأرض بمسافة قصيرة.", "يقفز الطفل من حلقة إلى حلقة قفزًا خفيفًا بهبوط متزن على القدمين."],
-    safety: "قفز على الأرض، وبلا ارتفاع",
-    evaluate: "هل يهبط على قدم واحدة بثقل؟ وهل يفقد توازنه عند الهبوط؟ وهل ينظر إلى الحلقات؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-18.jpg", figure: "ص١٠١-١", status: "needs_replacement", note: "صورة مولّدة صناعيًا لا من الكتاب"}
-  },
-  {
-    id: 19, title: "الكرة الهادئة", family: 'core', goal: "التحكم في الجذع عند الانحناء",
-    ageMin: 3, ageMax: 6, tools: "كرة",
-    time: "دقيقتان", estimated: false,
-    steps: ["يدحرج الطفل الكرة إلى الأمام بيده وهو واقف، ثم يمشي إليها.", "ثم ينحني لأخذها من الأرض مع ثني الركبتين لا الظهر، ويعيد الدحرجة."],
-    safety: "مساحة كافية، وبلا رمي",
-    evaluate: "هل ينحني بظهره أم يثني ركبتيه؟ وهل يحافظ على توازنه عند الالتقاط؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    video: './media/bending.mp4', videoCover: './media/bending.jpg',
-    image: {file: "cards/card-19.jpg", figure: "ص١٢٣-١", status: "weak", note: "مقصوصة من لوحة العادات: الانحناء الصحيح والخطأ"}
-  },
-  {
-    id: 20, title: "الصنم والريح", family: 'coord', goal: "الوعي بالوضع والاسترخاء",
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "دقيقة واحدة", estimated: false,
-    steps: ["يقف الأطفال ثابتين كالصنم عند قول «صنم»، ثم يرتخون ويتحركون كالريح عند قول «ريح».", "تتناوب المعلمة بين الكلمتين بفواصل قصيرة."],
-    safety: "مساحة كافية، وبلا ملامسة بين الأطفال",
-    evaluate: "هل يجد الوضع المستقر عند «صنم»؟ وهل يسترخي فعلًا عند «ريح» أم يبقى مشدودًا؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-20.jpg", figure: "ص٨٢-٢", status: "dup", note: "نفس شكل البطاقة ١٠"}
-  },
-  {
-    id: 21, title: "ظلي واقف", family: 'coord', goal: "تصحيح الوضع وتوعيته",
-    video: './media/standing.mp4', videoCover: './media/standing.jpg',
-    ageMin: 3, ageMax: 6, tools: "بلا أدوات",
-    time: "دقيقة واحدة", estimated: false,
-    steps: ["يقف الطفل بظهره قريبًا من حائط مستوٍ، وقدماه بعيدتان قليلًا عن الحائط، وينظر إلى الأمام.", "تُلاحظ ثلاثة أمور: هل يلامس الحائط برأسه وأعلى ظهره وأردافه؟ وهل هناك فراغ كبير بين أسفل الظهر والحائط؟ وهل الكتفان في مستوى واحد؟"],
-    safety: "حائط مستوٍ، وبلا تزاحم",
-    evaluate: "هل يلامس الحائط برأسه وأعلى ظهره وأردافه؟ وهل الكتفان في مستوى واحد؟ وهل يظهر الفرق بين وضعه المريح ووضعه المصحح؟",
-    progression: "",
-    pages: "٨٧", source: "كتاب + استكمال ◆",
-    status: 'complete',
-    image: {file: "cards/card-21.jpg", figure: "ص ٨٤ (صورة مؤقتة)", status: "temp", note: "طفل يمشي على خط بذراعين مفتوحتين — صورة مؤقتة، تُستبدل بصورة الظل الواقف"}
-  },
+
+/* البيانات البنيوية لكل نشاط: العائلة، الأعمار، المصدر، الصورة، الفيديو.
+   النصوص (العنوان/الهدف/الخطوات/الأمان/التقويم/التدرج/الزمن/الأدوات) في activities-text.js. */
+const ACTIVITY_META = [
+  {"id": 1, "family": "balance", "video": "./media/walking.mp4", "videoCover": "./media/walking.jpg", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤ (الخطة الأولى)، ٨١ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-01.jpg", "figure": "ص٨٤-٣", "status": "ready", "note": "مكبّرة ٢٫٥× من ٤٧٨px"}},
+  {"id": 2, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-02.jpg", "figure": "ص٨٥-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
+  {"id": 3, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-03.jpg", "figure": "ص٨٤-٤", "status": "weak", "note": "دقة أصلية ٤١٩px مكبّرة ٢٫٩×"}},
+  {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-04.jpg", "figure": "ص ٨٥ (صورة مؤقتة)", "status": "temp", "note": "طفلة تمشي على عارضة توازن — أقرب شكل للتوازن في الكتاب"}},
+  {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-05.jpg", "figure": "ص٨٤-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
+  {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-06.jpg", "figure": "ص ٨٤ (صورة مؤقتة)", "status": "temp", "note": "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة"}},
+  {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-07.jpg", "figure": "ص ٨٤ (صورة مؤقتة)", "status": "temp", "note": "نشاط جماعي بأذرع مرفوعة — صورة مؤقتة، تُستبدل بصورة السحب بالحبل"}},
+  {"id": 8, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-08.jpg", "figure": "ص٨٠-١", "status": "needs_replacement", "note": "الصورة توازن على قرص دوّار لا وقوف على قدم واحدة"}},
+  {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٨٢، ٨٥ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-09.jpg", "figure": "ص٨٢-١", "status": "weak", "note": "دقة أصلية ٤١٨px مكبّرة ٢٫٩×"}},
+  {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١–٨٢", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-10.jpg", "figure": "ص٨٢-٢", "status": "ready", "note": ""}},
+  {"id": 11, "family": "coord", "video": "./media/walking.mp4", "videoCover": "./media/walking.jpg", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١، ٨٣", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-11.jpg", "figure": "ص٨٣-١", "status": "ready", "note": "داخل الرسم كلمات إنجليزية مطبوعة"}},
+  {"id": 12, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-12.jpg", "figure": "ص٨٤-٢", "status": "ready", "note": ""}},
+  {"id": 13, "family": "balance", "video": "./media/walking.mp4", "videoCover": "./media/walking.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13.jpg", "figure": "ص٨٤-٣", "status": "dup", "note": "نفس شكل البطاقة ١"}},
+  {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-14.jpg", "figure": "ص ٨٠ (صورة مؤقتة)", "status": "temp", "note": "أطفال على وسائد توازن بقدم واحدة — أقرب شكل للوقوف على قدم واحدة"}},
+  {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤–٨٥ (الخطة الثانية)، ٨٧ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-15.jpg", "figure": "ص٨٤-٤", "status": "dup", "note": "نفس شكل ٣ + دقة ضعيفة"}},
+  {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-16.jpg", "figure": "ص٨٢-١", "status": "dup", "note": "نفس شكل ٩ + دقة ضعيفة"}},
+  {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-17.jpg", "figure": "ص ٨٣ (صورة مؤقتة)", "status": "temp", "note": "رسم ساحة الحركة والتوازن — صورة مؤقتة، تُستبدل بصورة حمل الوسادة"}},
+  {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-18.jpg", "figure": "ص١٠١-١", "status": "needs_replacement", "note": "صورة مولّدة صناعيًا لا من الكتاب"}},
+  {"id": 19, "family": "core", "video": "./media/bending.mp4", "videoCover": "./media/bending.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-19.jpg", "figure": "ص١٢٣-١", "status": "weak", "note": "مقصوصة من لوحة العادات: الانحناء الصحيح والخطأ"}},
+  {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-20.jpg", "figure": "ص٨٢-٢", "status": "dup", "note": "نفس شكل البطاقة ١٠"}},
+  {"id": 21, "family": "coord", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-21.jpg", "figure": "ص ٨٤ (صورة مؤقتة)", "status": "temp", "note": "طفل يمشي على خط بذراعين مفتوحتين — صورة مؤقتة، تُستبدل بصورة الظل الواقف"}}
 ];
+
+export const ACTIVITIES = ACTIVITY_META.map(a => ({ ...a, ...(ACTIVITY_TEXT[a.id] || {}) }));
 
 export const STATUS_LABEL = {
   complete: { text: 'كاملة', cls: 'badge--ok' },

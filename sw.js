@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v58';
+const CACHE_VERSION = 'posture-lab-v59';
 
 const PRECACHE = [
   './',
@@ -43,6 +43,7 @@ const PRECACHE = [
   './assets/js/data/lesson-text.js',
   './assets/js/data/backmatter.js',
   './assets/js/data/activities.js',
+  './assets/js/data/activities-text.js',
   './assets/js/data/questions.js',
   './assets/js/data/questions-unit1.js',
   './assets/js/data/questions-unit2.js',
@@ -52,12 +53,10 @@ const PRECACHE = [
   './assets/js/data/questions-unit6.js',
   './assets/js/data/local-repo.js',
   './assets/js/data/supabase-repo.js',
-  './assets/fonts/plex-400-arabic.woff2',
-  './assets/fonts/plex-500-arabic.woff2',
-  './assets/fonts/plex-600-arabic.woff2',
-  './assets/fonts/plex-700-arabic.woff2',
-  './assets/fonts/kufi-700-arabic.woff2',
-  './assets/fonts/plex-400-latin.woff2',
+  './assets/fonts/naskh-arabic.woff2',
+  './assets/fonts/naskh-latin.woff2',
+  './assets/fonts/digits-am-400.woff2',
+  './assets/fonts/digits-am-700.woff2',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',
@@ -143,6 +142,26 @@ self.addEventListener('fetch', event => {
     }
     event.respondWith(
       caches.match('./index.html').then(hit => hit || fetch(req).catch(() => caches.match('./')))
+    );
+    return;
+  }
+
+  // نصوص الأنشطة: الشبكة الأول، والكاش بديل بلا شبكة.
+  // كده تعديل صياغة أي نشاط في activities-text.js يظهر من غير بناء جديد ولا رفع رقم نسخة.
+  if (url.pathname.endsWith('/assets/js/data/activities-text.js')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-store' })
+        .then(res => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_VERSION).then(c => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(hit => hit || new Response(
+          'export const ACTIVITY_TEXT = {};',
+          { headers: { 'Content-Type': 'text/javascript; charset=utf-8' } }
+        )))
     );
     return;
   }
