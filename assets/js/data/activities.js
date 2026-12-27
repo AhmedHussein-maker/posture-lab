@@ -25,6 +25,28 @@ export const FAMILIES = [
 /* ملفات الصور الموجودة فعليًا في مجلد cards/ (مأخوذة من قائمة المجلد). */
 export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13.jpg", "card-15.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20.jpg"]);
 
+/* فيديو النشاط: يُملأ أول ما يوصل فيديو خاص بالنشاط من وكيل الفيديوهات.
+   المفتاح = رقم النشاط، والقيمة = ملف الفيديو وغلافه (صورة من أول فريم) ومدته بالثواني.
+   الفيديوهات تُحفظ في كاش المتصفح أول ما تتفرج عليها، مش مع تثبيت التطبيق (حجم أخف).
+   التركيب: node tools/install-activity-video.mjs <رقم النشاط> <مسار الفيديو> */
+export const ACTIVITY_VIDEOS = {
+  // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
+};
+
+/** فيديو النشاط الفعلي: الخاص بيه لو وصل، وإلا الفيديو القديم المشترك لو موجود. */
+export function activityVideo(a) {
+  const own = ACTIVITY_VIDEOS[a.id];
+  if (own && own.file) return own;
+  if (a.video) {
+    return {
+      file: String(a.video).replace(/^\.\//, ''),
+      cover: a.videoCover ? String(a.videoCover).replace(/^\.\//, '') : '',
+      seconds: 0
+    };
+  }
+  return null;
+}
+
 export const ACTIVITIES = [
 
   {

@@ -13,14 +13,23 @@ function mediaFor(a) {
     : (img.status === 'ready'
         ? `صورة الكتاب جاهزة في ملفات المحتوى (${file}) — تُدمج أول ما يوصل الملف`
         : (img.suggestion ? `الصورة المقترحة: ${String(img.suggestion).split(' — ')[0]}` : 'مكان محجوز لصورة الحركة'));
-  if (a.video) {
-    return { cover: a.videoCover || null, video: a.video, portrait: true, title: `${a.title} — فيديو الحركة`, page: '', badge: 'فيديو', note: 'فيديو قصير يوضح الحركة. يعمل أوفلاين بعد أول فتح.' };
+  const vid = activityVideo(a);
+  if (vid) {
+    return {
+      cover: vid.cover ? './' + vid.cover : null,
+      video: './' + vid.file,
+      portrait: true,
+      title: `${a.title} — فيديو الحركة`,
+      page: '',
+      badge: 'فيديو',
+      note: 'فيديو قصير يوضح الحركة. يعمل أوفلاين بعد أول مشاهدة.'
+    };
   }
   return { cover: hasFile ? './' + file : null, video: null, title: a.title, page: img.figure || '', badge, note };
 }
 
 import { store } from '../store.js';
-import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus, CARD_IMAGE_FILES } from '../data/activities.js';
+import { ACTIVITIES, FAMILIES, AGE_BANDS, STATUS_LABEL, getActivity, familyLabel, countByStatus, CARD_IMAGE_FILES, activityVideo } from '../data/activities.js';
 
 const bankState = { q: '', family: 'all', age: 'all' };
 
@@ -182,7 +191,7 @@ export function activityScreen(id) {
         <div class="card__title" style="margin:0;font-size:1.25rem" data-ar-content dir="rtl">${esc(a.goal)}</div>
         <div class="act-detail__grid">
           <div class="field"><div class="field__k">العمر الأنسب</div><div class="field__v">${pr(ar(a.ageMin) + "–" + ar(a.ageMax))} سنوات</div></div>
-          ${a.time && a.time !== '—' ? `<div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v" data-ar-content dir="rtl">${esc(pr(a.time))}</div></div>` : ''}
+          <div class="field"><div class="field__k">الزمن${a.estimated ? '*' : ''}</div><div class="field__v"${a.time && a.time !== '—' ? ' data-ar-content dir="rtl"' : ''}>${a.time && a.time !== '—' ? esc(pr(a.time)) : 'غير محدد'}</div></div>
           <div class="field" style="grid-column:1 / -1"><div class="field__k">الأدوات</div><div class="field__v" data-ar-content dir="rtl">${esc(a.tools)}</div></div>
         </div>
       </div>
@@ -191,7 +200,9 @@ export function activityScreen(id) {
       ${steps}
       ${safety}
       ${evaluate}
-      ${a.progression ? `<div class="block"><div class="block__k">التدرج</div><p class="block__v" data-ar-content dir="rtl">${esc(a.progression)}</p></div>` : ''}
+      <div class="block"><div class="block__k">التدرج</div>${a.progression
+        ? `<p class="block__v" data-ar-content dir="rtl">${esc(a.progression)}</p>`
+        : `<p class="block__v">لا تدرج خاص بالكتاب لهذه البطاقة — استخدمي المداخل الأربعة تحت: الأداة · المسافة · الزمن · القاعدة.</p>`}</div>
 
       <div class="callout">
         <div class="callout__label">عدّل النشاط بأربعة مداخل</div>
