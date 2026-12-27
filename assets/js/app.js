@@ -187,6 +187,14 @@ async function boot() {
       location.reload();
     });
 
+    // تخزين دائم: من غير كده المتصفح ممكن يمسح كاش التطبيق لو المساحة ضاقت،
+    // والدكتور يلاقي التطبيق فاضي أوفلاين. الطلب ده بيتم تجاهله لو المتصفح رفض.
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persisted()
+        .then(p => (p ? null : navigator.storage.persist()))
+        .catch(() => {});
+    }
+
     window.addEventListener('load', async () => {
       try {
         const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
