@@ -95,6 +95,11 @@ function renderAppbar(screen) {
   const back = a.back ? `<a class="icon-btn" href="${a.back}" aria-label="رجوع">${icon('chevronRight', 20)}</a>` : '';
   const logo = a.logo ? `<div class="appbar__logo">${esc(a.logo)}</div>` : '';
   const langBtn = `<button class="icon-btn lang-btn" data-action="toggle-lang" aria-label="Language">${store.lang() === 'en' ? 'ع' : 'EN'}</button>`;
+  // مدخل الإعدادات ظاهر في شريط كل الشاشات: مكان تغيير اللون واللغة لازم يتلاقى بسهولة.
+  const here = location.hash.replace(/^#/, '') || '/';
+  const gear = (here !== '/settings' && here !== '/consent' && !screen.hideChrome)
+    ? `<a class="icon-btn" href="#/settings" aria-label="الإعدادات" title="الإعدادات">${icon('gear', 20)}</a>`
+    : '';
   const actions = (a.actions || []).map(x => {
     if (x.text) return `<span class="${x.cls || 'chip chip--sm'}" ${x.id ? `id="${x.id}"` : ''}>${esc(x.text)}</span>`;
     return `<button class="icon-btn ${x.on ? 'is-on' : ''}" data-action="${x.action}" aria-label="${esc(x.label || '')}">${icon(x.icon, 20)}</button>`;
@@ -103,7 +108,7 @@ function renderAppbar(screen) {
   bar.innerHTML = `${back}${logo}<div class="appbar__titles">
       <div class="appbar__title"${a.titleAr ? ' data-ar-content dir="rtl"' : ''}>${esc(a.title || '')}</div>
       ${a.sub ? `<div class="appbar__sub"${a.subAr ? ' data-ar-content dir="rtl"' : ''}>${esc(a.sub)}</div>` : ''}
-    </div><div class="appbar__actions">${actions}${langBtn}</div>`;
+    </div><div class="appbar__actions">${gear}${actions}${langBtn}</div>`;
 
   const langEl = bar.querySelector('[data-action="toggle-lang"]');
   if (langEl) langEl.addEventListener('click', async () => {

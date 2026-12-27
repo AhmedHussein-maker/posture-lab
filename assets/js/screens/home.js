@@ -4,6 +4,21 @@ import { store, overallPercent, completedCount, totalLessons } from '../store.js
 import { META, UNITS, getUnit, BOOK_QUOTES, readingMinutes } from '../data/curriculum.js';
 import { ACTIVITIES } from '../data/activities.js';
 
+const ACCENT_DOTS = [
+  { key: 'blue', label: 'أزرق' },
+  { key: 'green', label: 'أخضر' },
+  { key: 'red', label: 'أحمر' }
+];
+/** شريط الألوان: تلات دواير بلون التطبيق، فوق بعض، ثابتة على جنب الرئيسية. */
+function colorRail() {
+  const cur = store.accent();
+  return `<div class="color-rail" role="group" aria-label="لون التطبيق">
+    ${ACCENT_DOTS.map(d => `<button type="button" class="color-rail__dot sw--${d.key} ${cur === d.key ? 'is-on' : ''}"
+      data-rail-accent="${d.key}" aria-label="${d.label}" aria-pressed="${cur === d.key ? 'true' : 'false'}"
+      title="${d.label}">${icon('check', 18)}</button>`).join('')}
+  </div>`;
+}
+
 export function homeScreen() {
   const s = store.get();
   const { unitId, lesson } = store.lastLesson();
@@ -72,6 +87,11 @@ export function homeScreen() {
           <span class="tool__title">الخطة الأسبوعية</span>
           <span class="tool__sub">${ar(14)} أسبوعًا · توزيع المقرر</span>
         </a>
+        <a class="tool" href="#/settings" style="grid-column:1 / -1">
+          <span class="tool__icon">${icon('gear', 19)}</span>
+          <span class="tool__title">الإعدادات</span>
+          <span class="tool__sub">لون التطبيق · اللغة · نسبة النجاح</span>
+        </a>
       </div>
 
       <div class="quote">
@@ -80,7 +100,30 @@ export function homeScreen() {
       </div>
 
       <p class="note note--center">المصدر: ${esc(META.source)}</p>
+
+      ${colorRail()}
     `,
-    mount() {}
+    mount(root) {
+      // شريط الألوان ثابت على جنب الشاشة: نجيب مساحة له في المحتوى عشان ما يغطّيش الكروت.
+      // بننقله لـbody عشان يبقى ثابت بالنسبة للشاشة (جوه شاشة متحركة الـfixed بيتعلق بيها).
+      const railEl = root.querySelector('.color-rail');
+      if (railEl) document.body.appendChild(railEl);
+      document.body.classList.add('rail-on');
+      (railEl || root).querySelectorAll('[data-rail-accent]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          await store.setAccent(btn.dataset.railAccent);
+          if (window.applyThemeNow) window.applyThemeNow();
+          (railEl || root).querySelectorAll('[data-rail-accent]').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('is-on', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        });
+      });
+    },
+    cleanup() {
+      document.body.classList.remove('rail-on');
+      document.querySelectorAll('.color-rail').forEach(n => n.remove());
+    }
   };
 }

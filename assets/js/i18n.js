@@ -116,6 +116,8 @@ const T = {
   "إعداد الجهاز": "Device setting",
   "نهاري": "Light",
   "ليلي": "Dark",
+  "الإعدادات": "Settings",
+  "لون التطبيق · اللغة · نسبة النجاح": "App colour · Language · Pass mark",
   "الإصدار": "Version",
   "تاريخ البناء": "Build date",
   "البناء": "Build",
