@@ -852,4 +852,6 @@ li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 .install{margin-top:14px}
 .install__top{display:flex;align-items:center;gap:8px;color:var(--brand-ink);font-weight:700;font-size:1rem}
 .install__p{font-size:0.875rem;line-height:1.85;color:var(--muted);margin:8px 0 12px;text-indent:0}
+/* منع أي نص لاتيني طويل (روابط ومراجع) من تكسير عرض الصفحة على الموبايل */
+.ar-content p, .lesson-p, .block__v, .callout p, .media__cap, td, th { overflow-wrap: anywhere; }
 
