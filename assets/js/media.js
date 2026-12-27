@@ -4,7 +4,7 @@
  * - لو فيه فيديو: زر تشغيل يفتح مشغّلًا داخليًا في نفس المكان (بلا فتح نافذة جديدة).
  * - لو لسه مفيش وسائط: مكان محجوز واضح، مش صورة مؤلَّفة ولا وسائط مزيفة.
  */
-import { esc, icon, toast } from './ui.js';
+import { esc, icon } from './ui.js';
 
 export function mediaSlot({ media, label = 'الوسائط', compact = false, note = '' } = {}) {
   const m = media || {};
@@ -21,9 +21,11 @@ export function mediaSlot({ media, label = 'الوسائط', compact = false, no
          <span class="media__empty-t">مكان محجوز للوسائط</span>
        </div>`;
 
+  // زر التشغيل بيظهر بس لما يكون فيه فيديو فعلي. صورة ساكنة وعليها مثلث تشغيل
+  // باهت بتخلّي البطاقة تبان كأن فيها فيديو مش شغال، فبنستغنى عنه.
   const play = hasVideo
     ? `<button class="media__play" data-media-play aria-label="تشغيل الفيديو">${icon('play', 24)}</button>`
-    : `<button class="media__play media__play--off" data-media-pending aria-label="الفيديو قيد الاستكمال">${icon('play', 24)}</button>`;
+    : '';
 
   return `
     <figure class="media ${compact ? 'media--compact' : ''} ${m.portrait ? 'media--portrait' : ''}" data-media data-video="${esc(m.video || '')}" data-poster="${esc(m.cover || '')}">
@@ -63,11 +65,5 @@ export function mountMedia(root) {
       });
     }
 
-    const pending = fig.querySelector('[data-media-pending]');
-    if (pending) {
-      pending.addEventListener('click', () => {
-        toast('الصورة والفيديو هيُضافوا في مرحلة المحتوى — المكان جاهز');
-      });
-    }
   });
 }

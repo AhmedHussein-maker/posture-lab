@@ -118,6 +118,7 @@ const T = {
   "ليلي": "Dark",
   "الإصدار": "Version",
   "تاريخ البناء": "Build date",
+  "البناء": "Build",
   "تحديث إجباري لأحدث نسخة": "Force update to latest version",
   "تقدمي والبيانات": "Progress & data",
   "ليه الاختبار إلزامي؟": "Why is the test required?",

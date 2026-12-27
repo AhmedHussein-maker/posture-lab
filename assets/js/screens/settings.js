@@ -12,8 +12,9 @@ function versionText() {
   return String(CONFIG.appVersion);
 }
 function buildText(num) {
-  const raw = String(num || CONFIG.buildId).replace(/^v/i, '');
-  return store.lang() === 'en' ? `Build ${raw}` : `البناء ${raw}`;
+  // رقم البناء لوحده (أرقام لاتينية في اللغتين) — الكلمة العربية في خانة مستقلة
+  // عشان السطر ما يبقاش خليط عربي/لاتيني يتقرأ بالعكس.
+  return String(num || CONFIG.buildId).replace(/^v/i, '');
 }
 /** رقم البناء الحقيقي من ملف الـ service worker المنشور — مصدر واحد للحقيقة. */
 function deployedBuild() {
@@ -55,11 +56,15 @@ export function settingsScreen() {
       <div class="card version">
         <div class="version__row">
           <span class="version__k">الإصدار</span>
-          <span class="version__v" id="appVersion">${esc(versionText())}</span>
+          <span class="version__v" dir="ltr" id="appVersion">${esc(versionText())}</span>
+        </div>
+        <div class="version__row">
+          <span class="version__k">البناء</span>
+          <span class="version__v" dir="ltr"><span id="buildVal">${esc(buildText())}</span></span>
         </div>
         <div class="version__row">
           <span class="version__k">تاريخ البناء</span>
-          <span class="version__v"><span id="buildVal">${esc(buildText())}</span> · ${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)}</span>
+          <span class="version__v" dir="rtl">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)}</span>
         </div>
         <p class="note" style="margin-top:10px">ده الإصدار اللي شغال على جهازك دلوقتي. لو مش محدَّث، اقفلي التطبيق وافتحيه تاني — بيتحدّث لوحده من أول فتحة.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>
