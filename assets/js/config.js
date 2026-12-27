@@ -6,8 +6,8 @@
  */
 export const CONFIG = {
   appVersion: '2.3',
-  buildDate: '٢٦ ديسمبر ٢٠٢٦',
-  buildDateEn: 'Dec 26, 2026',
+  buildDate: '٢٧ ديسمبر ٢٠٢٦',
+  buildDateEn: 'Dec 27, 2026',
   buildId: 'v59',
   backend: 'local', // 'local' | 'supabase'
   consentVersion: '1.0',
