@@ -975,3 +975,9 @@ html[data-theme="dark"] .tab__ico{
 }
 .chip:active{transform:translateY(1px);box-shadow:var(--btn-shadow-press)}
 .chip.is-on{background-image:linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.05) 100%)}
+
+/* ضمان نهائي للتباين (v79): نص الزر الأساسي أبيض دايمًا، والزر الثانوي خلفيته بيضاء ونصه لون الهوية —
+   القواعد دي متأخرة وبتفوق بـ specificity عشان ترتيب الكاسكيد ما يقلبهاش في أي إصدار قادم. */
+.btn:not(.btn--ghost):not(.btn--light):not(.btn--danger){color:#fff}
+.btn.btn--ghost{background-color:var(--card);color:var(--brand-ink)}
+html[data-theme="dark"] .btn.btn--ghost{background-color:var(--card);color:var(--brand-ink)}
