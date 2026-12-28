@@ -855,3 +855,123 @@ li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 /* منع أي نص لاتيني طويل (روابط ومراجع) من تكسير عرض الصفحة على الموبايل */
 .ar-content p, .lesson-p, .block__v, .callout p, .media__cap, td, th { overflow-wrap: anywhere; }
 
+
+/* ==========================================================
+   الأزرار: شكل بارز ثلاثي الأبعاد بظل ناعم (طلب الدكتور ٢٨/١٢)
+   ========================================================== */
+:root{
+  --btn-hi: rgba(255,255,255,.30);
+  --btn-lo: rgba(0,0,0,.16);
+  --btn-shadow: 0 1px 2px rgba(13,27,42,.10), 0 6px 12px -7px rgba(13,27,42,.34), 0 14px 24px -18px rgba(13,27,42,.40);
+  --btn-shadow-press: 0 1px 1px rgba(13,27,42,.14), 0 2px 4px -3px rgba(13,27,42,.30);
+  --btn-shadow-soft: 0 1px 2px rgba(13,27,42,.07), 0 5px 10px -8px rgba(13,27,42,.28);
+  --btn-ring: 0 0 0 3px rgba(23,83,143,.28);
+}
+html[data-theme="dark"]{
+  --btn-hi: rgba(255,255,255,.14);
+  --btn-lo: rgba(0,0,0,.42);
+  --btn-shadow: 0 1px 2px rgba(0,0,0,.45), 0 6px 14px -8px rgba(0,0,0,.70), 0 14px 26px -20px rgba(0,0,0,.85);
+  --btn-shadow-press: 0 1px 1px rgba(0,0,0,.55), 0 2px 5px -3px rgba(0,0,0,.65);
+  --btn-shadow-soft: 0 1px 2px rgba(0,0,0,.40), 0 5px 12px -9px rgba(0,0,0,.75);
+  --btn-ring: 0 0 0 3px rgba(255,255,255,.30);
+}
+
+/* الزر الأساسي */
+.btn{
+  position:relative;
+  border:0;
+  background-color:var(--brand);
+  background-image:linear-gradient(180deg, var(--btn-hi) 0%, rgba(255,255,255,0) 46%, rgba(255,255,255,0) 62%, var(--btn-lo) 100%);
+  box-shadow:var(--btn-shadow), inset 0 1px 0 var(--btn-hi);
+  transition:transform .12s ease, box-shadow .12s ease, filter .15s ease;
+}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{
+  transform:translateY(2px);
+  box-shadow:var(--btn-shadow-press), inset 0 1px 0 rgba(255,255,255,.18);
+  filter:brightness(.97);
+}
+.btn:focus-visible{outline:none;box-shadow:var(--btn-shadow), var(--btn-ring)}
+
+/* الثانوي: إطار خفيف وظل أهدى */
+.btn--ghost, .btn--light{
+  background-color:var(--card);
+  color:var(--brand-ink);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 55%, rgba(13,27,42,.045) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.btn--ghost:active, .btn--light:active{
+  box-shadow:var(--btn-shadow-press), inset 0 1px 0 rgba(255,255,255,.7);
+}
+html[data-theme="dark"] .btn--ghost,
+html[data-theme="dark"] .btn--light{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 55%, rgba(0,0,0,.22) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.btn--light{background-color:#fff;color:var(--brand)}
+.btn--danger{background-color:var(--danger);color:#fff}
+.btn[disabled]{
+  background-color:var(--surface);
+  background-image:none;
+  color:var(--muted);
+  box-shadow:none;
+  transform:none;
+  filter:none;
+}
+
+/* دوائر الأيقونات العلوية */
+.icon-btn{
+  border:1px solid var(--border);
+  background-color:var(--card);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 58%, rgba(13,27,42,.05) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease;
+}
+.icon-btn:active{
+  transform:translateY(1px) scale(.99);
+  box-shadow:var(--btn-shadow-press), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.icon-btn:focus-visible{outline:none;box-shadow:var(--btn-shadow-soft), var(--btn-ring)}
+.icon-btn.is-on{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.05) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.75), inset 0 0 0 1px var(--brand-tint);
+}
+html[data-theme="dark"] .icon-btn{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 58%, rgba(0,0,0,.30) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.09);
+}
+.icon-btn--bare{
+  background-image:none;
+  box-shadow:none;
+  border-color:transparent;
+}
+.icon-btn--bare:active{box-shadow:none;transform:scale(.95)}
+
+/* الشريط السفلي: أيقونة بارزة لكل زر */
+.tab{border-radius:16px;transition:transform .12s ease, color .15s ease}
+.tab__ico{
+  width:36px;height:36px;border-radius:13px;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 60%, rgba(13,27,42,.05) 100%);
+  background-color:var(--card);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .12s ease, box-shadow .12s ease, background-color .15s ease;
+}
+.tab.is-active .tab__ico{
+  background-color:var(--brand-tint);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(0,0,0,.03);
+}
+.tab:active .tab__ico{transform:translateY(1px);box-shadow:var(--btn-shadow-press)}
+html[data-theme="dark"] .tab__ico{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.30) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.08);
+}
+/* على الهيرو الداكن الأيقونة تفضل شفافة عشان التباين */
+.hero .icon-btn, .hero .icon-btn--bare{background-image:none;box-shadow:none}
+
+/* شرائح التصفية والاختيار: نفس الإحساس بس أهدى */
+.chip{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 60%, rgba(13,27,42,.04) 100%);
+  box-shadow:var(--btn-shadow-soft), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.chip:active{transform:translateY(1px);box-shadow:var(--btn-shadow-press)}
+.chip.is-on{background-image:linear-gradient(180deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 60%, rgba(0,0,0,.05) 100%)}

@@ -25,6 +25,7 @@ const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[
 const has = name => args.includes(name);
 const framesOnly = has('--frames');
 const deploy = has('--deploy');
+const noBuild = has('--no-build');
 const coverAt = Number(opt('--cover-at', 0));
 const startAt = Number(opt('--start', 0));
 const durTo = opt('--dur', null) === null ? null : Number(opt('--dur'));
@@ -91,7 +92,14 @@ s = s.replace(new RegExp(`(\\{"id": ${id},.*?"image": )\\{[^}]*\\}(\\})`, 's'),
   (m, a, b) => a + `{"file": "media/act-${id}.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (${coverAt}s)"}` + b);
 fs.writeFileSync(dataFile, s);
 
+const mb = n => (n / 1024 / 1024).toFixed(2) + ' ميجا';
+
 /* ٤) رفع رقم البناء والكاش + سطر CHANGELOG */
+if (noBuild) {
+  console.log(`تم: النشاط ${id} · ${vw2}×${vh2} · ${finalDur.toFixed(1)}ث · فيديو ${mb(fs.statSync(mp4).size)} · غلاف ${(fs.statSync(jpg).size / 1024).toFixed(0)} ك.ب (من غير رفع بناء)`);
+  console.log('الغلاف:', jpg);
+  process.exit(0);
+}
 const cfgFile = path.join(root, 'assets/js/config.js');
 let cfg = fs.readFileSync(cfgFile, 'utf8');
 const cur = cfg.match(/buildId: 'v(\d+)'/)[1];
@@ -115,7 +123,6 @@ const at = cl.indexOf('## ');
 cl = cl.slice(0, at) + head + cl.slice(at);
 fs.writeFileSync(changelog, cl);
 
-const mb = n => (n / 1024 / 1024).toFixed(2) + ' ميجا';
 console.log(`تم: النشاط ${id} · ${vw2}×${vh2} · ${finalDur.toFixed(1)}ث · فيديو ${mb(fs.statSync(mp4).size)} · غلاف ${(fs.statSync(jpg).size / 1024).toFixed(0)} ك.ب · البناء ${next} (${nextCache})`);
 console.log('الغلاف:', jpg);
 
