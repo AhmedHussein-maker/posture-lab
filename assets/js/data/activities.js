@@ -36,11 +36,13 @@ export const ACTIVITY_VIDEOS = {
   // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
   4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
   6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 6, w: 1280, h: 720 },
+  7: { file: 'media/act-7.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
   12: { file: 'media/act-12.mp4', cover: 'media/act-12.jpg', seconds: 42 },
 
 
 
   14: { file: 'media/act-14.mp4', cover: 'media/act-14.jpg', seconds: 8, w: 720, h: 1280 },
+  17: { file: 'media/act-17.mp4', cover: 'media/act-17.jpg', seconds: 8, w: 720, h: 1280 },
   19: { file: 'media/act-19.mp4', cover: 'media/act-19.jpg', seconds: 8, w: 720, h: 1280 },
   21: { file: 'media/act-21.mp4', cover: 'media/act-21.jpg', seconds: 7, w: 720, h: 1280 },
 };
@@ -70,7 +72,7 @@ const ACTIVITY_META = [
   {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-4.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s)"}},
   {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-05.jpg", "figure": "ص٨٤-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
   {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة | الصورة السابقة: cards/card-06.jpg — اتشالت لأنها مش النشاط"}},
-  {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "بانتظار كليب حقيقي بنفس نمط السلسلة (الدكتور رفض الرسم الخطي)"}},
+  {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-7.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
   {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "بانتظار كليب حقيقي بنفس نمط السلسلة (الدكتور رفض الرسم الخطي)"}},
   {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٨٢، ٨٥ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-09.jpg", "figure": "ص٨٢-١", "status": "weak", "note": "دقة أصلية ٤١٨px مكبّرة ٢٫٩×"}},
   {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١–٨٢", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-10.jpg", "figure": "ص٨٢-٢", "status": "ready", "note": ""}},
@@ -80,7 +82,7 @@ const ACTIVITY_META = [
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},
   {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤–٨٥ (الخطة الثانية)، ٨٧ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-15.jpg", "figure": "ص٨٤-٤", "status": "dup", "note": "نفس شكل ٣ + دقة ضعيفة"}},
   {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-16.jpg", "figure": "ص٨٢-١", "status": "dup", "note": "نفس شكل ٩ + دقة ضعيفة"}},
-  {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "بانتظار كليب حقيقي بنفس نمط السلسلة (الدكتور رفض الرسم الخطي)"}},
+  {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
   {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "بانتظار كليب حقيقي بنفس نمط السلسلة (الدكتور رفض الرسم الخطي)"}},
   {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (7.2s)"}},
   {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-20.jpg", "figure": "ص٨٢-٢", "status": "dup", "note": "نفس شكل البطاقة ١٠"}},
