@@ -37,6 +37,7 @@ export const ACTIVITY_VIDEOS = {
   4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
   6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 6, w: 1280, h: 720 },
   7: { file: 'media/act-7.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
+  8: { file: 'media/act-8.mp4', cover: 'media/act-8.jpg', seconds: 8, w: 720, h: 1280 },
   12: { file: 'media/act-12.mp4', cover: 'media/act-12.jpg', seconds: 42 },
 
 
@@ -73,7 +74,7 @@ const ACTIVITY_META = [
   {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-05.jpg", "figure": "ص٨٤-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
   {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة | الصورة السابقة: cards/card-06.jpg — اتشالت لأنها مش النشاط"}},
   {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-7.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
-  {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "بانتظار كليب حقيقي بنفس نمط السلسلة (الدكتور رفض الرسم الخطي)"}},
+  {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-8.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3.5s)"}},
   {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٨٢، ٨٥ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-09.jpg", "figure": "ص٨٢-١", "status": "weak", "note": "دقة أصلية ٤١٨px مكبّرة ٢٫٩×"}},
   {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١–٨٢", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-10.jpg", "figure": "ص٨٢-٢", "status": "ready", "note": ""}},
   {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١، ٨٣", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-11.jpg", "figure": "ص٨٣-١", "status": "ready", "note": "داخل الرسم كلمات إنجليزية مطبوعة"}},
