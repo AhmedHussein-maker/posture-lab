@@ -978,6 +978,6 @@ html[data-theme="dark"] .tab__ico{
 
 /* ضمان نهائي للتباين (v79): نص الزر الأساسي أبيض دايمًا، والزر الثانوي خلفيته بيضاء ونصه لون الهوية —
    القواعد دي متأخرة وبتفوق بـ specificity عشان ترتيب الكاسكيد ما يقلبهاش في أي إصدار قادم. */
-.btn:not(.btn--ghost):not(.btn--light):not(.btn--danger){color:#fff}
+.btn:not(.btn--ghost):not(.btn--light):not(.btn--danger):not([disabled]){color:#fff}
 .btn.btn--ghost{background-color:var(--card);color:var(--brand-ink)}
 html[data-theme="dark"] .btn.btn--ghost{background-color:var(--card);color:var(--brand-ink)}
