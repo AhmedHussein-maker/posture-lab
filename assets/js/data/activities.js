@@ -38,7 +38,9 @@ export const ACTIVITY_VIDEOS = {
   1: { file: 'media/act-1.mp4', cover: 'media/act-1.jpg', seconds: 8, w: 720, h: 1280 },
   2: { file: 'media/act-2.mp4', cover: 'media/act-2.jpg', seconds: 8, w: 720, h: 1280 },
   3: { file: 'media/act-3.mp4', cover: 'media/act-3.jpg', seconds: 8, w: 720, h: 1280 },
-  4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
+  // ٤: مشال — الكليب اللي كان مركّب (بيشيل صندوق خشب بالذراعين) مش بتاع النشاط
+  // (النشاط: كيس رمل خفيف على الرأس والمشي بجذع مستقيم). بانتظار كليب النشاط الصحيح.
+  // 4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
   5: { file: 'media/act-5.mp4', cover: 'media/act-5.jpg', seconds: 8, w: 720, h: 1280 },
   6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
   7: { file: 'media/act-7.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
@@ -81,7 +83,7 @@ const ACTIVITY_META = [
   {"id": 1, "family": "balance", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤ (الخطة الأولى)، ٨١ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-1.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
   {"id": 2, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s) — الذراعان مفتوحتان"}},
   {"id": 3, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-3.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3s)"}},
-  {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-4.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s)"}},
+  {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "", "figure": "", "status": "none", "note": "الكليب والغلاف القديمين اتشالوا — كانوا بيوضّحوا حمل صندوق مش كيس على الرأس. بانتظار كليب النشاط"}},
   {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-5.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3.5s) — القدم جوه الحلقة والنظر لقدام"}},
   {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-6.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.4s)"}},
   {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-7.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
