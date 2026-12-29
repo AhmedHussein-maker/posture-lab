@@ -26,7 +26,7 @@ export const FAMILIES = [
 ];
 
 /* ملفات الصور الموجودة فعليًا في مجلد cards/ (مأخوذة من قائمة المجلد). */
-export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13.jpg", "card-15.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20.jpg"]);
+export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13b.jpg", "card-15.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20.jpg"]);
 
 /* فيديو النشاط: يُملأ أول ما يوصل فيديو خاص بالنشاط من وكيل الفيديوهات.
    المفتاح = رقم النشاط، والقيمة = ملف الفيديو وغلافه (صورة من أول فريم) ومدته بالثواني.
@@ -84,7 +84,7 @@ const ACTIVITY_META = [
   {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١–٨٢", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-10.jpg", "figure": "ص٨٢-٢", "status": "ready", "note": ""}},
   {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١، ٨٣", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-11.jpg", "figure": "ص٨٣-١", "status": "ready", "note": "داخل الرسم كلمات إنجليزية مطبوعة"}},
   {"id": 12, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-12.jpg", "figure": "ص٨٤-٢", "status": "ready", "note": ""}},
-  {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب المشي على الحبل (0.5s) — مش مكرر"}},
+  {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13b.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب المشي على الحبل (0.5s) — مش مكرر"}},
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},
   {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤–٨٥ (الخطة الثانية)، ٨٧ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-15.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب الجلوس (2s) — مش مكرر"}},
   {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-16.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
