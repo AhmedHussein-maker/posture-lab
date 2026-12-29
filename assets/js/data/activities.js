@@ -31,7 +31,8 @@ export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "c
 /* فيديو النشاط: يُملأ أول ما يوصل فيديو خاص بالنشاط من وكيل الفيديوهات.
    المفتاح = رقم النشاط، والقيمة = ملف الفيديو وغلافه (صورة من أول فريم) ومدته بالثواني.
    الفيديوهات تُحفظ في كاش المتصفح أول ما تتفرج عليها، مش مع تثبيت التطبيق (حجم أخف).
-   التركيب: node tools/install-activity-video.mjs <رقم النشاط> <مسار الفيديو> */
+   التركيب: node tools/install-activity-video.mjs <رقم النشاط> <مسار الفيديو>
+   temp: true = الفيديو نسخة مؤقتة (البيانات بس، مش ظاهر للطالبة) — يُستبدل بكليب مطابق. */
 export const ACTIVITY_VIDEOS = {
   // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
   1: { file: 'media/act-1.mp4', cover: 'media/act-1.jpg', seconds: 8, w: 720, h: 1280 },
@@ -42,7 +43,10 @@ export const ACTIVITY_VIDEOS = {
   6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
   7: { file: 'media/act-7.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
   8: { file: 'media/act-8.mp4', cover: 'media/act-8.jpg', seconds: 8, w: 720, h: 1280 },
-  11: { file: 'media/act-11.mp4', cover: 'media/act-11.jpg', seconds: 8, w: 720, h: 1280 },
+  // ١١: نسخة مؤقتة — الكليب الحالي بيوضّح النزول والزحف والوقوف، لكن الحاجز قصير
+  // والولد بيعدّي جنبه مش تحته. في انتظار إعادة الكليب بحاجز يبان الضهر تحته وهو بيعدّي.
+  11: { file: 'media/act-11.mp4', cover: 'media/act-11.jpg', seconds: 8, w: 720, h: 1280, temp: true,
+        tempNote: 'نسخة مؤقتة — الكليب مش بيوضّح المرور تحت حاجز منخفض؛ في انتظار نسخة بديلة' },
   12: { file: 'media/act-12.mp4', cover: 'media/act-12.jpg', seconds: 42 },
 
 
@@ -84,7 +88,7 @@ const ACTIVITY_META = [
   {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-8.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3.5s)"}},
   {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٨٢، ٨٥ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-09.jpg", "figure": "صورة جماعية (بدل ص٨٢-١)", "status": "ready", "note": "صورة جماعية واضحة ١٢٠٠×٨٠٠ بدل المكررة الضعيفة"}},
   {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١–٨٢", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-10.jpg", "figure": "ص٨٢-٢", "status": "ready", "note": ""}},
-  {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١، ٨٣", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-11.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (6.4s) — الجسم واطي وهو بيعدّي الحاجز"}},
+  {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١، ٨٣", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-11.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب المؤقت (6.4s) — الحاجز قصير والولد بيعدّي جنبه؛ في انتظار كليب بديل"}},
   {"id": 12, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-12.jpg", "figure": "ص٨٤-٢", "status": "ready", "note": ""}},
   {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13c.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب المشي على الحبل (0.5s) — مش مكرر"}},
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},

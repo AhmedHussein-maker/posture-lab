@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v92';
+const CACHE_VERSION = 'posture-lab-v93';
 
 const PRECACHE = [
   './',
