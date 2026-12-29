@@ -73,7 +73,7 @@ export function activityVideo(a) {
    النصوص (العنوان/الهدف/الخطوات/الأمان/التقويم/التدرج/الزمن/الأدوات) في activities-text.js. */
 const ACTIVITY_META = [
   {"id": 1, "family": "balance", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤ (الخطة الأولى)، ٨١ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-1.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
-  {"id": 2, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب المؤقت (3.5s) — في انتظار الكليب المطابق (ذراعان مفتوحتان)"}},
+  {"id": 2, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s) — الذراعان مفتوحتان"}},
   {"id": 3, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-3.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3s)"}},
   {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-4.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s)"}},
   {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-05.jpg", "figure": "ص٨٤-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
