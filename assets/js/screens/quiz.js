@@ -46,6 +46,9 @@ export function quizListScreen() {
           ${ar(QUESTIONS.length)} سؤالًا موزعة على الوحدات، بسؤال واحد في الشاشة، وتلميح يشير إلى موضع المعلومة في الكتاب،
           وشرح للإجابة بعد التحقق.
         </p>
+        <p style="font-size:0.8125rem;line-height:1.8;color:var(--brand-ink);font-weight:600">
+          النسخة النهائية المعتمدة من الدكتور · كل سؤال من نص الكتاب، ومفتاح الإجابة ورقم الصفحة مصححان.
+        </p>
       </div>
       <div class="section-head"><h2>اختيار الوحدة</h2></div>
       <div class="rows">${rows}</div>
