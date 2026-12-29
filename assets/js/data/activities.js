@@ -44,6 +44,7 @@ export const ACTIVITY_VIDEOS = {
 
 
   14: { file: 'media/act-14.mp4', cover: 'media/act-14.jpg', seconds: 8, w: 720, h: 1280 },
+  16: { file: 'media/act-16.mp4', cover: 'media/act-16.jpg', seconds: 8, w: 720, h: 1280 },
   17: { file: 'media/act-17.mp4', cover: 'media/act-17.jpg', seconds: 8, w: 720, h: 1280 },
   18: { file: 'media/act-18.mp4', cover: 'media/act-18.jpg', seconds: 8, w: 720, h: 1280 },
   19: { file: 'media/act-19.mp4', cover: 'media/act-19.jpg', seconds: 8, w: 720, h: 1280 },
@@ -84,7 +85,7 @@ const ACTIVITY_META = [
   {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13.jpg", "figure": "ص٨٤-٣", "status": "dup", "note": "نفس شكل البطاقة ١"}},
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},
   {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤–٨٥ (الخطة الثانية)، ٨٧ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-15.jpg", "figure": "ص٨٤-٤", "status": "dup", "note": "نفس شكل ٣ + دقة ضعيفة"}},
-  {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-16.jpg", "figure": "ص٨٢-١", "status": "dup", "note": "نفس شكل ٩ + دقة ضعيفة"}},
+  {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-16.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
   {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
   {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.2s)"}},
   {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٧", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (7.2s)"}},
