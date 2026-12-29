@@ -34,9 +34,10 @@ export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "c
    التركيب: node tools/install-activity-video.mjs <رقم النشاط> <مسار الفيديو> */
 export const ACTIVITY_VIDEOS = {
   // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
+  1: { file: 'media/act-1.mp4', cover: 'media/act-1.jpg', seconds: 8, w: 720, h: 1280 },
   3: { file: 'media/act-3.mp4', cover: 'media/act-3.jpg', seconds: 8, w: 720, h: 1280 },
   4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
-  6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 6, w: 1280, h: 720 },
+  6: { file: 'media/act-6.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
   7: { file: 'media/act-7.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
   8: { file: 'media/act-8.mp4', cover: 'media/act-8.jpg', seconds: 8, w: 720, h: 1280 },
   12: { file: 'media/act-12.mp4', cover: 'media/act-12.jpg', seconds: 42 },
@@ -70,12 +71,12 @@ export function activityVideo(a) {
 /* البيانات البنيوية لكل نشاط: العائلة، الأعمار، المصدر، الصورة، الفيديو.
    النصوص (العنوان/الهدف/الخطوات/الأمان/التقويم/التدرج/الزمن/الأدوات) في activities-text.js. */
 const ACTIVITY_META = [
-  {"id": 1, "family": "balance", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤ (الخطة الأولى)، ٨١ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-01.jpg", "figure": "ص٨٤-٣", "status": "ready", "note": "مكبّرة ٢٫٥× من ٤٧٨px"}},
+  {"id": 1, "family": "balance", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٨٤ (الخطة الأولى)، ٨١ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-1.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
   {"id": 2, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-02.jpg", "figure": "ص٨٥-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
   {"id": 3, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-3.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3s)"}},
   {"id": 4, "family": "balance", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-4.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s)"}},
   {"id": 5, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-05.jpg", "figure": "ص٨٤-١", "status": "ready", "note": "مقصوصة من صورة مزدوجة"}},
-  {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": null, "figure": "", "status": "none", "suggestion": "أطواق ومسارات على الحشيش — صورة مؤقتة، تُستبدل بصورة الرمي في السلة | الصورة السابقة: cards/card-06.jpg — اتشالت لأنها مش النشاط"}},
+  {"id": 6, "family": "core", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-6.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
   {"id": 7, "family": "core", "ageMin": 5, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-7.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (2.5s)"}},
   {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٨١", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-8.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3.5s)"}},
   {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٨٢، ٨٥ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-09.jpg", "figure": "ص٨٢-١", "status": "weak", "note": "دقة أصلية ٤١٨px مكبّرة ٢٫٩×"}},
