@@ -105,11 +105,6 @@ export function homeScreen() {
           <span class="tool__title">الخطة الأسبوعية</span>
           <span class="tool__sub">${ar(14)} أسبوعًا · توزيع المقرر</span>
         </a>
-        <a class="tool" href="#/settings" style="grid-column:1 / -1">
-          <span class="tool__icon">${icon('gear', 19)}</span>
-          <span class="tool__title">الإعدادات</span>
-          <span class="tool__sub">لون التطبيق · اللغة · نسبة النجاح</span>
-        </a>
       </div>
 
       ${installCard()}

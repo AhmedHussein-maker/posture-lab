@@ -89,9 +89,6 @@ export function progressScreen() {
       </div>
       <p class="note note--center">${esc(consentLine())}</p>
     
-      <div class="btn-row" style="margin-top:14px">
-        <a class="btn btn--ghost btn--block" href="#/settings">${icon('gear', 16)} الإعدادات</a>
-      </div>
 `,
     mount(root) {
       root.querySelector('[data-action="export"]').addEventListener('click', async () => {

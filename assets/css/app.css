@@ -760,8 +760,8 @@ tbody td:first-child{font-weight:600}
 .act__desc{overflow-wrap:anywhere}
 
 /* ---------- الوضع الإنجليزي: الواجهة LTR ومحتوى الكتاب يبقى RTL ---------- */
-html.lang-en [data-ar-content]{direction:rtl;text-align:right}
-html.lang-en .ar-content{direction:rtl;text-align:right}
+html.lang-en [data-ar-content]{direction:rtl;text-align:justify;text-align-last:right}
+html.lang-en .ar-content{direction:rtl;text-align:justify;text-align-last:right}
 html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size:0.875rem}
 
 /* ---------- لون التطبيق: أزرار الاختيار ---------- */
@@ -841,6 +841,28 @@ html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size
 li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 .set-row__k, .field__k, .block__k, .appbar__title, .tab, .chip { text-indent: 0; }
 
+/* ---------- تسوية السطرين بستايل الكتاب (طلب الدكتور ٣٠/١٢) ---------- */
+/* المشكلة: الأسطر كانت بتخلص بدري وبتتزحلق ناحية الشمال (ragged left)،
+   لأن المحاذاة كانت start/right بس. الحل: justify + آخر سطر لليمين + كشيدة. */
+.lesson-p,
+.ar-content p,
+.block__v,
+.callout p,
+.hint p,
+.explain p,
+.q-card__text,
+.quote__text,
+.note,
+.opt__text,
+.act__desc,
+.media__cap > span:first-child {
+  text-align: justify;
+  text-justify: kashida;
+  text-align-last: right;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
 /* مسافة موحّدة بين الفقرات المتتابعة */
 .lesson-p { font-size:0.9375rem; line-height:1.95; margin:12px 0 0; }
 .lesson-p + .lesson-p { margin-top:10px; }
@@ -853,7 +875,11 @@ li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 .install__top{display:flex;align-items:center;gap:8px;color:var(--brand-ink);font-weight:700;font-size:1rem}
 .install__p{font-size:0.875rem;line-height:1.85;color:var(--muted);margin:8px 0 12px;text-indent:0}
 /* منع أي نص لاتيني طويل (روابط ومراجع) من تكسير عرض الصفحة على الموبايل */
-.ar-content p, .lesson-p, .block__v, .callout p, .media__cap, td, th { overflow-wrap: anywhere; }
+/* كسر الكلمات: break-word مش anywhere — «anywhere» بيسمح بقطع الكلمة في نصها
+   فيسيب السطر ناقص بدل ما ينزّل الكلمة كلها للسطر اللي بعده. */
+.ar-content p, .lesson-p, .block__v, .callout p, .media__cap, .q-card__text,
+.hint p, .explain p, .quote__text, .act__desc { overflow-wrap: break-word; }
+td, th { overflow-wrap: anywhere; }
 
 
 /* ==========================================================
