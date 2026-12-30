@@ -54,6 +54,7 @@ export const ACTIVITY_VIDEOS = {
 
 
   14: { file: 'media/act-14.mp4', cover: 'media/act-14.jpg', seconds: 8, w: 720, h: 1280 },
+  15: { file: 'media/act-15-v2.mp4', cover: 'media/act-15-v2.jpg', seconds: 8, w: 720, h: 1280 },
   16: { file: 'media/act-16.mp4', cover: 'media/act-16.jpg', seconds: 8, w: 720, h: 1280 },
   17: { file: 'media/act-17.mp4', cover: 'media/act-17.jpg', seconds: 8, w: 720, h: 1280 },
   18: { file: 'media/act-18.mp4', cover: 'media/act-18.jpg', seconds: 8, w: 720, h: 1280 },
@@ -94,7 +95,7 @@ const ACTIVITY_META = [
   {"id": 12, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-12.jpg", "figure": "ص٧٧-٢", "status": "ready", "note": ""}},
   {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13c.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب المشي على الحبل (0.5s) — مش مكرر"}},
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},
-  {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٧٧–٧٨ (الخطة الثانية)، ٨٠ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "cards/card-15b.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب الزحف على أربع (2s) — مطابق للخطوات"}},
+  {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٧٧–٧٨ (الخطة الثانية)، ٨٠ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-15-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (3.2s): على أربع والضهر مستوي واليد مرفوعة"}},
   {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-16.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
   {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
   {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.2s)"}},
