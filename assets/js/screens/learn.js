@@ -6,6 +6,7 @@ import { ACTIVITIES, getActivity, familyLabel, STATUS_LABEL } from '../data/acti
 import { mediaSlot, mountMedia } from '../media.js';
 import { ttsSupported, whenVoicesReady, speak, stop, voiceName } from '../speak.js';
 import { t } from '../i18n.js';
+import { LESSON_AUDIO } from '../data/audio.js';
 
 /* ------------------------------ الوحدات ------------------------------ */
 export function unitsScreen() {
@@ -271,19 +272,22 @@ export function lessonScreen(unitId, lessonN) {
     `الوحدة ${u.id}: ${u.title}. صفحة ${l.pages}.`
   ].filter(Boolean).join(' ');
 
+  const lessonKey = `${u.id}-${l.n}`;
+  const audioSrc = LESSON_AUDIO[lessonKey] || null;
   const speakCard = `
     <div class="speak" id="speakCard">
       <div class="speak__top">
         <span class="speak__ico">${icon('volume', 18)}</span>
         <div class="speak__txt">
           <div class="speak__t">اسمع الدرس</div>
-          <div class="speak__s" id="speakStatus">يُقرأ بصوت عربي من جهازك، بلا إنترنت وبلا إرسال النص لأي مكان</div>
+          <div class="speak__s" id="speakStatus">${audioSrc ? 'تسجيل صوتي للدرس — يعمل بلا إنترنت بعد أول تشغيل' : 'يُقرأ بصوت عربي من جهازك، بلا إنترنت وبلا إرسال النص لأي مكان'}</div>
         </div>
       </div>
+      ${audioSrc ? `<audio id="lessonAudio" controls preload="metadata" playsinline src="./${audioSrc}" style="width:100%;margin-top:8px"></audio>` : `
       <div class="speak__actions">
         <button class="btn btn--sm" data-action="speak">${icon('play', 16)} تشغيل</button>
         <button class="btn btn--sm btn--ghost" data-action="speak-stop" disabled>${icon('stop', 16)} إيقاف</button>
-      </div>
+      </div>`}
     </div>`;
 
   const actsBlock = acts.length ? `
@@ -374,7 +378,9 @@ export function lessonScreen(unitId, lessonN) {
       const unsupportedMsg = 'القراءة الصوتية غير مدعومة في هذا المتصفح. يلزم متصفح أحدث (Chrome أو Safari).';
       const noVoiceMsg = 'مفيش صوت عربي مثبَّت على الجهاز. من إعدادات الجهاز: اللغة والإدخال ← تحويل النص لكلام ← تثبيت صوت عربي.';
 
-      if (!ttsSupported()) {
+      if (audioSrc) {
+        setStatus('تسجيل صوتي للدرس — يعمل بلا إنترنت بعد أول تشغيل');
+      } else if (!ttsSupported()) {
         setStatus(unsupportedMsg);
         if (playBtn) playBtn.disabled = true;
       } else {

@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v105';
+const CACHE_VERSION = 'posture-lab-v106';
 
 const PRECACHE = [
   './',
@@ -18,6 +18,7 @@ const PRECACHE = [
   './assets/css/app.css',
   './assets/js/app.js',
   './assets/js/config.js',
+  './assets/js/data/audio.js',
   './assets/js/i18n.js',
   './assets/js/store.js',
   './assets/js/ui.js',
@@ -75,11 +76,11 @@ const PRECACHE = [
   './cards/card-15.jpg',
   './cards/card-16.jpg',
   './cards/card-20.jpg',
-  './media/balance-standing.mp4',
+  './media/balance-standing-wm.mp4',
   './media/balance-standing.jpg',
-  './media/balance-oneleg.mp4',
+  './media/balance-oneleg-wm.mp4',
   './media/balance-oneleg.jpg',
-  './media/balance-walk.mp4',
+  './media/balance-walk-wm.mp4',
   './media/balance-walk.jpg'
 ];
 
