@@ -301,6 +301,18 @@ export function lessonScreen(unitId, lessonN) {
         <div class="act__desc" data-ar-content dir="rtl">${esc(a.tools)} · ص ${esc(pr(a.pages))}</div>
       </a>`).join('')}` : '';
 
+  const lessonObjs = (l.obj || []).map(i => u.objectives[i]).filter(Boolean);
+  const objBlock = lessonObjs.length ? `
+    <div class="card" style="margin-top:6px">
+      <div class="card__title">أهداف الدرس</div>
+      <ul style="display:flex;flex-direction:column;gap:8px">
+        ${lessonObjs.map(o => `<li style="display:flex;gap:8px;font-size:0.875rem;line-height:1.75">
+          <span style="color:var(--green);flex-shrink:0;margin-top:4px">${icon('check', 13)}</span>
+          <span data-ar-content dir="rtl">${esc(o)}</span>
+        </li>`).join('')}
+      </ul>
+    </div>` : '';
+
   const balanceLink = (u.id === 1 && l.n === 1) ? `
     <div class="btn-row" style="margin-top:18px">
       <a class="btn btn--ghost btn--block" href="#/balance">${icon('tool', 16)} خط الاتزان — فيديو الشرح</a>
@@ -317,6 +329,7 @@ export function lessonScreen(unitId, lessonN) {
       actions: [{ action: 'toggle-done', icon: 'check', label: 'حالة الدرس', on: isDone }]
     },
     body: `
+      ${objBlock}
       ${bodyHtml}
       ${importState}
       ${speakCard}

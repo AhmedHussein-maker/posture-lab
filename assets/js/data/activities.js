@@ -57,8 +57,8 @@ export const ACTIVITY_VIDEOS = {
   16: { file: 'media/act-16.mp4', cover: 'media/act-16.jpg', seconds: 8, w: 720, h: 1280 },
   17: { file: 'media/act-17.mp4', cover: 'media/act-17.jpg', seconds: 8, w: 720, h: 1280 },
   18: { file: 'media/act-18.mp4', cover: 'media/act-18.jpg', seconds: 8, w: 720, h: 1280 },
-  19: { file: 'media/act-19.mp4', cover: 'media/act-19.jpg', seconds: 8, w: 720, h: 1280 },
-  21: { file: 'media/act-21.mp4', cover: 'media/act-21.jpg', seconds: 7, w: 720, h: 1280 },
+  19: { file: 'media/act-19-v2.mp4', cover: 'media/act-19-v2.jpg', seconds: 8, w: 720, h: 1280 },
+  21: { file: 'media/act-21-v2.mp4', cover: 'media/act-21-v2.jpg', seconds: 8, w: 720, h: 1280 },
 };
 
 /** فيديو النشاط الفعلي: الخاص بيه لو وصل، وإلا الفيديو القديم المشترك لو موجود. */
@@ -98,9 +98,9 @@ const ACTIVITY_META = [
   {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-16.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
   {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
   {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.2s)"}},
-  {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (7.2s)"}},
+  {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6.5s): واقف والكرة في إيده"}},
   {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-20b.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب الوقوف (2s) — ملوّن"}},
-  {"id": 21, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-21.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (5s)"}},
+  {"id": 21, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-21-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6s): الحائط واضح والظهر ملامس"}},
 ];
 
 export const ACTIVITIES = ACTIVITY_META.map(a => ({ ...a, ...(ACTIVITY_TEXT[a.id] || {}) }));

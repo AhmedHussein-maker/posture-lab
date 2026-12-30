@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v99';
+const CACHE_VERSION = 'posture-lab-v100';
 
 const PRECACHE = [
   './',
@@ -61,7 +61,6 @@ const PRECACHE = [
   './assets/icons/icon-512.png',
   './assets/icons/icon-maskable-512.png',
   './assets/icons/apple-touch-icon-180.png',
-  './assets/icons/favicon-32.png',
   './cards/card-06.jpg',
   './cards/card-01-square.jpg',
   './cards/card-01.jpg',
