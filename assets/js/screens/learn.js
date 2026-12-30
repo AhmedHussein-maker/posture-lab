@@ -188,7 +188,19 @@ export function unitScreen(unitId) {
 }
 
 export function renderBlockList(list) {
-  return (list || []).map(b => {
+  // عنوان الجدول بيجي في نص الكتاب مرتين: مرة سطر في النص ومرة عنوان للجدول.
+  // بنشيل السطر اللي قبل الجدول لو نصه هو نفس عنوان الجدول، فيظهر العنوان مرة واحدة.
+  const norm = s => String(s || '').replace(/[\s«»"'’‘.:؟!،,()\[\]]/g, '');
+  const src = list || [];
+  const blocks = src.filter((b, i) => {
+    if (b.type !== 'p') return true;
+    const nx = src[i + 1];
+    if (!nx || nx.type !== 'table' || !nx.caption) return true;
+    const a = norm(b.text), c = norm(nx.caption);
+    if (!a || !c) return true;
+    return !(a === c || (a.length > 12 && (a.includes(c) || c.includes(a))));
+  });
+  return blocks.map(b => {
     if (b.type === 'h') return `<h3 class="lesson-h">${esc(b.text)}</h3>`;
     if (b.type === 'p') {
       const short = b.text.length <= 48 && !/[.؟!:]$/.test(b.text.trim());

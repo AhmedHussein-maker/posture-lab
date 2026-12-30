@@ -843,6 +843,22 @@ html.lang-en .lang-btn{font-family:var(--font-display);font-weight:700;font-size
 li, td, th, .opt__text, .p--short, .act__desc, .note--center,
 .set-row__k, .field__k, .block__k, .appbar__title, .tab, .chip { text-indent: 0; }
 
+/* ---------- القاعدة العامة: كل نص عادي في التطبيق متساوي على الجنبين ---------- */
+/* الدكتور ٣٠/١٢: التنسيق في كامل التطبيق مش الدروس بس. النص العادي justify،
+   والعناوين وأرؤوس الجداول توسيط/يمين حسب الأنظف. */
+p, li, dd, blockquote,
+.lesson-p, .p--short, .block__v, .note, .callout p, .hint p, .explain p,
+.q-card__text, .opt__text, .quote__text, .act__desc, .install__p,
+.media__cap > span:first-child, .tool__sub, .row__meta {
+  text-align: justify;
+  text-justify: kashida;
+  text-align-last: right;
+}
+/* رؤوس الجداول: توسيط */
+th { text-align: center; }
+/* مرجع الصفحة في الاقتباس: يمين زي باقي النص */
+.callout__page { text-align: right; }
+
 /* ---------- تسوية السطرين بستايل الكتاب (طلب الدكتور ٣٠/١٢) ---------- */
 /* المشكلة: الأسطر كانت بتخلص بدري وبتتزحلق ناحية الشمال (ragged left)،
    لأن المحاذاة كانت start/right بس. الحل: justify + آخر سطر لليمين + كشيدة. */
