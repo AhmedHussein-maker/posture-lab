@@ -14,7 +14,7 @@ export const BALANCE = {
       key: 'standing',
       title: 'الوقوف الصحيح',
       note: 'من الجانب: الأذن والكتف والورك والركبة والكاحل على خط واحد.',
-      src: './media/balance-standing.mp4',
+      src: './media/balance-standing-wm.mp4',
       poster: './media/balance-standing.jpg',
       seconds: 39
     },
@@ -22,7 +22,7 @@ export const BALANCE = {
       key: 'oneleg',
       title: 'الوقوف على قدم واحدة',
       note: 'رفع القدم ببطء مع بقاء الجسم على الخط وبلا ميل.',
-      src: './media/balance-oneleg.mp4',
+      src: './media/balance-oneleg-wm.mp4',
       poster: './media/balance-oneleg.jpg',
       seconds: 42
     },
@@ -30,7 +30,7 @@ export const BALANCE = {
       key: 'walk',
       title: 'المشي على خط مستقيم',
       note: 'قدم أمام قدم على خط مرسوم، والنظر للأمام.',
-      src: './media/balance-walk.mp4',
+      src: './media/balance-walk-wm.mp4',
       poster: './media/balance-walk.jpg',
       seconds: 40
     }
