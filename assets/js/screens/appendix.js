@@ -10,6 +10,10 @@ function fig(it) {
       <span class="apx__t" data-ar-content dir="rtl">${esc(it.caption)}</span>
       ${it.page ? `<span class="apx__p">ص ${ar(it.page)}</span>` : ''}
     </figcaption>
+    ${it.text ? `<div class="apx__body">
+      <p class="apx__text" data-ar-content dir="rtl">${esc(it.text)}</p>
+      ${it.textPage ? `<span class="apx__src">نص الكتاب — ص ${ar(it.textPage)}</span>` : ''}
+    </div>` : ''}
   </figure>`;
 }
 
