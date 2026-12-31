@@ -100,6 +100,11 @@ export function homeScreen() {
           <span class="tool__title">حقيبة الأدوات</span>
           <span class="tool__sub">نماذج الملاحظة والتحويل</span>
         </a>
+        <a class="tool" href="#/measure" style="grid-column:1 / -1">
+          <span class="tool__icon">${icon('quiz', 19)}</span>
+          <span class="tool__title">أداة القياس (قبلي/بعدي)</span>
+          <span class="tool__sub">بكود الطالبة · نموذجان (أ) و(ب) · مقياس الدافعية</span>
+        </a>
         <a class="tool" href="#/plan" style="grid-column:1 / -1">
           <span class="tool__icon">${icon('clock', 19)}</span>
           <span class="tool__title">الخطة الأسبوعية</span>
