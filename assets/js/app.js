@@ -189,18 +189,48 @@ async function boot() {
   render();
 
   if ('serviceWorker' in navigator) {
-    // تحديث فوري: نسأل عن نسخة جديدة عند كل فتحة، ولو النسخة الجديدة أخدت
-    // السيطرة بنعيد تحميل الصفحة مرة واحدة عشان الدكتور يشوف آخر نسخة
-    // من غير ما يمسح الكاش بإيده.
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (reloaded) return;
-      reloaded = true;
+    // التحديث التلقائي: النسخة الجديدة تتنصّب وتستنى، والتطبيق يعمل reload مرة واحدة
+    // **لما يكون آمَن**: على الشاشة الرئيسية أو لما التطبيق يترجع له وهو على الرئيسية.
+    // ممنوع reload والطالبة في نص درس أو اختبار — التحديث يستنى لحد ما تخرج.
+    const UPDATE_KEY = 'pl-update-pending';
+    let reg = null;
+    let reloading = false;
+    let hadController = Boolean(navigator.serviceWorker.controller);
+
+    const onHome = () => {
+      const h = location.hash || '#/';
+      return h === '#/' || h === '#' || h === '';
+    };
+    const tryReload = () => {
+      if (reloading) return;
+      if (!sessionStorage.getItem(UPDATE_KEY)) return;
+      if (!onHome()) return;
+      reloading = true;
+      sessionStorage.removeItem(UPDATE_KEY);
       location.reload();
+    };
+    const askActivate = () => {
+      if (!reg || !reg.waiting) return;
+      sessionStorage.setItem(UPDATE_KEY, '1');
+      if (onHome()) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    };
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // أول تنصيب مش تحديث — ما نعملش reload من غير داعي.
+      if (!hadController) { hadController = true; return; }
+      sessionStorage.setItem(UPDATE_KEY, '1');
+      tryReload();
     });
 
-    // تخزين دائم: من غير كده المتصفح ممكن يمسح كاش التطبيق لو المساحة ضاقت،
-    // والدكتور يلاقي التطبيق فاضي أوفلاين. الطلب ده بيتم تجاهله لو المتصفح رفض.
+    window.addEventListener('hashchange', () => { askActivate(); tryReload(); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible') return;
+      if (reg) reg.update().catch(() => {});
+      askActivate();
+      tryReload();
+    });
+
+    // تخزين دائم: من غير كده المتصفح ممكن يمسح كاش التطبيق لو المساحة ضاقت.
     if (navigator.storage && navigator.storage.persist) {
       navigator.storage.persisted()
         .then(p => (p ? null : navigator.storage.persist()))
@@ -209,11 +239,10 @@ async function boot() {
 
     window.addEventListener('load', async () => {
       try {
-        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
         await reg.update();
-        document.addEventListener('visibilitychange', () => {
-          if (document.visibilityState === 'visible') reg.update().catch(() => {});
-        });
+        askActivate();
+        tryReload();
       } catch (err) {
         console.warn('[sw]', err);
       }
