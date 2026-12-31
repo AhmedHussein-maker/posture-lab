@@ -102,8 +102,8 @@ export function homeScreen() {
         </a>
         <a class="tool" href="#/appendix">
           <span class="tool__icon">${icon('book', 19)}</span>
-          <span class="tool__title">الملاحق</span>
-          <span class="tool__sub">صور الكتاب: الغلاف والمقدمة وملحق (ط)</span>
+          <span class="tool__title">نماذج لتشوهات القوام</span>
+          <span class="tool__sub">${ar(12)} شكلًا من الكتاب بصورها وكابشناتها</span>
         </a>
         <a class="tool" href="#/measure">
           <span class="tool__icon">${icon('quiz', 19)}</span>

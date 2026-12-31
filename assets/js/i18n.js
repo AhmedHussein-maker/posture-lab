@@ -11,6 +11,10 @@ const T = {
   'تقدمي': 'Progress', 'الإعدادات': 'Settings', 'حقيبة الأدوات': 'Toolkit',
   'قوامي صح': 'Qawami Sah', 'بنك الأنشطة': 'Activity bank', 'بنك الأسئلة': 'Question bank',
   'الموافقة والخصوصية': 'Consent & privacy',
+  'نماذج لتشوهات القوام': 'Postural deviation models',
+  'أشكال الكتاب بصورها وكابشناتها': 'The book’s figures with their captions',
+  'ملحق (ط) — نماذج التشوهات القوامية': 'Annex (T) — postural deviation models',
+  'من المقدمة': 'From the introduction',
   /* أزرار عامة */
   'رجوع': 'Back', 'حفظ': 'Save', 'احفظي البطاقة': 'Save card', 'حفظ البطاقة': 'Save card',
   'محفوظة في بطاقاتك — إزالة': 'Saved — remove', 'تم حفظ البطاقة': 'Card saved',

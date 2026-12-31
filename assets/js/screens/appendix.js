@@ -1,4 +1,4 @@
-/** الملاحق: صور الكتاب في آخر التطبيق — الغلاف، وشكل المقدمة، وأشكال ملحق (ط). */
+/** نماذج لتشوهات القوام: أشكال الكتاب التي تعرض تشوهًا قواميًّا، بصورها وكابشناتها. */
 import { ar, esc } from '../ui.js';
 import { APPENDIX } from '../data/appendix.js';
 
@@ -14,16 +14,13 @@ function fig(it) {
 }
 
 export function appendixScreen() {
-  const cover = APPENDIX.filter(i => i.group === 'cover').map(fig).join('');
   const front = APPENDIX.filter(i => i.group === 'front').map(fig).join('');
   const apx = APPENDIX.filter(i => i.group === 'appendix').map(fig).join('');
   return {
     tab: 'home',
-    title: 'الملاحق',
-    appbar: { title: 'الملاحق', sub: 'صور الكتاب كما هي في نسخته النهائية', back: '#/' },
+    title: 'نماذج لتشوهات القوام',
+    appbar: { title: 'نماذج لتشوهات القوام', sub: 'أشكال الكتاب بصورها وكابشناتها', back: '#/' },
     body: `
-      <div class="section-head"><h2>غلاف الكتاب</h2></div>
-      <div class="apx-list">${cover}</div>
       <div class="section-head"><h2>من المقدمة</h2></div>
       <div class="apx-list">${front}</div>
       <div class="section-head"><h2>ملحق (ط) — نماذج التشوهات القوامية</h2></div>
