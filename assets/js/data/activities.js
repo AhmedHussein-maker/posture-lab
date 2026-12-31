@@ -49,6 +49,7 @@ export const ACTIVITY_VIDEOS = {
   // والولد بيعدّي جنبه مش تحته. في انتظار إعادة الكليب بحاجز يبان الضهر تحته وهو بيعدّي.
   11: { file: 'media/act-11-wm.mp4', cover: 'media/act-11.jpg', seconds: 8, w: 720, h: 1280, temp: true,
         tempNote: 'نسخة مؤقتة — الكليب مش بيوضّح المرور تحت حاجز منخفض؛ في انتظار نسخة بديلة' },
+  10: { file: 'media/act-10-wm.mp4', cover: 'media/act-10.jpg', seconds: 8, w: 720, h: 1280 },
   12: { file: 'media/act-12-wm.mp4', cover: 'media/act-12.jpg', seconds: 42 },
 
 

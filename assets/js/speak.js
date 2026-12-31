@@ -5,6 +5,8 @@
  */
 import { VOICE, pickVoice } from './voice.js';
 
+import { usage } from './usage.js';
+
 export function ttsSupported() {
   return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
 }
@@ -50,6 +52,7 @@ export function speak(text, { onEnd, onError, rate = VOICE.rate } = {}) {
     if (onEnd) u.onend = onEnd;
     if (onError) u.onerror = onError;
     window.speechSynthesis.speak(u);
+    usage.audio();
     return { ok: true, voice: voices[0] };
   } catch (e) {
     return { ok: false, reason: 'error', error: String(e) };

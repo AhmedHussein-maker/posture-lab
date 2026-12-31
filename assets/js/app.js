@@ -14,6 +14,7 @@ import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
 import { measureScreen, measureTestScreen, measureMotivationScreen } from './screens/measure.js';
 import { applyLang, translateTree, t } from './i18n.js';
+import { usage } from './usage.js';
 
 /* منع المتصفح من استعادة موضع التمرير: الشاشة تبدأ من أولها كل مرة. */
 try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
@@ -163,6 +164,8 @@ function render() {
   applyLang(store.lang());
   applyFontSize();
 
+  usage.screen(path);
+
   const screen = resolve(path);
   const view = document.getElementById('view');
   document.title = store.lang() === 'en'
@@ -188,6 +191,11 @@ function render() {
 
 async function boot() {
   await store.init();
+  usage.start();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') usage.end(); else usage.start();
+  });
+  window.addEventListener('pagehide', () => usage.end());
   applyTheme();
   applyFontSize();
   window.addEventListener('hashchange', render);

@@ -1,3 +1,4 @@
+import { usage } from './usage.js';
 /**
  * مكان الوسائط (صورة/فيديو) الملاصق للنص.
  * - لو فيه صورة: تظهر كغلاف.
@@ -63,7 +64,7 @@ export function mountMedia(root) {
         v.src = video;
         frame.innerHTML = '';
         frame.appendChild(v);
-        v.play().catch(() => { /* المتصفح يمنع التشغيل التلقائي أحيانًا؛ الأدوات ظاهرة */ });
+        v.play().then(() => usage.video()).catch(() => { /* المتصفح يمنع التشغيل التلقائي أحيانًا؛ الأدوات ظاهرة */ });
       });
     }
 

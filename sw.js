@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v122';
+const CACHE_VERSION = 'posture-lab-v123';
 
 const PRECACHE = [
   './',
@@ -21,6 +21,7 @@ const PRECACHE = [
   './assets/js/data/audio.js',
   './assets/js/i18n.js',
   './assets/js/store.js',
+  './assets/js/usage.js',
   './assets/js/ui.js',
   './assets/js/speak.js',
   './assets/js/voice.js',

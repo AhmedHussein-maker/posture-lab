@@ -11,6 +11,8 @@
  */
 import { ar, esc, icon, toast } from '../ui.js';
 import { MEASURE } from '../data/measure.js';
+import { usage } from '../usage.js';
+import { store } from '../store.js';
 
 const KEY = 'pl-measure-v1';
 const CODE_RE = /^[A-Za-z]-?\d{4}-?\d{1,4}$/;
@@ -493,6 +495,33 @@ function exportCsv(db, code) {
   } else {
     push('لم يُكمل');
   }
+  // ---------- سجل الاستخدام (محلي بالكامل) ----------
+  const u = usage.get();
+  push('');
+  push('سجل الاستخدام');
+  push('أول استخدام', u.firstAt || '—', 'آخر استخدام', u.lastAt || '—');
+  push('إجمالي زمن الاستخدام (دقيقة)', Math.round((u.totalSec || 0) / 60), 'عدد الجلسات', (u.sessions || []).length);
+  push('مرات تشغيل الصوت', u.audioPlays || 0, 'مرات تشغيل الفيديو', u.videoPlays || 0);
+  push('');
+  push('الشاشات المفتوحة', 'عدد المرات');
+  Object.keys(u.screens || {}).sort().forEach(k => push(k, u.screens[k]));
+  push('');
+  push('الجلسات', 'التاريخ', 'الثواني');
+  (u.sessions || []).forEach((x, i) => push(i + 1, x.at, x.sec));
+  const st = store.get();
+  push('');
+  push('الدروس المكتملة', 'الدرس', 'التاريخ');
+  Object.keys(st.lessons || {}).sort().forEach(k => push(k.split('-')[0], k, (st.lessons[k] || {}).at || ''));
+  push('');
+  push('محاولات اختبارات الوحدات', 'الوحدة', 'الدرجة', 'من', 'التاريخ');
+  Object.keys(st.quizzes || {}).sort().forEach(unit => (st.quizzes[unit] || []).forEach((a, i) => {
+    push(i + 1, unit, a.score, a.total, a.at || '');
+  }));
+  Object.keys(st.unitTests || {}).sort().forEach(unit => {
+    const t2 = st.unitTests[unit] || {};
+    if (t2.best) push('اختبار نهاية الوحدة', unit, t2.best.score, t2.best.total, t2.best.at || '');
+  });
+
   const csv = '\uFEFF' + rows.join('\r\n') + '\r\n';
   const name = `${code}.csv`;
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
