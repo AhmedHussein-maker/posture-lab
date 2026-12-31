@@ -1045,3 +1045,11 @@ html[data-theme="dark"] .btn.btn--ghost{background-color:var(--card);color:var(-
 .input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);
   color:var(--ink);font:inherit;font-size:1rem}
 .quiz-head{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+
+/* الملاحق: صور الكتاب */
+.apx-list{display:flex;flex-direction:column;gap:14px;margin:8px 0 18px}
+.apx{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.apx__img{display:block;width:100%;height:auto;background:#fff}
+.apx__cap{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px}
+.apx__t{font-size:0.8125rem;line-height:1.8;color:var(--ink);text-align:right}
+.apx__p{flex-shrink:0;font-size:0.75rem;color:var(--muted);background:var(--surface-2, #eef2f7);border-radius:999px;padding:2px 10px;white-space:nowrap}

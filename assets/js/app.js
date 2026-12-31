@@ -13,6 +13,7 @@ import { progressScreen } from './screens/progress.js';
 import { toolkitScreen } from './screens/toolkit.js';
 import { readScreen } from './screens/read.js';
 import { measureScreen, measureTestScreen, measureMotivationScreen } from './screens/measure.js';
+import { appendixScreen } from './screens/appendix.js';
 import { applyLang, translateTree, t } from './i18n.js';
 import { usage } from './usage.js';
 
@@ -43,6 +44,7 @@ function resolve(path) {
   if (path === '/settings') return settingsScreen();
   if (path === '/plan') return planScreen();
   if (path === '/balance') return balanceScreen();
+  if (path === '/appendix') return appendixScreen();
   if (path === '/measure') return measureScreen();
   if (path === '/measure/motivation') return measureMotivationScreen();
   if (path === '/measure/pre') return measureTestScreen('pre');

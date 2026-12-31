@@ -100,7 +100,12 @@ export function homeScreen() {
           <span class="tool__title">حقيبة الأدوات</span>
           <span class="tool__sub">نماذج الملاحظة والتحويل</span>
         </a>
-        <a class="tool" href="#/measure" style="grid-column:1 / -1">
+        <a class="tool" href="#/appendix">
+          <span class="tool__icon">${icon('book', 19)}</span>
+          <span class="tool__title">الملاحق</span>
+          <span class="tool__sub">صور الكتاب: الغلاف والمقدمة وملحق (ط)</span>
+        </a>
+        <a class="tool" href="#/measure">
           <span class="tool__icon">${icon('quiz', 19)}</span>
           <span class="tool__title">أداة القياس (قبلي/بعدي)</span>
           <span class="tool__sub">بكود الطالبة · نموذجان (أ) و(ب) · مقياس الدافعية</span>
