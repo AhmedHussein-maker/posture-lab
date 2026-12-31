@@ -66,7 +66,7 @@ export function settingsScreen() {
           <span class="version__k">تاريخ البناء</span>
           <span class="version__v" dir="rtl">${esc(en ? CONFIG.buildDateEn : CONFIG.buildDate)}</span>
         </div>
-        <p class="note" style="margin-top:10px">هذا هو الإصدار العامل على الجهاز الآن. إن لم يكن محدَّثًا، يُغلق التطبيق ويُفتح مرة أخرى — يتحدّث تلقائيًا من أول فتحة.</p>
+        <p class="note" style="margin-top:10px">هذا هو الإصدار العامل على الجهاز الآن. التطبيق يتحدّث تلقائيًا: النسخة الجديدة تتنزّل في الخلفية وتُفعّل عند وصولك للشاشة الرئيسية، ولا يُقاطع درسًا أو اختبارًا مفتوحًا.</p>
         <button class="btn btn--ghost btn--block" data-action="force-update" style="margin-top:10px">تحديث إجباري لأحدث نسخة</button>
       </div>
 
