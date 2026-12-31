@@ -240,6 +240,14 @@ async function boot() {
     window.addEventListener('load', async () => {
       try {
         reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        // أول ما نسخة جديدة تخلص تنصيب وهي مستنية، نطلب تفعيلها فورًا لو إحنا على الرئيسية.
+        reg.addEventListener('updatefound', () => {
+          const w = reg.installing;
+          if (!w) return;
+          w.addEventListener('statechange', () => {
+            if (w.state === 'installed' && navigator.serviceWorker.controller) askActivate();
+          });
+        });
         await reg.update();
         askActivate();
         tryReload();
