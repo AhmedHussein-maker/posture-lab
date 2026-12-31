@@ -33,6 +33,28 @@
     <div style="padding:24px;text-align:center">التطبيق يحتاج تشغيل JavaScript.</div>
   </noscript>
 
+  <script>
+    // تحديث ذاتي: لو فيه نسخة جديدة مستنية، فعّلها وأعد تحميل الصفحة مرة واحدة بس.
+    // لو الـSW الجديد خد مكان القديم (controllerchange)، نعمل reload واحد.
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      var KEY = 'pl-sw-reloaded';
+      var hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController) { hadController = true; return; }
+        if (sessionStorage.getItem(KEY)) return;
+        sessionStorage.setItem(KEY, '1');
+        location.reload();
+      });
+      window.addEventListener('load', function () {
+        setTimeout(function () { sessionStorage.removeItem(KEY); }, 4000);
+        navigator.serviceWorker.getRegistration().then(function (reg) {
+          if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }).catch(function () {});
+      });
+    })();
+  </script>
+
   <script type="module" src="./assets/js/app.js"></script>
 </body>
 </html>

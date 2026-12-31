@@ -9,7 +9,7 @@
  * من نفس الأصل بعد أول تحميل). كده التثبيت الأول يفضل خفيف والفيديو يشتغل
  * أوفلاين بعد أول مشاهدة.
  */
-const CACHE_VERSION = 'posture-lab-v120';
+const CACHE_VERSION = 'posture-lab-v121';
 
 const PRECACHE = [
   './',
@@ -84,11 +84,34 @@ const PRECACHE = [
   './media/balance-walk.jpg'
 ];
 
+// ملفات أساسية: لو أي واحد منها فشل، منمسحش الكاش القديم عشان التطبيق ما يقعش.
+const CORE = [
+  './index.html',
+  './assets/js/app.js',
+  './assets/js/config.js',
+  './assets/css/app.css'
+];
+
+// التثبيت: كل ملف لوحده بـtry/catch — ملف واحد بايظ ما يوقفش تثبيت الـSW كله،
+// وبعد كده بنفعّل النسخة الجديدة فورًا (skipWaiting) عشان التحديث يوصل للجهاز.
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_VERSION)
-      .then(cache => cache.addAll(PRECACHE))
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_VERSION);
+    const failed = [];
+    await Promise.all(PRECACHE.map(async url => {
+      try {
+        const res = await fetch(new Request(url, { cache: 'reload' }));
+        if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+        await cache.put(url, res);
+      } catch (err) {
+        failed.push(url);
+      }
+    }));
+    const coreOk = await Promise.all(CORE.map(async u => Boolean(await cache.match(u))));
+    self.__plCoreOk = coreOk.every(Boolean);
+    if (failed.length) console.warn('[sw] precache failed:', failed.join(', '));
+    await self.skipWaiting();
+  })());
 });
 
 // النسخة الجديدة تستنى لحد ما التطبيق يقرر يحدّث (عشان ما نكسرش شغل الطالبة).
@@ -97,11 +120,18 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const cache = await caches.open(CACHE_VERSION);
+    const coreOk = await Promise.all(CORE.map(async u => Boolean(await cache.match(u))));
+    // منمسحش الكاش القديم إلا لو النسخة الجديدة كاملة — وإلا نسيبه بديل مؤقت.
+    if (!coreOk.every(Boolean)) {
+      console.warn('[sw] core files missing, keeping old caches');
+      return;
+    }
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE_VERSION).map(k => caches.delete(k)));
+  })());
 });
 
 self.addEventListener('fetch', event => {
@@ -111,25 +141,25 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // التنقل بين المسارات: قدّم الصفحة من الكاش حتى بلا شبكة
+  // التنقل بين المسارات: الشبكة الأول (عشان أي نشر جديد يظهر فورًا)،
+  // والكاش بديل لما النت يقطع أو الشبكة تتأخر.
   if (req.mode === 'navigate') {
-    // مخرج طوارئ: ?fresh=1 يجيب أحدث نسخة من الشبكة ويحدّث الكاش فورًا.
-    // يفيد لما جهاز فيه نسخة قديمة معلّقة ومش بيتحدّث لوحده.
-    if (url.searchParams.has('fresh')) {
-      event.respondWith(
-        fetch(req, { cache: 'reload' })
-          .then(res => {
-            const copy = res.clone();
-            caches.open(CACHE_VERSION).then(c => c.put('./index.html', copy));
-            return res;
-          })
-          .catch(() => caches.match('./index.html'))
-      );
-      return;
-    }
-    event.respondWith(
-      caches.match('./index.html').then(hit => hit || fetch(req).catch(() => caches.match('./')))
-    );
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_VERSION);
+      const timeout = new Promise(resolve => setTimeout(() => resolve(null), 4000));
+      try {
+        const net = await Promise.race([fetch(req, { cache: 'no-store' }), timeout]);
+        if (net && net.ok) {
+          cache.put('./index.html', net.clone());
+          return net;
+        }
+      } catch (err) { /* الشبكة وقعت — نكمل للكاش */ }
+      const hit = await cache.match('./index.html');
+      if (hit) return hit;
+      try { return await fetch(req); } catch (err) {
+        return new Response('<h1>التطبيق غير متصل</h1>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+    })());
     return;
   }
 
