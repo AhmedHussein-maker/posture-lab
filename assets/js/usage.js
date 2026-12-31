@@ -21,13 +21,32 @@ function load() {
 function save(v) {
   try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* المساحة ضاقت — مش مشكلة */ }
 }
-let startedAt = null;
-let lastEnd = 0;
+let lastMark = null;
+let curSession = null;
+
+/** يحتسب الزمن المنقضي منذ آخر نقطة ويضيفه للجلسة الحالية (بدون انتظار إخفاء الصفحة). */
+function accrue() {
+  const now = Date.now();
+  if (lastMark === null) { lastMark = now; return; }
+  const sec = Math.round((now - lastMark) / 1000);
+  lastMark = now;
+  if (sec < 1) return;
+  const v = load();
+  v.totalSec = (v.totalSec || 0) + sec;
+  const iso = new Date(now).toISOString();
+  if (!curSession) { curSession = { at: iso, sec: 0 }; v.sessions.push(curSession); }
+  curSession.sec += sec;
+  if (v.sessions.length > MAX_SESSIONS) { v.sessions = v.sessions.slice(-MAX_SESSIONS); curSession = v.sessions[v.sessions.length - 1]; }
+  v.lastAt = iso;
+  if (!v.firstAt) v.firstAt = iso;
+  save(v);
+}
 
 export const usage = {
   /** شاشة اتفتحت (المسار زي /lesson/1/1). */
   screen(path) {
     if (!path || path === '/consent') return;
+    accrue();
     const v = load();
     v.screens[path] = (v.screens[path] || 0) + 1;
     const now = new Date().toISOString();
@@ -45,25 +64,13 @@ export const usage = {
   },
   /** بداية جلسة استخدام. */
   start() {
-    if (startedAt) return;
-    startedAt = Date.now();
+    if (lastMark === null) { lastMark = Date.now(); curSession = null; }
   },
   /** نهاية الجلسة: تُسجَّل مرة واحدة حتى لو الإخفاء اتنادى أكتر من مرة. */
   end() {
-    if (!startedAt) return;
-    const sec = Math.round((Date.now() - startedAt) / 1000);
-    startedAt = null;
-    if (sec < 2) return;
-    if (Date.now() - lastEnd < 1500) return;
-    lastEnd = Date.now();
-    const v = load();
-    const now = new Date().toISOString();
-    v.sessions.push({ at: now, sec });
-    if (v.sessions.length > MAX_SESSIONS) v.sessions = v.sessions.slice(-MAX_SESSIONS);
-    v.totalSec = (v.totalSec || 0) + sec;
-    v.lastAt = now;
-    if (!v.firstAt) v.firstAt = now;
-    save(v);
+    accrue();
+    lastMark = null;
+    curSession = null;
   },
   get() { return load(); }
 };
