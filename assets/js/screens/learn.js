@@ -7,6 +7,7 @@ import { mediaSlot, mountMedia } from '../media.js';
 import { ttsSupported, whenVoicesReady, speak, stop, voiceName } from '../speak.js';
 import { t } from '../i18n.js';
 import { LESSON_AUDIO } from '../data/audio.js';
+import { BOOK_IMAGES } from '../data/book-images.js';
 
 /* ------------------------------ الوحدات ------------------------------ */
 export function unitsScreen() {
@@ -248,6 +249,41 @@ export function lessonScreen(unitId, lessonN) {
   const isLastInUnit = !next || next.unitId !== u.id;
 
   const blockList = renderBlockList(l.body || []);
+
+  // صور الكتاب: تُدرج بعد الفقرة التي تليها في الكتاب، بالترتيب.
+  const bookImgs = BOOK_IMAGES[`${u.id}-${l.n}`] || [];
+  if (bookImgs.length) {
+    const figHtml = im => `<figure class="book-fig">
+        <img src="./${im.file}" alt="${esc(im.caption || 'صورة من الكتاب')}" loading="lazy" decoding="async" width="${im.w}" height="${im.h}">
+        ${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}
+      </figure>`;
+    const bodySrc = l.body || [];
+    // نفس منطق renderBlockList في حذف سطر عنوان الجدول المكرر، لتبقى الفهارس متطابقة.
+    const nm = x => String(x || '').replace(/[\s«»"'’‘.:؟!،,()\[\]]/g, '');
+    const drop = new Set();
+    bodySrc.forEach((b, i) => {
+      if (b.type !== 'p') return;
+      const nx = bodySrc[i + 1];
+      if (!nx || nx.type !== 'table' || !nx.caption) return;
+      const a = nm(b.text), c = nm(nx.caption);
+      if (a && c && (a === c || (a.length > 12 && (a.includes(c) || c.includes(a))))) drop.add(i);
+    });
+    const placed = new Set();
+    const rebuilt = [];
+    let j = 0;
+    bodySrc.forEach((b, i) => {
+      if (drop.has(i)) return;
+      if (j < blockList.length) rebuilt.push(blockList[j++]);
+      const text = String(b.text || '');
+      bookImgs.forEach((im, k) => {
+        if (placed.has(k)) return;
+        if (im.after && text && text.startsWith(im.after.slice(0, 40))) { rebuilt.push(figHtml(im)); placed.add(k); }
+      });
+    });
+    while (j < blockList.length) rebuilt.push(blockList[j++]);
+    bookImgs.forEach((im, k) => { if (!placed.has(k)) rebuilt.push(figHtml(im)); });
+    blockList.length = 0; blockList.push(...rebuilt);
+  }
 
   // الوسائط ملاصقة للنص: بعد أول فقرة، لا في آخر الشاشة.
   const firstTextIdx = (l.body || []).findIndex(b => b.type === 'p');
