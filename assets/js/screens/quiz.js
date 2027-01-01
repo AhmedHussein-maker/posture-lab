@@ -68,6 +68,23 @@ export function quizScreen(unitId, opts = {}) {
   if (!all.length) return null;
 
   const gate = Boolean(opts.gate);
+  // اختبار نهاية الوحدة لا يُفتح إلا بعد فتح وحدته نفسها (اجتياز اختبار الوحدة السابقة).
+  if (gate && !store.isUnitUnlocked(u.id)) {
+    const prevId = u.id - 1;
+    return {
+      tab: 'units',
+      title: `اختبار الوحدة ${ar(u.id)}`,
+      appbar: { title: `اختبار الوحدة ${ar(u.id)}`, sub: 'مقفل', back: `#/unit/${u.id}` },
+      body: `
+        <div class="card center" style="margin-top:10px;padding:26px 18px">
+          <div class="lock-ico">${icon('lock', 30)}</div>
+          <div class="card__title" style="margin-top:12px">اختبار الوحدة ${ar(u.id)} مقفل</div>
+          <p class="sub" style="margin-top:8px;line-height:1.85">لازم تجتازي اختبار الوحدة ${ar(prevId)} بنسبة ${pct(store.passThreshold())} على الأقل، وبعدها يتفتح.</p>
+          <div class="btn-row" style="margin-top:16px"><a class="btn btn--block" href="#/test/${prevId}">اختبار الوحدة ${ar(prevId)}</a></div>
+          <div class="btn-row"><a class="btn btn--ghost btn--block" href="#/unit/${prevId}">رجوع للوحدة ${ar(prevId)}</a></div>
+        </div>`
+    };
+  }
   // اختبار نهاية الوحدة: عيّنة عشوائية من البنك (١٠ أسئلة) بدل البنك كله،
   // فالمحاولة تبقى معقولة الطول والبنك يفضل للتدريب في شاشة بنك الأسئلة.
   // ١٥ سؤالًا لو البنك ٥٠+ (طلب الدكتور)، وإلا ١٠، وكل محاولة بعيّنة مختلفة.

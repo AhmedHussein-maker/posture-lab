@@ -50,15 +50,19 @@ function weekNote(w) {
 function lessonRows(w) {
   return w.lessons.map(l => {
     const isDone = store.isLessonDone(l.unit, l.n);
-    return `<a class="row" href="#/lesson/${l.unit}/${l.n}">
+    // درس في وحدة لسه مقفلة: يظهر في الخطة لكن من غير رابط، لحد ما تُفتح وحدته.
+    const locked = !store.isUnitUnlocked(l.unit);
+    const inner = `
       <span class="row__num ${isDone ? 'row__num--done' : ''}">${isDone ? icon('check', 15) : ar(l.n)}</span>
       <span class="row__body">
         <span class="row__title" data-ar-content dir="rtl">${esc(l.title)}</span>
-        <span class="row__meta">الوحدة ${ar(l.unit)} · الدرس ${ar(l.n)}</span>
+        <span class="row__meta">الوحدة ${ar(l.unit)} · الدرس ${ar(l.n)}${locked ? ' · مقفل' : ''}</span>
       </span>
       <span class="row__page">ص ${esc(pr(l.pages))}</span>
-      <span class="row__chev">${icon('chevronLeft', 18)}</span>
-    </a>`;
+      <span class="row__chev">${locked ? icon('lock', 16) : icon('chevronLeft', 18)}</span>`;
+    return locked
+      ? `<div class="row row--locked">${inner}</div>`
+      : `<a class="row" href="#/lesson/${l.unit}/${l.n}">${inner}</a>`;
   }).join('');
 }
 
