@@ -230,6 +230,33 @@ async function boot() {
       }
     });
   }
+  // حماية من نسخة قديمة متخزنة: رقم البناء اللي في sw.js المنشور لازم يطابق رقم
+  // البناء اللي الكود الشغال نفسه شايله. لو اختلفوا يبقى الكاش بيخدم ملفات JS قديمة
+  // حتى لو رقم البناء في الإعدادات جديد — نمسح الكاش والـSW ونعيد الفتح مرة واحدة.
+  const BUILD = String(CONFIG.buildId || '');
+  const GUARD = 'pl-build-guard';
+  async function checkBuildMatch() {
+    try {
+      const last = Number(localStorage.getItem(GUARD) || 0);
+      if (Date.now() - last < 60000) return;
+      const res = await fetch('./sw.js', { cache: 'no-store' });
+      if (!res.ok) return;
+      const m = (await res.text()).match(/posture-lab-(v\d+)/i);
+      if (!m || !BUILD) return;
+      if (m[1].toLowerCase() === BUILD.toLowerCase()) return;
+      localStorage.setItem(GUARD, String(Date.now()));
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+      if (window.caches) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      location.replace(location.pathname + '?fresh=1&t=' + Date.now());
+    } catch (e) { /* مفيش شبكة — نكمل عادي */ }
+  }
+  setTimeout(checkBuildMatch, 1500);
 }
 
 boot();
