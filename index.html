@@ -1,4 +1,4 @@
-<!-- rebuild 2027-01-01 v133 -->
+<!-- rebuild 2027-01-01 v134 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
@@ -53,6 +53,38 @@
           if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
         }).catch(function () {});
       });
+    })();
+  </script>
+
+  <script>
+    // شبكة أمان ضد الشاشة البيضاء: لو التطبيق ما اشتغلش خلال ٦ ثواني، نعرض زر تحديث
+    // يمسح الكاش والـservice worker ويعيد الفتح من الشبكة. لا صفحة بيضاء بعد اليوم.
+    (function () {
+      setTimeout(function () {
+        var v = document.getElementById('view');
+        if (v && v.innerHTML.trim()) return;
+        var box = document.createElement('div');
+        box.setAttribute('id', 'plFixBox');
+        box.style.cssText = 'position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:26px;text-align:center;background:#F3F7FC;color:#16283a;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif';
+        box.innerHTML = '<div style="font-size:1.0625rem;line-height:2;max-width:22rem">التطبيق محتاج تحديث سريع. اضغط الزر تحت وهيرجع يفتح عادي.</div>'
+          + '<button id="plFixBtn" style="padding:14px 26px;border-radius:14px;border:0;background:#1d6fd4;color:#fff;font:inherit;font-size:1.0625rem;font-weight:700">تحديث الآن</button>';
+        document.body.appendChild(box);
+        document.getElementById('plFixBtn').addEventListener('click', async function () {
+          var b = document.getElementById('plFixBtn');
+          if (b) { b.disabled = true; b.textContent = 'جارٍ التحديث…'; }
+          try {
+            if ('serviceWorker' in navigator) {
+              var regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map(function (r) { return r.unregister(); }));
+            }
+            if (window.caches) {
+              var keys = await caches.keys();
+              await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            }
+          } catch (e) { /* نكمل بالتحميل من الشبكة */ }
+          location.replace(location.pathname + '?fresh=1&t=' + Date.now());
+        });
+      }, 6000);
     })();
   </script>
 
