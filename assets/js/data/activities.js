@@ -35,34 +35,34 @@ export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "c
    temp: true = الفيديو نسخة مؤقتة (البيانات بس، مش ظاهر للطالبة) — يُستبدل بكليب مطابق. */
 export const ACTIVITY_VIDEOS = {
   // 7: { file: 'media/act-07.mp4', cover: 'media/act-07.jpg', seconds: 38 }
-  1: { file: 'media/act-1-wm.mp4', cover: 'media/act-1.jpg', seconds: 8, w: 720, h: 1280 },
-  2: { file: 'media/act-2-wm.mp4', cover: 'media/act-2.jpg', seconds: 8, w: 720, h: 1280 },
-  3: { file: 'media/act-3-wm.mp4', cover: 'media/act-3.jpg', seconds: 8, w: 720, h: 1280 },
+  1: { file: 'media/act-1-vo.mp4', cover: 'media/act-1-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  2: { file: 'media/act-2-vo.mp4', cover: 'media/act-2-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  3: { file: 'media/act-3-vo.mp4', cover: 'media/act-3-vo.jpg', seconds: 8, w: 720, h: 1280  },
   // ٤: مشال — الكليب المعتمد من الدكتور (١ يناير ٢٠٢٧): كيس رمل على الرأس والمشي بجذع مستقيم.
   // (القديم act-4.mp4 كان بيشيل صندوق خشب بالذراعين واترفض.)
-  4: { file: 'media/act-4-wm.mp4', cover: 'media/act-4-wm.jpg', seconds: 8, w: 720, h: 1280 },
-  5: { file: 'media/act-5-wm.mp4', cover: 'media/act-5.jpg', seconds: 8, w: 720, h: 1280 },
-  6: { file: 'media/act-6-wm.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
-  7: { file: 'media/act-7-wm.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
-  8: { file: 'media/act-8-wm.mp4', cover: 'media/act-8.jpg', seconds: 8, w: 720, h: 1280 },
-  9: { file: 'media/act-9-wm.mp4', cover: 'media/act-9-wm.jpg', seconds: 8, w: 720, h: 1280 },
+  4: { file: 'media/act-4-vo.mp4', cover: 'media/act-4-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  5: { file: 'media/act-5-vo.mp4', cover: 'media/act-5-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  6: { file: 'media/act-6-vo.mp4', cover: 'media/act-6-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  7: { file: 'media/act-7-vo.mp4', cover: 'media/act-7-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  8: { file: 'media/act-8-vo.mp4', cover: 'media/act-8-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  9: { file: 'media/act-9-vo.mp4', cover: 'media/act-9-vo.jpg', seconds: 8, w: 720, h: 1280  },
   // ١١: نسخة مؤقتة — الكليب الحالي بيوضّح النزول والزحف والوقوف، لكن الحاجز قصير
   // والولد بيعدّي جنبه مش تحته. في انتظار إعادة الكليب بحاجز يبان الضهر تحته وهو بيعدّي.
-  11: { file: 'media/act-11-wm.mp4', cover: 'media/act-11.jpg', seconds: 8, w: 720, h: 1280, temp: true,
+  11: { file: 'media/act-11-vo.mp4', cover: 'media/act-11-vo.jpg', seconds: 8, w: 720, h: 1280, temp: true,
         tempNote: 'نسخة مؤقتة — الكليب مش بيوضّح المرور تحت حاجز منخفض؛ في انتظار نسخة بديلة' },
-  10: { file: 'media/act-10-wm.mp4', cover: 'media/act-10.jpg', seconds: 8, w: 720, h: 1280 },
-  12: { file: 'media/act-12-wm.mp4', cover: 'media/act-12.jpg', seconds: 42 },
-  13: { file: 'media/act-13-wm.mp4', cover: 'media/act-13.jpg', seconds: 8, w: 720, h: 1280 },
+  10: { file: 'media/act-10-vo.mp4', cover: 'media/act-10-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  12: { file: 'media/act-12-vo.mp4', cover: 'media/act-12-vo.jpg', seconds: 42  },
+  13: { file: 'media/act-13-vo.mp4', cover: 'media/act-13-vo.jpg', seconds: 8, w: 720, h: 1280  },
 
 
 
-  14: { file: 'media/act-14-wm.mp4', cover: 'media/act-14.jpg', seconds: 8, w: 720, h: 1280 },
-  15: { file: 'media/act-15-v2-wm.mp4', cover: 'media/act-15-v2.jpg', seconds: 8, w: 720, h: 1280 },
-  16: { file: 'media/act-16-wm.mp4', cover: 'media/act-16.jpg', seconds: 8, w: 720, h: 1280 },
-  17: { file: 'media/act-17-wm.mp4', cover: 'media/act-17.jpg', seconds: 8, w: 720, h: 1280 },
-  18: { file: 'media/act-18-wm.mp4', cover: 'media/act-18.jpg', seconds: 8, w: 720, h: 1280 },
-  19: { file: 'media/act-19-v2-wm.mp4', cover: 'media/act-19-v2.jpg', seconds: 8, w: 720, h: 1280 },
-  21: { file: 'media/act-21-v2-wm.mp4', cover: 'media/act-21-v2.jpg', seconds: 8, w: 720, h: 1280 },
+  14: { file: 'media/act-14-vo.mp4', cover: 'media/act-14-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  15: { file: 'media/act-15-vo.mp4', cover: 'media/act-15-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  16: { file: 'media/act-16-vo.mp4', cover: 'media/act-16-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  17: { file: 'media/act-17-vo.mp4', cover: 'media/act-17-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  18: { file: 'media/act-18-vo.mp4', cover: 'media/act-18-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  19: { file: 'media/act-19-vo.mp4', cover: 'media/act-19-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  21: { file: 'media/act-21-vo.mp4', cover: 'media/act-21-vo.jpg', seconds: 8, w: 720, h: 1280  },
 };
 
 /** فيديو النشاط الفعلي: الخاص بيه لو وصل، وإلا الفيديو القديم المشترك لو موجود. */
