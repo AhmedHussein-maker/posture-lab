@@ -38,9 +38,9 @@ export const ACTIVITY_VIDEOS = {
   1: { file: 'media/act-1-wm.mp4', cover: 'media/act-1.jpg', seconds: 8, w: 720, h: 1280 },
   2: { file: 'media/act-2-wm.mp4', cover: 'media/act-2.jpg', seconds: 8, w: 720, h: 1280 },
   3: { file: 'media/act-3-wm.mp4', cover: 'media/act-3.jpg', seconds: 8, w: 720, h: 1280 },
-  // ٤: مشال — الكليب اللي كان مركّب (بيشيل صندوق خشب بالذراعين) مش بتاع النشاط
-  // (النشاط: كيس رمل خفيف على الرأس والمشي بجذع مستقيم). بانتظار كليب النشاط الصحيح.
-  // 4: { file: 'media/act-4.mp4', cover: 'media/act-4.jpg', seconds: 8, w: 720, h: 1280 },
+  // ٤: مشال — الكليب المعتمد من الدكتور (١ يناير ٢٠٢٧): كيس رمل على الرأس والمشي بجذع مستقيم.
+  // (القديم act-4.mp4 كان بيشيل صندوق خشب بالذراعين واترفض.)
+  4: { file: 'media/act-4-wm.mp4', cover: 'media/act-4-wm.jpg', seconds: 8, w: 720, h: 1280 },
   5: { file: 'media/act-5-wm.mp4', cover: 'media/act-5.jpg', seconds: 8, w: 720, h: 1280 },
   6: { file: 'media/act-6-wm.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
   7: { file: 'media/act-7-wm.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
