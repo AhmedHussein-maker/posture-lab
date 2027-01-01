@@ -45,6 +45,7 @@ export const ACTIVITY_VIDEOS = {
   6: { file: 'media/act-6-wm.mp4', cover: 'media/act-6.jpg', seconds: 8, w: 720, h: 1280 },
   7: { file: 'media/act-7-wm.mp4', cover: 'media/act-7.jpg', seconds: 8, w: 720, h: 1280 },
   8: { file: 'media/act-8-wm.mp4', cover: 'media/act-8.jpg', seconds: 8, w: 720, h: 1280 },
+  9: { file: 'media/act-9-wm.mp4', cover: 'media/act-9-wm.jpg', seconds: 8, w: 720, h: 1280 },
   // ١١: نسخة مؤقتة — الكليب الحالي بيوضّح النزول والزحف والوقوف، لكن الحاجز قصير
   // والولد بيعدّي جنبه مش تحته. في انتظار إعادة الكليب بحاجز يبان الضهر تحته وهو بيعدّي.
   11: { file: 'media/act-11-wm.mp4', cover: 'media/act-11.jpg', seconds: 8, w: 720, h: 1280, temp: true,
