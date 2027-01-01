@@ -171,7 +171,14 @@ export const store = {
   isUnitUnlocked(unitId) {
     const id = Number(unitId);
     if (id <= 1) return true;
-    return this.unitPassed(id) || this.unitPassed(id - 1);
+    // القفل يمنع التقدّم للأمام بس، ومينفعش يمنع الرجوع:
+    // ١) وحدة عدّت اختبارها تفضل مفتوحة للمراجعة.
+    if (this.unitPassed(id)) return true;
+    // ٢) أي وحدة فيها تقدّم (درس واحد مكتمل أو أكتر) تفضل مفتوحة مهما كان حال اللي قبلها.
+    const u = getUnit(id);
+    if (u && u.lessons.some(l => this.isLessonDone(id, l.n))) return true;
+    // ٣) غير كده: تتفتح باجتياز الوحدة اللي قبلها.
+    return this.unitPassed(id - 1);
   },
   unitGate(unitId) {
     const u = getUnit(unitId);
