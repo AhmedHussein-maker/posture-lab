@@ -268,9 +268,12 @@ async function boot() {
     try {
       const last = Number(localStorage.getItem(GUARD) || 0);
       if (Date.now() - last < 60000) return;
-      const res = await fetch('./sw.js', { cache: 'no-store' });
+      // المقارنة مع نسخة config.js اللي على السيرفر (مش sw.js): لو السيرفر لسه
+      // بيخدم نفس النسخة اللي شغالة، مفيش حاجة نعملها — كده مفيش إعادة تحميل متكررة
+      // وقت ما السيرفر بيتأخر في نشر نسخة جديدة.
+      const res = await fetch('./assets/js/config.js', { cache: 'no-store' });
       if (!res.ok) return;
-      const m = (await res.text()).match(/posture-lab-(v\d+)/i);
+      const m = (await res.text()).match(/buildId:\s*'([^']+)'/);
       if (!m || !BUILD) return;
       if (m[1].toLowerCase() === BUILD.toLowerCase()) return;
       localStorage.setItem(GUARD, String(Date.now()));
