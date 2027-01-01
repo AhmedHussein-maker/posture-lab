@@ -182,6 +182,31 @@ export const store = {
     return done === u.lessons.length ? 'ready' : 'open';
   },
 
+  /* ---------- إصلاح ترتيب الوحدات ---------- */
+  /** وحدات اتسجل اجتياز اختبارها قبل ما دروسها تكتمل — أثر أي محاولة قديمة من غير دروس. */
+  unitOrderIssues() {
+    const out = [];
+    for (const u of UNITS) {
+      const t = state.unitTests[String(u.id)];
+      if (!t || !t.passed) continue;
+      const done = u.lessons.filter(l => this.isLessonDone(u.id, l.n)).length;
+      if (done < u.lessons.length) out.push({ unitId: u.id, ordinal: u.ordinal, done, total: u.lessons.length });
+    }
+    return out;
+  },
+  /** يمسح تسجيل الاجتياز للوحدات الناقصة فقط. الدروس المكتملة وسجل المحاولات يفضلوا زي ما هم. */
+  async repairUnitOrder() {
+    const issues = this.unitOrderIssues();
+    if (!issues.length) return { cleared: [], lessonsKept: completedCount() };
+    await this._commit(s => {
+      for (const it of issues) {
+        const k = String(it.unitId);
+        if (s.unitTests[k]) { s.unitTests[k].passed = false; s.unitTests[k].passedAt = null; }
+      }
+    });
+    return { cleared: issues.map(i => i.unitId), lessonsKept: completedCount() };
+  },
+
   /* ---------- المظهر ---------- */
   theme() { return state.theme; },
   async setTheme(t) { return this._commit(s => { s.theme = t; }); },

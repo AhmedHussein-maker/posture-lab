@@ -1,6 +1,6 @@
 /** الإعدادات: نسبة النجاح في اختبار نهاية الوحدة، والمظهر. */
 import { ar, pct, esc, icon } from '../ui.js';
-import { store } from '../store.js';
+import { store, completedCount } from '../store.js';
 import { CONFIG } from '../config.js';
 
 /**
@@ -105,6 +105,18 @@ export function settingsScreen() {
       </div>
 
       <div class="card">
+        <div class="card__title">ترتيب الوحدات</div>
+        <p style="font-size:0.875rem;line-height:1.85;color:var(--muted)">
+          لو وحدة اتفتحت قبل ما دروسها تكمّل (من محاولة اختبار قديمة)، هنا ترجع الأمور لترتيبها:
+          يتشال اجتياز اختبار الوحدات الناقصة، والدروس المكتملة تفضل زي ما هي.
+        </p>
+        <div class="btn-row" style="margin-top:12px">
+          <button class="btn btn--ghost btn--block" data-action="fix-order">إصلاح ترتيب الوحدات</button>
+        </div>
+        <div id="orderFixPanel" hidden></div>
+      </div>
+
+      <div class="card">
         <div class="card__title">بياناتك</div>
         <p style="font-size:0.875rem;line-height:1.85;color:var(--muted)">
           كل شيء محفوظ على جهازك وحده. للحذف النهائي: شاشة «تقدمي» ← «حذف بياناتي».
@@ -141,6 +153,39 @@ export function settingsScreen() {
         const base = location.href.split('?')[0].split('#')[0];
         location.replace(base + '?fresh=1');
       });
+
+      const fixBtn = root.querySelector('[data-action="fix-order"]');
+      const panel = root.querySelector('#orderFixPanel');
+      if (fixBtn && panel) {
+        fixBtn.addEventListener('click', () => {
+          const issues = store.unitOrderIssues();
+          panel.hidden = false;
+          if (!issues.length) {
+            panel.innerHTML = '<p class="note" style="margin-top:12px">كل الوحدات في ترتيبها الصح — مفيش حاجة تتصلح.</p>';
+            return;
+          }
+          const list = issues.map(i => `<li>الوحدة ${ar(i.unitId)} — دروس مكتملة ${ar(i.done)} من ${ar(i.total)} — هيتشال اجتياز اختبارها وهتتقفل لحد ما الدروس تكمّل.</li>`).join('');
+          panel.innerHTML = `
+            <div class="callout" style="margin-top:12px">
+              <div class="callout__label">اللي هيتغير</div>
+              <ul style="margin:8px 0 0;padding-inline-start:18px;line-height:1.9">${list}</ul>
+              <p style="margin-top:8px">الدروس المكتملة (${ar(completedCount())}) هتفضل زي ما هي، وسجل المحاولات هيفضل، ومفيش أي درس هيتشال.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn--block" data-action="fix-order-confirm">تأكيد الإصلاح</button>
+              <button class="btn btn--ghost" data-action="fix-order-cancel">إلغاء</button>
+            </div>`;
+        });
+        panel.addEventListener('click', async e => {
+          if (e.target.closest('[data-action="fix-order-confirm"]')) {
+            const r = await store.repairUnitOrder();
+            panel.innerHTML = `<p class="note" style="margin-top:12px">تم الإصلاح: اتشال اجتياز ${ar(r.cleared.length)} وحدة (${r.cleared.map(n => ar(n)).join('، ')})، والدروس المكتملة (${ar(r.lessonsKept)}) فضلت زي ما هي.</p>
+              <div class="btn-row"><a class="btn btn--block" href="#/units">الوحدات</a></div>`;
+          } else if (e.target.closest('[data-action="fix-order-cancel"]')) {
+            panel.hidden = true; panel.innerHTML = '';
+          }
+        });
+      }
 
       root.querySelectorAll('[data-fs]').forEach(btn => {
         btn.addEventListener('click', async () => {

@@ -263,7 +263,10 @@ export function quizScreen(unitId, opts = {}) {
         } else if (state.i === qs.length - 1) {
           state.finished = true;
           await store.recordQuiz(u.id, state.correct, qs.length);
-          if (gate) await store.recordUnitTest(u.id, state.correct, qs.length);
+          // اجتياز الاختبار لا يُسجَّل إلا لو دروس الوحدة كلها مكتملة — الاختبار
+          // مش بديل عن الدروس، وأي محاولة قبل كده تبقى تدريبًا بدون تسجيل درجة.
+          const lessonsAllDone = u.lessons.every(l => store.isLessonDone(u.id, l.n));
+          if (gate && lessonsAllDone) await store.recordUnitTest(u.id, state.correct, qs.length);
           rerender();
         } else {
           state.i++;

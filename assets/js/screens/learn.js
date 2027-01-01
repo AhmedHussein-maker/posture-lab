@@ -124,7 +124,7 @@ export function unitScreen(unitId) {
           ? `اكتملت دروس الوحدة. الاختبار إلزامي، والنجاح ${pct(threshold)} أو أكثر يفتح الوحدة ${u.id < UNITS.length ? 'اللي بعدها' : 'وينهي المقرر'}.`
           : `يتفتح الاختبار بعد إكمال دروس الوحدة كلها (${ar(done)} من ${ar(u.lessons.length)}). النجاح ${pct(threshold)} أو أكثر.`}</p>
         <div class="btn-row" style="margin-top:12px">
-          <a class="btn btn--block ${gate === 'ready' ? '' : 'btn--ghost'}" href="#/test/${u.id}">${gate === 'ready' ? 'ابدأ اختبار الوحدة' : 'معاينة الاختبار'}</a>
+          <a class="btn btn--block ${gate === 'ready' ? '' : 'btn--ghost'}" href="${gate === 'ready' ? `#/test/${u.id}` : `#/quiz/${u.id}`}">${gate === 'ready' ? 'ابدأ اختبار الوحدة' : 'معاينة الاختبار (بدون درجة)'}</a>
         </div>
         ${test && test.best ? `<p class="gate__last">آخر محاولة: ${pct(test.lastPct)} — أقل من ${pct(threshold)}. تُراجَع الدروس وتُعاد المحاولة.</p>` : ''}
       </div>`;

@@ -191,8 +191,37 @@ function render() {
   cleanup = screen.cleanup || null;
 }
 
+/** إشعار «تم إصلاح ترتيب الوحدات» — مرة واحدة، ويقفل بزرار. */
+function showRepairNotice(count) {
+  if (document.getElementById('plRepairNotice')) return;
+  const box = document.createElement('div');
+  box.id = 'plRepairNotice';
+  box.setAttribute('dir', 'rtl');
+  box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:78px;z-index:9998;background:#1d6fd4;color:#fff;border-radius:14px;padding:14px 16px;line-height:1.8;box-shadow:0 10px 26px rgba(0,0,0,.2)';
+  box.innerHTML = '<div style="font-weight:700;margin-bottom:4px">تم إصلاح ترتيب الوحدات</div>'
+    + '<div style="font-size:0.9375rem">الوحدات اللي كانت اتفتحت قبل اكتمال دروسها رجعت لترتيبها (' + count + ' وحدة). دروسك المكتملة زي ما هي.</div>'
+    + '<button id="plRepairClose" style="margin-top:10px;background:#fff;color:#1d6fd4;border:0;border-radius:10px;padding:8px 20px;font:inherit;font-weight:700">تمام</button>';
+  document.body.appendChild(box);
+  const btn = box.querySelector('#plRepairClose');
+  if (btn) btn.addEventListener('click', () => box.remove());
+}
+
 async function boot() {
   await store.init();
+
+  // إصلاح تلقائي لمرة واحدة: لو وحدات اتفتحت قبل اكتمال دروسها (أثر محاولات قديمة)،
+  // يتصلح الترتيب مرة واحدة عند أول فتح بعد التحديث، ويظهر إشعار واضح.
+  try {
+    const ORDER_KEY = 'pl-order-fixed-v1';
+    if (store.hasConsent() && !localStorage.getItem(ORDER_KEY)) {
+      const issues = store.unitOrderIssues();
+      localStorage.setItem(ORDER_KEY, new Date().toISOString());
+      if (issues.length) {
+        const r = await store.repairUnitOrder();
+        showRepairNotice(r.cleared.length);
+      }
+    }
+  } catch (e) { /* التخزين مقفول — نكمل عادي */ }
   usage.start();
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') usage.end(); else usage.start();
