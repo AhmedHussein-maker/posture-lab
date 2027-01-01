@@ -389,7 +389,7 @@ export function lessonScreen(unitId, lessonN) {
         ${next && next.unitId === u.id
           ? `<a class="btn btn--ghost" href="#/lesson/${next.unitId}/${next.n}">التالي ${icon('chevronLeft', 16)}</a>`
           : (isLastInUnit
-              ? `<a class="btn" href="#/test/${u.id}">اختبار نهاية الوحدة ${icon('chevronLeft', 16)}</a>`
+              ? (store.unitGate(u.id) === 'passed' ? `<a class="btn" href="#/test/${u.id}">اختبار نهاية الوحدة ${icon('chevronLeft', 16)}</a>` : '')
               : (next ? `<a class="btn btn--ghost" href="#/unit/${next.unitId}">الوحدة ${ar(next.unitId)} ${icon('chevronLeft', 16)}</a>` : ''))}
       </div>
       ${isLastInUnit && store.unitGate(u.id) !== 'passed'
