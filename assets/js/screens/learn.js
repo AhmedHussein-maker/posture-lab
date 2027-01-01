@@ -388,11 +388,13 @@ export function lessonScreen(unitId, lessonN) {
         ${prev ? `<a class="btn btn--ghost" href="#/lesson/${prev.unitId}/${prev.n}">${icon('chevronRight', 16)} السابق</a>` : ''}
         ${next && next.unitId === u.id
           ? `<a class="btn btn--ghost" href="#/lesson/${next.unitId}/${next.n}">التالي ${icon('chevronLeft', 16)}</a>`
-          : (next
-              ? `<a class="btn btn--ghost" href="#/unit/${next.unitId}">الوحدة ${ar(next.unitId)} ${icon('chevronLeft', 16)}</a>`
-              : (isLastInUnit ? `<a class="btn" href="#/test/${u.id}">اختبار نهاية الوحدة ${icon('chevronLeft', 16)}</a>` : ''))}
+          : (isLastInUnit
+              ? `<a class="btn" href="#/test/${u.id}">اختبار نهاية الوحدة ${icon('chevronLeft', 16)}</a>`
+              : (next ? `<a class="btn btn--ghost" href="#/unit/${next.unitId}">الوحدة ${ar(next.unitId)} ${icon('chevronLeft', 16)}</a>` : ''))}
       </div>
-      ${isLastInUnit && store.unitGate(u.id) !== 'passed' ? `<div class="btn-row"><a class="btn btn--ghost btn--block" href="#/test/${u.id}">${icon('quiz', 16)} اختبار الوحدة ${ar(u.id)} (إلزامي)</a></div>` : ''}
+      ${isLastInUnit && store.unitGate(u.id) !== 'passed'
+        ? `<div class="btn-row"><a class="btn btn--ghost btn--block" href="#/test/${u.id}">${icon('quiz', 16)} اختبار الوحدة ${ar(u.id)} (إلزامي)</a></div>`
+        : (isLastInUnit && next ? `<div class="btn-row"><a class="btn btn--ghost btn--block" href="#/unit/${next.unitId}">الوحدة ${ar(next.unitId)} ${icon('chevronLeft', 16)}</a></div>` : '')}
       <p class="note note--center">صفحة ${ar(completedCount())} من ${ar(36)} درسًا مكتملًا في المقرر.</p>
     `,
     mount(root) {
