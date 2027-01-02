@@ -9,11 +9,13 @@ function mediaFor(a) {
     const own = a.image || {};
     const ownBase = own.file ? String(own.file).split('/').pop() : '';
     const ownCover = ownBase && CARD_IMAGE_FILES.has(ownBase) ? './' + own.file : null;
+    // اتجاه الإطار يتبع الغلاف المعروض: صورة أفقية = إطار عريض، صورة رأسية = إطار رأسي.
+    const ownLandscape = ownCover && own.w && own.h ? Number(own.w) > Number(own.h) : null;
     return {
       cover: ownCover || (vid.cover ? './' + vid.cover : null),
       video: './' + vid.file,
-      portrait: !(vid.w && vid.h && vid.w > vid.h),
-      landscape: Boolean(vid.w && vid.h && vid.w > vid.h),
+      portrait: ownLandscape === null ? !(vid.w && vid.h && vid.w > vid.h) : !ownLandscape,
+      landscape: ownLandscape === null ? Boolean(vid.w && vid.h && vid.w > vid.h) : ownLandscape,
       title: `${a.title} — فيديو الحركة`,
       page: '',
       badge: 'فيديو',
