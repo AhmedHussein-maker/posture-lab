@@ -178,7 +178,16 @@ export const store = {
     const u = getUnit(id);
     if (u && u.lessons.some(l => this.isLessonDone(id, l.n))) return true;
     // ٣) غير كده: تتفتح باجتياز الوحدة اللي قبلها.
-    return this.unitPassed(id - 1);
+    if (this.unitPassed(id - 1)) return true;
+    // ٤) قاعدة الاتساق: ممنوع تكون وحدة متقدّمة مفتوحة والوحدة اللي قبلها مقفولة.
+    // أي وحدة بعدها فيها تقدّم أو متعدّية تفتحها هي كمان، وإلا الطالبة تقدر تدخل
+    // وحدة ٦ ومتقدرش تفتح ٥ — وده اللي بيلخبط الترتيب.
+    for (const u of UNITS) {
+      if (u.id <= id) continue;
+      if (this.unitPassed(u.id)) return true;
+      if (u.lessons.some(l => this.isLessonDone(u.id, l.n))) return true;
+    }
+    return false;
   },
   unitGate(unitId) {
     const u = getUnit(unitId);
