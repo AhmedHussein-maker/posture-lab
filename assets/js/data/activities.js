@@ -62,8 +62,8 @@ export const ACTIVITY_VIDEOS = {
   17: { file: 'media/act-17-vo.mp4', cover: 'media/act-17-vo.jpg', seconds: 8, w: 720, h: 1280  },
   18: { file: 'media/act-18-vo.mp4', cover: 'media/act-18-vo.jpg', seconds: 8, w: 720, h: 1280  },
   19: { file: 'media/act-19-vo.mp4', cover: 'media/act-19-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  // ٢٠: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — بدون مسار صوتي، فمفيش تعليق صوتي
-  20: { file: 'media/act-20.mp4', cover: 'media/act-20.jpg', seconds: 8, w: 720, h: 1280, silent: true },
+  // ٢٠: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) + تعليق صوتي بنفس صوت باقي الكليبات
+  20: { file: 'media/act-20-vo.mp4', cover: 'media/act-20.jpg', seconds: 8, w: 720, h: 1280 },
   21: { file: 'media/act-21-vo.mp4', cover: 'media/act-21-vo.jpg', seconds: 8, w: 720, h: 1280  },
 };
 
@@ -105,7 +105,7 @@ const ACTIVITY_META = [
   {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
   {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.2s)"}},
   {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6.5s): واقف والكرة في إيده"}},
-  {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-20.jpg", "w": 720, "h": 1280, "figure": "", "status": "ready", "note": "غلاف من الكليب المعتمد (٢ ثانية) — الكليب بدون تعليق صوتي"}},
+  {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-20.jpg", "w": 720, "h": 1280, "figure": "", "status": "ready", "note": "غلاف من الكليب المعتمد (٢ ثانية)"}},
   {"id": 21, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-21-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6s): الحائط واضح والظهر ملامس"}},
 ];
 
