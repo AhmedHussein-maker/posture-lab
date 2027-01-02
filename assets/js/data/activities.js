@@ -43,7 +43,7 @@ export const ACTIVITY_VIDEOS = {
   4: { file: 'media/act-4-vo.mp4', cover: 'media/act-4-vo.jpg', seconds: 8, w: 720, h: 1280  },
   5: { file: 'media/act-5-vo.mp4', cover: 'media/act-5-vo.jpg', seconds: 8, w: 720, h: 1280  },
   6: { file: 'media/act-6-vo.mp4', cover: 'media/act-6-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  7: { file: 'media/act-7-vo.mp4', cover: 'media/act-7-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  7: { file: 'media/act-7-vo-v2.mp4', cover: 'media/act-7-vo-v2.jpg', seconds: 8, w: 720, h: 1280  },
   8: { file: 'media/act-8-vo.mp4', cover: 'media/act-8-vo.jpg', seconds: 8, w: 720, h: 1280  },
   9: { file: 'media/act-9-vo.mp4', cover: 'media/act-9-vo.jpg', seconds: 8, w: 720, h: 1280  },
   // ١١: نسخة مؤقتة — الكليب الحالي بيوضّح النزول والزحف والوقوف، لكن الحاجز قصير
