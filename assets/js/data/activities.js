@@ -54,7 +54,7 @@ export const ACTIVITY_VIDEOS = {
 
 
 
-  14: { file: 'media/act-14-vo.mp4', cover: 'media/act-14-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  14: { file: 'media/act-14-crop.mp4', cover: 'media/act-14-crop.jpg', seconds: 8, w: 608, h: 1080  },
   15: { file: 'media/act-15-vo.mp4', cover: 'media/act-15-vo.jpg', seconds: 8, w: 720, h: 1280  },
   16: { file: 'media/act-16-vo.mp4', cover: 'media/act-16-vo.jpg', seconds: 8, w: 720, h: 1280  },
   17: { file: 'media/act-17-vo.mp4', cover: 'media/act-17-vo.jpg', seconds: 8, w: 720, h: 1280  },
