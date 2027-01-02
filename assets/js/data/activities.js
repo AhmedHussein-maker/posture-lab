@@ -26,7 +26,7 @@ export const FAMILIES = [
 ];
 
 /* ملفات الصور الموجودة فعليًا في مجلد cards/ (مأخوذة من قائمة المجلد). */
-export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13c.jpg", "card-15b.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20b.jpg", "act-4.jpg", "act-9.jpg", "act-10.jpg", "act-20.jpg"]);
+export const CARD_IMAGE_FILES = new Set(["card-01-square.jpg", "card-01.jpg", "card-04.jpg", "card-06.jpg", "card-07.jpg", "card-14.jpg", "card-17.jpg", "card-21.jpg", "card-02.jpg", "card-03.jpg", "card-05.jpg", "card-08.jpg", "card-09.jpg", "card-10.jpg", "card-11.jpg", "card-12.jpg", "card-13c.jpg", "card-15b.jpg", "card-16.jpg", "card-18.jpg", "card-19.jpg", "card-20b.jpg", "act-4.jpg", "act-9.jpg", "act-10.jpg", "act-20.jpg", "act-11-v2.jpg", "act-18-v2.jpg"]);
 
 /* فيديو النشاط: يُملأ أول ما يوصل فيديو خاص بالنشاط من وكيل الفيديوهات.
    المفتاح = رقم النشاط، والقيمة = ملف الفيديو وغلافه (صورة من أول فريم) ومدته بالثواني.
@@ -46,10 +46,8 @@ export const ACTIVITY_VIDEOS = {
   7: { file: 'media/act-7-vo-v2.mp4', cover: 'media/act-7-vo-v2.jpg', seconds: 8, w: 720, h: 1280  },
   8: { file: 'media/act-8-vo.mp4', cover: 'media/act-8-vo.jpg', seconds: 8, w: 720, h: 1280  },
   9: { file: 'media/act-9-vo.mp4', cover: 'media/act-9-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  // ١١: نسخة مؤقتة — الكليب الحالي بيوضّح النزول والزحف والوقوف، لكن الحاجز قصير
-  // والولد بيعدّي جنبه مش تحته. في انتظار إعادة الكليب بحاجز يبان الضهر تحته وهو بيعدّي.
-  11: { file: 'media/act-11-vo.mp4', cover: 'media/act-11-vo.jpg', seconds: 8, w: 720, h: 1280, temp: true,
-        tempNote: 'نسخة مؤقتة — الكليب مش بيوضّح المرور تحت حاجز منخفض؛ في انتظار نسخة بديلة' },
+  // ١١: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — تعدية الحاجز. بدون صوت لحد ما يوصل التعليق.
+  11: { file: 'media/act-11-v2.mp4', cover: 'media/act-11-v2.jpg', seconds: 8, w: 720, h: 1280 },
   10: { file: 'media/act-10-vo.mp4', cover: 'media/act-10-vo.jpg', seconds: 8, w: 720, h: 1280  },
   12: { file: 'media/act-12-vo.mp4', cover: 'media/act-12-vo.jpg', seconds: 42  },
   13: { file: 'media/act-13-vo.mp4', cover: 'media/act-13-vo.jpg', seconds: 8, w: 720, h: 1280  },
@@ -60,7 +58,8 @@ export const ACTIVITY_VIDEOS = {
   15: { file: 'media/act-15-vo.mp4', cover: 'media/act-15-vo.jpg', seconds: 8, w: 720, h: 1280  },
   16: { file: 'media/act-16-vo.mp4', cover: 'media/act-16-vo.jpg', seconds: 8, w: 720, h: 1280  },
   17: { file: 'media/act-17-vo.mp4', cover: 'media/act-17-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  18: { file: 'media/act-18-vo.mp4', cover: 'media/act-18-vo.jpg', seconds: 8, w: 720, h: 1280  },
+  // ١٨: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — القفز بين الحلقات. بدون صوت لحد ما يوصل التعليق.
+  18: { file: 'media/act-18-v2.mp4', cover: 'media/act-18-v2.jpg', seconds: 8.58, w: 720, h: 1280 },
   19: { file: 'media/act-19-vo.mp4', cover: 'media/act-19-vo.jpg', seconds: 8, w: 720, h: 1280  },
   // ٢٠: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) + تعليق صوتي بنفس صوت باقي الكليبات
   20: { file: 'media/act-20-vo.mp4', cover: 'media/act-20.jpg', seconds: 8, w: 720, h: 1280 },
@@ -96,14 +95,14 @@ const ACTIVITY_META = [
   {"id": 8, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": true, "pages": "٧٤", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-8.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (3.5s)"}},
   {"id": 9, "family": "feet", "ageMin": 4, "ageMax": 6, "estimated": false, "pages": "٧٥، ٧٨ (الخطة الثالثة)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-9.jpg", "w": 1200, "h": 800, "figure": "صورة جماعية (بدل ص٧٥-١)", "status": "ready", "note": "صورة جماعية واضحة ١٢٠٠×٨٠٠ بدل المكررة الضعيفة"}},
   {"id": 10, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٧٤–٧٥", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-10.jpg", "w": 1200, "h": 800, "figure": "ص٧٥-٢", "status": "ready", "note": ""}},
-  {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٧٤، ٧٦", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-11.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب المؤقت (6.4s) — الحاجز قصير والولد بيعدّي جنبه؛ في انتظار كليب بديل"}},
+  {"id": 11, "family": "coord", "ageMin": 4, "ageMax": 6, "estimated": true, "pages": "٧٤، ٧٦", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-11-v2.jpg", "w": 720, "h": 1280, "figure": "", "status": "ready", "note": "غلاف من الكليب المعتمد (٤٫٥ ثانية) — تعدية الحاجز"}},
   {"id": 12, "family": "balance", "video": "./media/standing.mp4", "videoCover": "./media/standing.jpg", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-12.jpg", "figure": "ص٧٧-٢", "status": "ready", "note": ""}},
   {"id": 13, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "cards/card-13c.jpg", "figure": "", "status": "ready", "note": "غلاف من كليب المشي على الحبل (0.5s) — مش مكرر"}},
   {"id": 14, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-14.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (0.5s)"}},
   {"id": 15, "family": "core", "ageMin": 3, "ageMax": 5, "estimated": false, "pages": "٧٧–٧٨ (الخطة الثانية)، ٨٠ (الجدول)", "source": "كتاب: نص كامل", "status": "complete", "image": {"file": "media/act-15-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (3.2s): على أربع والضهر مستوي واليد مرفوعة"}},
   {"id": 16, "family": "feet", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-16.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4s)"}},
   {"id": 17, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-17.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.5s)"}},
-  {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب (4.2s)"}},
+  {"id": 18, "family": "balance", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-18-v2.jpg", "w": 720, "h": 1280, "figure": "", "status": "ready", "note": "غلاف من الكليب المعتمد (٣ ثوانٍ) — القفز بين الحلقات"}},
   {"id": 19, "family": "core", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-19-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6.5s): واقف والكرة في إيده"}},
   {"id": 20, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-20.jpg", "w": 720, "h": 1280, "figure": "", "status": "ready", "note": "غلاف من الكليب المعتمد (٢ ثانية)"}},
   {"id": 21, "family": "coord", "ageMin": 3, "ageMax": 6, "estimated": false, "pages": "٨٠", "source": "كتاب + استكمال ◆", "status": "complete", "image": {"file": "media/act-21-v2.jpg", "figure": "", "status": "ready", "note": "غلاف من الكليب الجديد (6s): الحائط واضح والظهر ملامس"}},
