@@ -46,8 +46,8 @@ export const ACTIVITY_VIDEOS = {
   7: { file: 'media/act-7-vo-v2.mp4', cover: 'media/act-7-vo-v2.jpg', seconds: 8, w: 720, h: 1280  },
   8: { file: 'media/act-8-vo.mp4', cover: 'media/act-8-vo.jpg', seconds: 8, w: 720, h: 1280  },
   9: { file: 'media/act-9-vo.mp4', cover: 'media/act-9-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  // ١١: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — تعدية الحاجز. بدون صوت لحد ما يوصل التعليق.
-  11: { file: 'media/act-11-v2.mp4', cover: 'media/act-11-v2.jpg', seconds: 8, w: 720, h: 1280 },
+  // ١١: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — تعدية الحاجز + تعليق صوتي بنفس صوت السلسلة.
+  11: { file: 'media/act-11-vo2.mp4', cover: 'media/act-11-v2.jpg', seconds: 8, w: 720, h: 1280 },
   10: { file: 'media/act-10-vo.mp4', cover: 'media/act-10-vo.jpg', seconds: 8, w: 720, h: 1280  },
   12: { file: 'media/act-12-vo.mp4', cover: 'media/act-12-vo.jpg', seconds: 42  },
   13: { file: 'media/act-13-vo.mp4', cover: 'media/act-13-vo.jpg', seconds: 8, w: 720, h: 1280  },
@@ -58,8 +58,8 @@ export const ACTIVITY_VIDEOS = {
   15: { file: 'media/act-15-vo.mp4', cover: 'media/act-15-vo.jpg', seconds: 8, w: 720, h: 1280  },
   16: { file: 'media/act-16-vo.mp4', cover: 'media/act-16-vo.jpg', seconds: 8, w: 720, h: 1280  },
   17: { file: 'media/act-17-vo.mp4', cover: 'media/act-17-vo.jpg', seconds: 8, w: 720, h: 1280  },
-  // ١٨: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — القفز بين الحلقات. بدون صوت لحد ما يوصل التعليق.
-  18: { file: 'media/act-18-v2.mp4', cover: 'media/act-18-v2.jpg', seconds: 8.58, w: 720, h: 1280 },
+  // ١٨: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) — القفز بين الحلقات + تعليق صوتي بنفس صوت السلسلة.
+  18: { file: 'media/act-18-vo2.mp4', cover: 'media/act-18-v2.jpg', seconds: 8.58, w: 720, h: 1280 },
   19: { file: 'media/act-19-vo.mp4', cover: 'media/act-19-vo.jpg', seconds: 8, w: 720, h: 1280  },
   // ٢٠: الكليب المعتمد من الدكتور (٢ يناير ٢٠٢٧) + تعليق صوتي بنفس صوت باقي الكليبات
   20: { file: 'media/act-20-vo.mp4', cover: 'media/act-20.jpg', seconds: 8, w: 720, h: 1280 },
