@@ -5,8 +5,12 @@ import { mediaSlot, mountMedia } from '../media.js';
 function mediaFor(a) {
   const vid = activityVideo(a);
   if (vid) {
+    // غلاف البطاقة: صورتها المعتمدة لو موجودة، وإلا فريم الكليب.
+    const own = a.image || {};
+    const ownBase = own.file ? String(own.file).split('/').pop() : '';
+    const ownCover = ownBase && CARD_IMAGE_FILES.has(ownBase) ? './' + own.file : null;
     return {
-      cover: vid.cover ? './' + vid.cover : null,
+      cover: ownCover || (vid.cover ? './' + vid.cover : null),
       video: './' + vid.file,
       portrait: !(vid.w && vid.h && vid.w > vid.h),
       landscape: Boolean(vid.w && vid.h && vid.w > vid.h),
